@@ -17,40 +17,45 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents a structure type. */
+/** Represents a structure type. 
+ */
 public class StructType extends Type {
 
-  /** The list of types in the structure. */
-  private Type[] tys;
+    /** The list of types in the structure. 
+     */
+    private Type[] tys;
 
-  /** Default constructor. */
-  public StructType(Type[] tys) {
-    this.tys = tys;
-  }
-
-  /** Get the type of the ith component in this (assumed) structure type. */
-  public Type at(int i) {
-    return tys[i];
-  }
-
-  /** Append the name of this type to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append("{");
-    append(buf, tys);
-    buf.append("}");
-  }
-
-  /** Calculate a default value of this type, suitable for use as an initial value. */
-  public Value defaultValue() {
-    // TODO: This case is included for completeness, but I don't think
-    // it will ever be needed; maybe we should generate an internal
-    // error instead?
-    Value[] vals = new Value[tys.length];
-    for (int i = 0; i < tys.length; i++) {
-      vals[i] = tys[i].defaultValue();
+    /** Default constructor.
+     */
+    public StructType(Type[] tys) {
+        this.tys = tys;
     }
-    return new Struct(this, vals);
-  }
+
+    /** Get the type of the ith component in this (assumed) structure type. 
+     */
+    public Type at(int i) { return tys[i]; }
+
+    /** Append the name of this type to the specified buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append("{");
+        append(buf, tys);
+        buf.append("}");
+      }
+
+    /** Calculate a default value of this type, suitable for use as an
+     *  initial value. 
+     */
+    public Value defaultValue() {
+        // TODO: This case is included for completeness, but I don't think
+        // it will ever be needed; maybe we should generate an internal
+        // error instead?
+        Value[] vals = new Value[tys.length];
+        for (int i=0; i<tys.length; i++) {
+          vals[i] = tys[i].defaultValue();
+        }
+        return new Struct(this, vals);
+      }
 }

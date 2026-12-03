@@ -17,14 +17,13 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class MultipleSignaturesFailure extends Failure {
 
-  MultipleSignaturesFailure(Position pos, String id) {
-    super(pos, "Multiple type signature declarations for \"" + id + "\"");
-  }
+    MultipleSignaturesFailure(Position pos, String id) {
+        super(pos, "Multiple type signature declarations for \"" + id + "\"");
+      }
 }

@@ -17,29 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class CGEnvVar extends CGEnv {
 
-  private DefVar v;
+    private DefVar v;
 
-  private Temp t;
+    private Temp t;
 
-  /** Default constructor. */
-  CGEnvVar(CGEnv enclosing, DefVar v, Temp t) {
-    super(enclosing);
-    this.v = v;
-    this.t = t;
-  }
+    /** Default constructor.
+     */
+    CGEnvVar(CGEnv enclosing, DefVar v, Temp t) {
+        super(enclosing);
+        this.v = v;
+        this.t = t;
+    }
 
-  /**
-   * Search for an entry for the given DefVar in this CGEnv node (ignoring the enclosing
-   * environment, if any).
-   */
-  Temp findInThis(DefVar v) {
-    return (this.v == v) ? this.t : null;
-  }
+    /** Search for an entry for the given DefVar in this CGEnv node
+     *  (ignoring the enclosing environment, if any). 
+     */
+    Temp findInThis(DefVar v) { return (this.v==v) ? this.t : null; }
 }

@@ -17,17 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 abstract class Annotation extends DefnExp {
 
-  protected String[] ids;
+    protected String[] ids;
 
-  /** Default constructor. */
-  Annotation(Position pos, String[] ids) {
-    super(pos);
-    this.ids = ids;
-  }
+    /** Default constructor.
+     */
+    Annotation(Position pos, String[] ids) {
+        super(pos);
+        this.ids = ids;
+    }
 }

@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NotInScopeTyconFailure extends Failure {
 
-  NotInScopeTyconFailure(Position pos, String id) {
-    super(pos, "The type constructor \"" + id + "\" is not in scope");
-  }
+    NotInScopeTyconFailure(Position pos, String id) {
+        super(pos, "The type constructor \"" + id + "\" is not in scope");
+      }
 }

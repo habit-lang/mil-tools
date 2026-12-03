@@ -17,24 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NotInScopeTyvarFailure extends Failure {
 
-  NotInScopeTyvarFailure(Position pos, String id) {
-    super(pos, "The type variable \"" + id + "\" is not in scope");
-  }
+    NotInScopeTyvarFailure(Position pos, String id) {
+        super(pos, "The type variable \"" + id + "\" is not in scope");
+      }
 
-  /**
-   * Report an out of scope error for any type variable that was added to this environment after the
-   * snapshot of its length was captured (by using a call to getLen()).
-   */
-  public static void beyond(Handler handler, TyvarEnv params, int len) {
-    for (Tyvars ts = params.beyond(len); ts != null; ts = ts.next) {
-      Tyvar tyvar = ts.head;
-      handler.report(new core.NotInScopeTyvarFailure(tyvar.getPos(), tyvar.getId()));
-    }
-  }
+    /** Report an out of scope error for any type variable that was added to
+     *  this environment after the snapshot of its length was captured (by
+     *  using a call to getLen()). 
+     */
+    public static void beyond(Handler handler, TyvarEnv params, int len) {
+        for (Tyvars ts=params.beyond(len); ts!=null; ts=ts.next) {
+          Tyvar tyvar = ts.head;
+          handler.report(new core.NotInScopeTyvarFailure(tyvar.getPos(),
+                                                         tyvar.getId()));
+        }
+      }
 }

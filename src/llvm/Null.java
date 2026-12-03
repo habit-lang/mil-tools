@@ -17,23 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents an LLVM null pointer value. */
+/** Represents an LLVM null pointer value. 
+ */
 public class Null extends Value {
 
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return Type.ptr;
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return Type.ptr; }
 
-  /**
-   * Return the LLVM name for this value. We provide a default definition that relies on the
-   * existence of an appendName() implementation, which has a default implementation in terms of
-   * getName(). To avoid an infinite loop, at least one of these methods must be implemented for
-   * every concrete instance of Value.
-   */
-  public String getName() {
-    return "null";
-  }
+    /** Return the LLVM name for this value.  We provide a default definition
+     *  that relies on the existence of an appendName() implementation, which
+     *  has a default implementation in terms of getName().  To avoid an
+     *  infinite loop, at least one of these methods must be implemented for
+     *  every concrete instance of Value. 
+     */
+    public String getName() { return "null"; }
 }

@@ -17,56 +17,50 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * Representation for variables that are declared for use in this program but defined elsewhere (and
- * made available via a top-level definition in a MIL program).
+/** Representation for variables that are declared for use in
+ *  this program but defined elsewhere (and made available via
+ *  a top-level definition in a MIL program). 
  */
 class DecVar extends Var {
 
-  private Top top;
+    private Top top;
 
-  /** Default constructor. */
-  DecVar(Top top) {
-    this.top = top;
-  }
+    /** Default constructor.
+     */
+    DecVar(Top top) {
+        this.top = top;
+    }
 
-  /** Find an identifier associated with this variable. */
-  String getId() {
-    return top.getId();
-  }
+    /** Find an identifier associated with this variable. 
+     */
+    String getId() { return top.getId(); }
 
-  /** Determine whether this variable can be referenced by the specified identifier. */
-  boolean answersTo(String id) {
-    return id.equals(top.getId());
-  }
+    /** Determine whether this variable can be referenced by the
+     *  specified identifier. 
+     */
+    boolean answersTo(String id) { return id.equals(top.getId()); }
 
-  /** Return a printable description of this variable. */
-  public String toString() {
-    return getId();
-  }
+    /** Return a printable description of this variable. 
+     */
+    public String toString() { return getId(); }
 
-  /** Add this variable to the given list of DefVars. */
-  DefVars add(DefVars vs) {
-    return vs;
-  }
+    /** Add this variable to the given list of DefVars. 
+     */
+    DefVars add(DefVars vs) { return vs; }
 
-  /** Remove this variable from the given list of DefVars. */
-  DefVars remove(DefVars vs) {
-    return vs;
-  }
+    /** Remove this variable from the given list of DefVars. 
+     */
+    DefVars remove(DefVars vs) { return vs; }
 
-  /** Return a type for an instantiated version of this variable. */
-  Type instantiate() {
-    return top.instantiate();
-  }
+    /** Return a type for an instantiated version of this variable. 
+     */
+    Type instantiate() { return top.instantiate(); }
 
-  /** Find the binding for this LC variable in the given environment. */
-  Atom lookup(CGEnv env) {
-    return top;
-  }
+    /** Find the binding for this LC variable in the given environment. 
+     */
+    Atom lookup(CGEnv env) { return top; }
 }

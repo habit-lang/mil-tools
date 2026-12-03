@@ -17,26 +17,29 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Represents a reference to a global variable. Note that this is actually a pointer to the global
- * variable, so if the variable itself has type T, then this variable will have type T*.
+/** Represents a reference to a global variable.  Note that this is
+ *  actually a pointer to the global variable, so if the variable itself
+ *  has type T, then this variable will have type T*. 
  */
 public class Global extends Location {
 
-  /** The name of this global variable. */
-  private String name;
+    /** The name of this global variable. 
+     */
+    private String name;
 
-  /** Default constructor. */
-  public Global(Type ty, String name) {
-    super(ty);
-    this.name = name;
-  }
+    /** Default constructor.
+     */
+    public Global(Type ty, String name) {
+        super(ty);
+        this.name = name;
+    }
 
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    buf.append("@");
-    buf.append(name);
-  }
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        buf.append("@");
+        buf.append(name);
+      }
 }

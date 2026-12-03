@@ -17,22 +17,25 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class ClosureDefnWithKnownCons extends ClosureDefn {
 
-  private Call[] calls;
+    private Call[] calls;
 
-  /** Default constructor. */
-  public ClosureDefnWithKnownCons(
-      Position pos, Temp[] params, Temp[] args, Tail tail, Call[] calls) {
-    super(pos, params, args, tail);
-    this.calls = calls;
-  }
+    /** Default constructor.
+     */
+    public ClosureDefnWithKnownCons(Position pos, Temp[] params, Temp[] args, Tail tail, Call[] calls) {
+        super(pos, params, args, tail);
+        this.calls = calls;
+    }
 
-  boolean hasKnownCons(Call[] calls) {
-    return Call.sameCallForms(calls, this.calls);
-  }
+    boolean hasKnownCons(Call[] calls) {
+        return Call.sameCallForms(calls, this.calls);
+      }
 }

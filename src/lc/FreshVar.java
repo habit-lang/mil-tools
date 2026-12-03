@@ -17,29 +17,28 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/** Represents a fresh variable (not named in the LC source). */
+/** Represents a fresh variable (not named in the LC source). 
+ */
 class FreshVar extends DefVar {
 
-  private static int count = 0;
+    private static int count = 0;
 
-  private String id;
+    private String id;
 
-  FreshVar() {
-    this.id = "t" + count++;
-  }
+    FreshVar() {
+        this.id = "t" + count++;
+      }
 
-  /** Find an identifier associated with this variable. */
-  String getId() {
-    return id;
-  }
+    /** Find an identifier associated with this variable. 
+     */
+    String getId() { return id; }
 
-  /** Determine whether this variable can be referenced by the specified identifier. */
-  boolean answersTo(String id) {
-    return false;
-  }
+    /** Determine whether this variable can be referenced by the
+     *  specified identifier. 
+     */
+    boolean answersTo(String id) { return false; }
 }

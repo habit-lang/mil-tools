@@ -17,33 +17,32 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A TVarsInScope for code that appears within the scope of a binding group (e.g., in a let or top
- * level definition).
+/** A TVarsInScope for code that appears within the scope of a binding
+ *  group (e.g., in a let or top level definition). 
  */
 class TVISBSCC extends TVarsInScope {
 
-  private BindingSCC scc;
+    private BindingSCC scc;
 
-  /** Default constructor. */
-  TVISBSCC(TVarsInScope enclosing, BindingSCC scc) {
-    super(enclosing);
-    this.scc = scc;
-  }
-
-  /**
-   * Extend the given list of unbound type variables, tvs, from the enclosing scope with any
-   * additional unbound type variables that appear in this specific object.
-   */
-  TVars tvarsInScope(TVars tvs) {
-    for (Bindings bs = scc.getBindings(); bs != null; bs = bs.next) {
-      tvs = bs.head.tvarsInScope(tvs);
+    /** Default constructor.
+     */
+    TVISBSCC(TVarsInScope enclosing, BindingSCC scc) {
+        super(enclosing);
+        this.scc = scc;
     }
-    return tvs;
-  }
+
+    /** Extend the given list of unbound type variables, tvs, from
+     *  the enclosing scope with any additional unbound type variables
+     *  that appear in this specific object. 
+     */
+    TVars tvarsInScope(TVars tvs) {
+        for (Bindings bs=scc.getBindings(); bs!=null; bs=bs.next) {
+          tvs = bs.head.tvarsInScope(tvs);
+        }
+        return tvs;
+      }
 }

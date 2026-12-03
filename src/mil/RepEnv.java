@@ -17,47 +17,51 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A RepEnv records mappings from variables, v, in the source programs to the corresponding list,
- * vs, of zero or more variables that will be used to hold the representation of v. If a given
- * variable v does not require a change in representation, then we do not include an entry for it in
- * the representation environment: we can use the same variable name in both the input and output
- * versions of the program.
+/** A RepEnv records mappings from variables, v, in the source programs to the
+ *  corresponding list, vs, of zero or more variables that will be used to hold
+ *  the representation of v.  If a given variable v does not require a change
+ *  in representation, then we do not include an entry for it in the
+ *  representation environment: we can use the same variable name in both the
+ *  input and output versions of the program. 
  */
 class RepEnv {
 
-  private Temp v;
+    private Temp v;
 
-  private Temp[] vs;
+    private Temp[] vs;
 
-  private RepEnv next;
+    private RepEnv next;
 
-  /** Default constructor. */
-  RepEnv(Temp v, Temp[] vs, RepEnv next) {
-    this.v = v;
-    this.vs = vs;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    RepEnv(Temp v, Temp[] vs, RepEnv next) {
+        this.v = v;
+        this.vs = vs;
+        this.next = next;
+    }
 
-  static Temp[] find(Temp v, RepEnv env) {
-    for (; env != null; env = env.next) {
-      if (v == env.v) {
-        return env.vs;
+    static Temp[] find(Temp v, RepEnv env) {
+        for (; env!=null; env=env.next) {
+          if (v==env.v) {
+            return env.vs;
+          }
+        }
+        debug.Internal.error("RepEnv lookup failed for " + v);
+        return null; // not reached
       }
-    }
-    debug.Internal.error("RepEnv lookup failed for " + v);
-    return null; // not reached
-  }
 
-  static void display(RepEnv env) { // For debugging ...
-    System.out.print("Env{");
-    for (; env != null; env = env.next) {
-      System.out.print(" " + env.v + " --> " + Atom.toString(env.vs));
-    }
-    System.out.println("}");
-  }
+    static void display(RepEnv env) {  // For debugging ...
+        System.out.print("Env{");
+        for (; env!=null; env=env.next) {
+          System.out.print(" " + env.v + " --> " + Atom.toString(env.vs));
+        }
+        System.out.println("}");
+      }
 }

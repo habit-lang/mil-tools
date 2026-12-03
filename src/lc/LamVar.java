@@ -17,31 +17,32 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/** Represents a lambda-bound variable with an optional monomorphic type annotation. */
+/** Represents a lambda-bound variable with an optional
+ *  monomorphic type annotation. 
+ */
 class LamVar extends DefVar {
 
-  private String id;
+    private String id;
 
-  private TypeExp texp;
+    private TypeExp texp;
 
-  /** Default constructor. */
-  LamVar(String id, TypeExp texp) {
-    this.id = id;
-    this.texp = texp;
-  }
+    /** Default constructor.
+     */
+    LamVar(String id, TypeExp texp) {
+        this.id = id;
+        this.texp = texp;
+    }
 
-  /** Find an identifier associated with this variable. */
-  String getId() {
-    return id;
-  }
+    /** Find an identifier associated with this variable. 
+     */
+    String getId() { return id; }
 
-  /** Determine whether this variable can be referenced by the specified identifier. */
-  boolean answersTo(String id) {
-    return id.equals(this.id);
-  }
+    /** Determine whether this variable can be referenced by the
+     *  specified identifier. 
+     */
+    boolean answersTo(String id) { return id.equals(this.id); }
 }

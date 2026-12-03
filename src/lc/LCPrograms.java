@@ -17,61 +17,59 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A null-terminated linked list of LCProgram objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of LCProgram objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class LCPrograms {
 
-  public LCProgram head;
+    public LCProgram head;
 
-  public LCPrograms next;
+    public LCPrograms next;
 
-  /** Default constructor. */
-  public LCPrograms(LCProgram head, LCPrograms next) {
-    this.head = head;
-    this.next = next;
-  }
-
-  /**
-   * Depth-first search the forward dependency graph. Returns a list with the same Xs in reverse
-   * order of finishing times. (In other words, the last node that we finish visiting will be the
-   * first node in the result list.)
-   */
-  static LCPrograms searchForward(LCPrograms xs, LCPrograms result) {
-    for (; xs != null; xs = xs.next) {
-      result = xs.head.forwardVisit(result);
+    /** Default constructor.
+     */
+    public LCPrograms(LCProgram head, LCPrograms next) {
+        this.head = head;
+        this.next = next;
     }
-    return result;
-  }
 
-  /**
-   * Depth-first search the reverse dependency graph, using the list of bindings that was obtained
-   * in the forward search, with the latest finishers first.
-   */
-  static LCProgramSCCs searchReverse(LCPrograms xs) {
-    LCProgramSCCs sccs = null;
-    for (; xs != null; xs = xs.next) {
-      if (xs.head.getScc() == null) {
-        LCProgramSCC scc = new LCProgramSCC();
-        sccs = new LCProgramSCCs(scc, sccs);
-        xs.head.reverseVisit(scc);
+    /** Depth-first search the forward dependency graph. Returns a list
+     *  with the same Xs in reverse order of finishing times.  (In other
+     *  words, the last node that we finish visiting will be the first
+     *  node in the result list.) 
+     */
+    static LCPrograms searchForward(LCPrograms xs, LCPrograms result) {
+        for (; xs!=null; xs=xs.next) {
+          result = xs.head.forwardVisit(result);
+        }
+        return result;
       }
-    }
-    return sccs;
-  }
 
-  /**
-   * Calculate the strongly connected components of a list of LCPrograms that have been augmented
-   * with dependency information.
-   */
-  public static LCProgramSCCs scc(LCPrograms xs) {
-    // Run the two depth-first searches of the main algorithm.
-    return searchReverse(searchForward(xs, null));
-  }
+    /** Depth-first search the reverse dependency graph, using the list
+     *  of bindings that was obtained in the forward search, with the
+     *  latest finishers first. 
+     */
+    static LCProgramSCCs searchReverse(LCPrograms xs) {
+        LCProgramSCCs sccs = null;
+        for (; xs!=null; xs=xs.next) {
+          if (xs.head.getScc()==null) {
+            LCProgramSCC scc = new LCProgramSCC();
+            sccs      = new LCProgramSCCs(scc, sccs);
+            xs.head.reverseVisit(scc);
+          }
+        }
+        return sccs;
+      }
+
+    /** Calculate the strongly connected components of a list of LCPrograms
+     *  that have been augmented with dependency information. 
+     */
+    public static LCProgramSCCs scc(LCPrograms xs) {
+        // Run the two depth-first searches of the main algorithm.
+        return searchReverse(searchForward(xs, null));
+      }
 }

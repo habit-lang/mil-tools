@@ -17,97 +17,93 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
 import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents constant atoms. */
+/** Represents constant atoms. 
+ */
 public abstract class Const extends Atom {
 
-  /** Apply a TempSubst to this Atom. */
-  Atom apply(TempSubst s) {
-    return this;
-  }
+    /** Apply a TempSubst to this Atom. 
+     */
+    Atom apply(TempSubst s) { return this; }
 
-  /** Generate code to copy the data for this atom into the specified frame slot. */
-  void copyTo(int dst, MachineBuilder builder) {
-    builder.gcopy(constValue(), dst);
-  }
+    /** Generate code to copy the data for this atom into the specified
+     *  frame slot. 
+     */
+    void copyTo(int dst, MachineBuilder builder) { builder.gcopy(constValue(), dst); }
 
-  /** Generate code to load the data for this atom into the value register. */
-  void load(MachineBuilder builder) {
-    builder.gload(constValue());
-  }
+    /** Generate code to load the data for this atom into the value
+     *  register. 
+     */
+    void load(MachineBuilder builder) { builder.gload(constValue()); }
 
-  /** Find the Value for a given mil constant. */
-  abstract Value constValue();
+    /** Find the Value for a given mil constant. 
+     */
+    abstract Value constValue();
 
-  /** Determine whether this Atom has a known (static) value. */
-  boolean isStatic() {
-    return true;
-  }
+    /** Determine whether this Atom has a known (static) value. 
+     */
+    boolean isStatic() { return true; }
 
-  /** Collect the set of types in this AST fragment and replace them with canonical versions. */
-  void collect(TypeSet set) {
-    instantiate().canonType(set);
-  }
+    /** Collect the set of types in this AST fragment and replace them with
+     *  canonical versions. 
+     */
+    void collect(TypeSet set) { instantiate().canonType(set); }
 
-  /**
-   * Determine the specialized version of an Atom in a context described by a given @TVarSubst@
-   * and @SpecEnv@.
-   */
-  Atom specializeAtom(MILSpec spec, TVarSubst s, SpecEnv env) {
-    return this;
-  }
+    /** Determine the specialized version of an Atom in a context described by
+     *  a given @TVarSubst@ and @SpecEnv@. 
+     */
+    Atom specializeAtom(MILSpec spec, TVarSubst s, SpecEnv env) { return this; }
 
-  /** Return the representation vector for this Atom. */
-  Type[] repCalc() {
-    return null;
-  }
+    /** Return the representation vector for this Atom. 
+     */
+    Type[] repCalc() { return null; }
 
-  Atom[] repArg(RepTypeSet set, RepEnv env) {
-    return null;
-  }
+    Atom[] repArg(RepTypeSet set, RepEnv env) { return null; }
 
-  /** All values of singleton types will be represented by the unit value. */
-  static Atom[] unit = new Atom[] {Top.Unit};
+    /** All values of singleton types will be represented by the unit value. 
+     */
+    static Atom[] unit = new Atom[] { Top.Unit };
 
-  /** Construct an array of Atoms that represents the bit vector with the given value and width. */
-  static Atom[] atoms(BigInteger v, int w) {
-    return atoms(v, w, false);
-  }
-
-  static Atom[] atoms(BigInteger v, int w, boolean wantMask) {
-    if (w == 0) {
-      return unit;
-    } else if (w == 1) {
-      return new Flag[] {Flag.fromBool(v.compareTo(BigInteger.ZERO) != 0)};
-    } else {
-      Word[] as = new Word[Word.numWords(w)];
-      int wordsize = Word.size();
-      int i = 0; // index into array as (least sig word first)
-      while (w > 0) { // while there are still bits to write
-        long bits = Word.fromBig(v); // get least significant bits
-        if ((w -= wordsize) < 0) { // truncate if necessary
-          long m = (1L << (wordsize + w)) - 1;
-          bits &= m;
-          if (wantMask && bits == m) {
-            bits = ~0L;
-          }
-        }
-        as[i++] = new Word(bits); // save word value
-        v = v.shiftRight(wordsize); // discard least significant bits
+    /** Construct an array of Atoms that represents the bit vector with the
+     *  given value and width. 
+     */
+    static Atom[] atoms(BigInteger v, int w) {
+        return atoms(v, w, false);
       }
-      return as;
-    }
-  }
 
-  /**
-   * Determine whether this item is for a non-Unit, corresponding to a value that requires a
-   * run-time representation in the generated LLVM.
-   */
-  boolean nonUnit() {
-    return true;
-  }
+    static Atom[] atoms(BigInteger v, int w, boolean wantMask) {
+        if (w==0) {
+          return unit;
+        } else if (w==1) {
+          return new Flag[] { Flag.fromBool(v.compareTo(BigInteger.ZERO)!=0) };
+        } else {
+          Word[] as       = new Word[Word.numWords(w)];
+          int    wordsize = Word.size();
+          int    i        = 0;     // index into array as (least sig word first)
+          while (w > 0) {          // while there are still bits to write
+            long bits = Word.fromBig(v);       // get least significant bits
+            if ((w -= wordsize) < 0) {         // truncate if necessary
+              long m = (1L << (wordsize + w)) - 1;
+              bits &= m;
+              if (wantMask && bits==m) {
+                bits = ~0L;
+              }
+            }
+            as[i++]  = new Word(bits);         // save word value
+            v        = v.shiftRight(wordsize); // discard least significant bits
+          }
+          return as;
+        }
+      }
+
+    /** Determine whether this item is for a non-Unit, corresponding to a
+     *  value that requires a run-time representation in the generated LLVM. 
+     */
+    boolean nonUnit() { return true; }
 }

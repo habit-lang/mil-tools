@@ -17,25 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public class TypeFixityDecl extends FixityDecl {
 
-  /** Default constructor. */
-  public TypeFixityDecl(Position pos, Fixity fixity, String[] ids) {
-    super(pos, fixity, ids);
-  }
-
-  public void processFixityDecl(Handler handler, TyconEnv env) {
-    for (int i = 0; i < ids.length; i++) {
-      Tycon tycon = env.findTyconInThis(ids[i]);
-      if (tycon == null) {
-        handler.report(new TyconFixityFailure(pos, ids[i]));
-      } else {
-        tycon.declareFixity(handler, pos, fixity);
-      }
+    /** Default constructor.
+     */
+    public TypeFixityDecl(Position pos, Fixity fixity, String[] ids) {
+        super(pos, fixity, ids);
     }
-  }
+
+    public void processFixityDecl(Handler handler, TyconEnv env) {
+        for (int i=0; i<ids.length; i++) {
+          Tycon tycon = env.findTyconInThis(ids[i]);
+          if (tycon==null) {
+            handler.report(new TyconFixityFailure(pos, ids[i]));
+          } else {
+            tycon.declareFixity(handler, pos, fixity);
+          }
+        }
+      }
 }

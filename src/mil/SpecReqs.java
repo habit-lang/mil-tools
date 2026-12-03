@@ -17,23 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of SpecReq objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of SpecReq objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class SpecReqs {
 
-  public SpecReq head;
+    public SpecReq head;
 
-  public SpecReqs next;
+    public SpecReqs next;
 
-  /** Default constructor. */
-  public SpecReqs(SpecReq head, SpecReqs next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public SpecReqs(SpecReq head, SpecReqs next) {
+        this.head = head;
+        this.next = next;
+    }
 }

@@ -17,43 +17,43 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A null-terminated linked list of LCDefn objects that can be accessed using (public) head and next
- * fields.
+/** A null-terminated linked list of LCDefn objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class LCDefns {
 
-  public LCDefn head;
+    public LCDefn head;
 
-  public LCDefns next;
+    public LCDefns next;
 
-  /** Default constructor. */
-  public LCDefns(LCDefn head, LCDefns next) {
-    this.head = head;
-    this.next = next;
-  }
-
-  /**
-   * Convert a list of LCDefn values into a list of Bindings. This process, for example, attaches
-   * types that are declared in type annotations with the corresponding identifier definition. We
-   * implement this algorithm using two passes over the list of LCDefn values: the first builds up a
-   * list of all bindings, and the second adds annotations. This is followed by a final pass over
-   * the generated list of bindings to check for duplicate entries.
-   */
-  static Bindings toBindings(Handler handler, TyconEnv tenv, LCDefns defns) {
-    Bindings bs = null;
-    for (LCDefns ds = defns; ds != null; ds = ds.next) {
-      bs = ds.head.addBindings(handler, bs);
+    /** Default constructor.
+     */
+    public LCDefns(LCDefn head, LCDefns next) {
+        this.head = head;
+        this.next = next;
     }
-    for (LCDefns ds = defns; ds != null; ds = ds.next) {
-      ds.head.annotateBindings(handler, tenv, bs);
-    }
-    Bindings.checkForMultiple(handler, bs);
-    return bs;
-  }
+
+    /** Convert a list of LCDefn values into a list of Bindings.  This
+     *  process, for example, attaches types that are declared in type
+     *  annotations with the corresponding identifier definition.  We
+     *  implement this algorithm using two passes over the list of LCDefn
+     *  values: the first builds up a list of all bindings, and the second
+     *  adds annotations.  This is followed by a final pass over the
+     *  generated list of bindings to check for duplicate entries. 
+     */
+    static Bindings toBindings(Handler handler, TyconEnv tenv, LCDefns defns) {
+        Bindings bs = null;
+        for (LCDefns ds=defns; ds!=null; ds=ds.next) {
+          bs = ds.head.addBindings(handler, bs);
+        }
+        for (LCDefns ds=defns; ds!=null; ds=ds.next) {
+          ds.head.annotateBindings(handler, tenv, bs);
+        }
+        Bindings.checkForMultiple(handler, bs);
+        return bs;
+      }
 }

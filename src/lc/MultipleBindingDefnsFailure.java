@@ -17,15 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class MultipleBindingDefnsFailure extends Failure {
 
-  MultipleBindingDefnsFailure(Bindings bs) {
-    // TODO: do a better job with all of the names in the given list ...
-    super(bs.head.getPos(), "Multiple definitions for \"" + bs.head.getId() + "\"");
-  }
+    MultipleBindingDefnsFailure(Bindings bs) {
+        // TODO: do a better job with all of the names in the given list ...
+        super(bs.head.getPos(),
+              "Multiple definitions for \"" + bs.head.getId() + "\"");
+      }
 }

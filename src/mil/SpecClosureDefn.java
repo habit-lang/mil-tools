@@ -17,30 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a request to specialize a ClosureDefn. */
+/** Represents a request to specialize a ClosureDefn. 
+ */
 class SpecClosureDefn extends SpecReq {
 
-  /** The original ClosureDefn. */
-  private ClosureDefn korig;
+    /** The original ClosureDefn. 
+     */
+    private ClosureDefn korig;
 
-  /** A specialized version of the ClosureDefn. */
-  private ClosureDefn kspec;
+    /** A specialized version of the ClosureDefn. 
+     */
+    private ClosureDefn kspec;
 
-  /** Default constructor. */
-  SpecClosureDefn(ClosureDefn korig, ClosureDefn kspec) {
-    this.korig = korig;
-    this.kspec = kspec;
-  }
+    /** Default constructor.
+     */
+    SpecClosureDefn(ClosureDefn korig, ClosureDefn kspec) {
+        this.korig = korig;
+        this.kspec = kspec;
+    }
 
-  /**
-   * Complete the construction of a specialized version of a definition in the original program as
-   * specified by a specialization request.
-   */
-  void specialize(MILSpec spec) {
-    kspec.specialize(spec, korig);
-  }
+    /** Complete the construction of a specialized version of a definition in the
+     *  original program as specified by a specialization request. 
+     */
+    void specialize(MILSpec spec) { kspec.specialize(spec, korig); }
 }

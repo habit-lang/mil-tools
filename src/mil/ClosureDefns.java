@@ -17,23 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of ClosureDefn objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of ClosureDefn objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class ClosureDefns {
 
-  public ClosureDefn head;
+    public ClosureDefn head;
 
-  public ClosureDefns next;
+    public ClosureDefns next;
 
-  /** Default constructor. */
-  public ClosureDefns(ClosureDefn head, ClosureDefns next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public ClosureDefns(ClosureDefn head, ClosureDefns next) {
+        this.head = head;
+        this.next = next;
+    }
 }

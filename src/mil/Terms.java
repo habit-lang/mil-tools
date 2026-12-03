@@ -17,42 +17,48 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
 import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Represents a list of terms on the left hand side of a LinearEqn. We maintain the invariant that
- * all coefficients are non zero and that no variable appears more than once. The Type values stored
- * in a Terms list are assumed to have kind nat; this implies that t must point either to a TNat or
- * to an unbound TVar (possibly passing through some TInd, TGen, and/or bound TVars objects).
+/** Represents a list of terms on the left hand side of a LinearEqn.  We
+ *  maintain the invariant that all coefficients are non zero and that no
+ *  variable appears more than once.  The Type values stored in a Terms
+ *  list are assumed to have kind nat; this implies that t must point
+ *  either to a TNat or to an unbound TVar (possibly passing through some
+ *  TInd, TGen, and/or bound TVars objects). 
  */
 class Terms {
 
-  BigInteger coeff;
+    BigInteger coeff;
 
-  Type t;
+    Type t;
 
-  String hint;
+    String hint;
 
-  Terms next;
+    Terms next;
 
-  /** Default constructor. */
-  Terms(BigInteger coeff, Type t, String hint, Terms next) {
-    this.coeff = coeff;
-    this.t = t;
-    this.hint = hint;
-    this.next = next;
-  }
-
-  /** Append a string representation of this equation to the specified buffer. */
-  void appendTo(StringBuilder buf) {
-    BigInteger c = coeff.abs();
-    if (c.compareTo(BigInteger.ONE) > 0) {
-      buf.append(c.toString());
-      buf.append(" * ");
+    /** Default constructor.
+     */
+    Terms(BigInteger coeff, Type t, String hint, Terms next) {
+        this.coeff = coeff;
+        this.t = t;
+        this.hint = hint;
+        this.next = next;
     }
-    buf.append((hint == null) ? t.toString() : hint);
-  }
+
+    /** Append a string representation of this equation to the specified
+     *  buffer. 
+     */
+    void appendTo(StringBuilder buf) {
+        BigInteger c = coeff.abs();
+        if (c.compareTo(BigInteger.ONE)>0) {
+          buf.append(c.toString());
+          buf.append(" * ");
+        }
+        buf.append((hint==null) ? t.toString() : hint);
+      }
 }

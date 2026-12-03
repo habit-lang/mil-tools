@@ -18,19 +18,18 @@
 */
 package compiler;
 
-/**
- * Represents an error diagnostic. To avoid a clash with java.lang.Error, we resist the temptation
- * to use the name "Error".
+/** Represents an error diagnostic.  To avoid a clash with
+ *  java.lang.Error, we resist the temptation to use the name "Error". 
  */
 public class Failure extends Diagnostic {
 
-  /** Default constructor. */
-  public Failure(Position pos, String text) {
-    super(pos, text);
-  }
+    /** Default constructor.
+     */
+    public Failure(Position pos, String text) {
+        super(pos, text);
+    }
 
-  /** Construct a failure with no associated position. */
-  public Failure(String text) {
-    super(text);
-  }
+    /** Construct a failure with no associated position. 
+     */
+    public Failure(String text) { super(text); }
 }

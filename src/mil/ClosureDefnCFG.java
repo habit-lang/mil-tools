@@ -17,49 +17,53 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class ClosureDefnCFG extends CFG {
 
-  private ClosureDefn k;
+    private ClosureDefn k;
 
-  /** Default constructor. */
-  ClosureDefnCFG(ClosureDefn k) {
-    this.k = k;
+    /** Default constructor.
+     */
+    ClosureDefnCFG(ClosureDefn k) {
+        this.k = k;
+    
+        includedBlocks = k.identifyBlocks();
+        succs          = k.findSuccs(this, this);
+        findSuccs();
+      }
 
-    includedBlocks = k.identifyBlocks();
-    succs = k.findSuccs(this, this);
-    findSuccs();
-  }
+    private DefnVarMap dvm = new DefnVarMap();
 
-  private DefnVarMap dvm = new DefnVarMap();
+    VarMap getVarMap() { return dvm; }
 
-  VarMap getVarMap() {
-    return dvm;
-  }
+    /** Return a string that can be used as the name of this node in debugging
+     *  output. 
+     */
+    String nodeName() { return k.functionName(); }
 
-  /** Return a string that can be used as the name of this node in debugging output. */
-  String nodeName() {
-    return k.functionName();
-  }
+    /** Return a string with the options (e.g., fillcolor) for displaying
+     *  this CFG node. 
+     */
+    String dotAttrs() { return k.dotAttrs(); }
 
-  /** Return a string with the options (e.g., fillcolor) for displaying this CFG node. */
-  String dotAttrs() {
-    return k.dotAttrs();
-  }
+    /** Calculate an array of formal parameters for the associated LLVM
+     *  function definition. 
+     */
+    llvm.Local[] formals(LLVMMap lm, VarMap vm) {
+        return k.formals(lm, vm);
+      }
 
-  /** Calculate an array of formal parameters for the associated LLVM function definition. */
-  llvm.Local[] formals(LLVMMap lm, VarMap vm) {
-    return k.formals(lm, vm);
-  }
-
-  /**
-   * Helper function for constructing a function definition with the given formal parameters and
-   * code by dispatching on the associated MIL Defn to collect additional details.
-   */
-  llvm.FuncDefn toLLVMFuncDefn(LLVMMap lm, llvm.Local[] formals, String[] ss, llvm.Code[] cs) {
-    return k.toLLVMFuncDefn(lm, dvm, formals, ss, cs, succs);
-  }
+    /** Helper function for constructing a function definition with the given
+     *  formal parameters and code by dispatching on the associated MIL Defn
+     *  to collect additional details. 
+     */
+    llvm.FuncDefn toLLVMFuncDefn(LLVMMap lm, llvm.Local[] formals, String[] ss, llvm.Code[] cs) {
+        return k.toLLVMFuncDefn(lm, dvm, formals, ss, cs, succs);
+      }
 }

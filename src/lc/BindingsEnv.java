@@ -17,24 +17,25 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/** An environment that extends the enclosing environment with entries from a list of Bindings. */
+/** An environment that extends the enclosing environment with
+ *  entries from a list of Bindings. 
+ */
 class BindingsEnv extends Env {
 
-  private Bindings bindings;
+    private Bindings bindings;
 
-  /** Default constructor. */
-  BindingsEnv(Env enclosing, Bindings bindings) {
-    super(enclosing);
-    this.bindings = bindings;
-  }
+    /** Default constructor.
+     */
+    BindingsEnv(Env enclosing, Bindings bindings) {
+        super(enclosing);
+        this.bindings = bindings;
+    }
 
-  /** Lookup the definition for an identifier in this environment node. */
-  DefVar findInThis(String id) {
-    return Bindings.find(id, bindings);
-  }
+    /** Lookup the definition for an identifier in this environment node. 
+     */
+    DefVar findInThis(String id) { return Bindings.find(id, bindings); }
 }

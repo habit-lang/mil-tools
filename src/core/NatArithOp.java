@@ -17,34 +17,30 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
 import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/** Represents arithmetic operations on natural numbers. */
+/** Represents arithmetic operations on natural numbers. 
+ */
 public abstract class NatArithOp {
 
-  public abstract String toString();
+    public abstract String toString();
 
-  public abstract BigInteger op(BigInteger m, BigInteger n) throws ArithmeticException;
+    public abstract BigInteger op(BigInteger m, BigInteger n)
+      throws ArithmeticException;
 
-  private static NatArithOp[] ops = {
-    new NatPlusOp(),
-    new NatMinusOp(),
-    new NatMultOp(),
-    new NatDivOp(),
-    new NatPowOp(),
-    new NatLshlOp(),
-    new NatShrOp()
-  };
+    private static NatArithOp[] ops = { new NatPlusOp(), new NatMinusOp(), new NatMultOp(),
+        new NatDivOp(),  new NatPowOp(),   new NatLshlOp(),
+        new NatShrOp() };
 
-  public static NatArithOp isOp(String s) {
-    for (int i = 0; i < ops.length; i++) {
-      if (s.equals(ops[i].toString())) {
-        return ops[i];
+    public static NatArithOp isOp(String s) {
+        for (int i=0; i<ops.length; i++) {
+          if (s.equals(ops[i].toString())){
+            return ops[i];
+          }
+        }
+        return null;
       }
-    }
-    return null;
-  }
 }

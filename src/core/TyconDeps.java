@@ -17,29 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public class TyconDeps {
 
-  private CoreDefns defns;
+    private CoreDefns defns;
 
-  /** Default constructor. */
-  public TyconDeps(CoreDefns defns) {
-    this.defns = defns;
-  }
-
-  private CoreDefns dependencies = null;
-
-  public CoreDefns getDependencies() {
-    return dependencies;
-  }
-
-  public void add(String id) {
-    CoreDefn defn = CoreDefns.find(id, defns);
-    if (defn != null) {
-      dependencies = defn.uniqueCons(dependencies);
+    /** Default constructor.
+     */
+    public TyconDeps(CoreDefns defns) {
+        this.defns = defns;
     }
-  }
+
+    private CoreDefns dependencies = null;
+
+    public CoreDefns getDependencies() {
+        return dependencies;
+    }
+
+    public void add(String id) {
+        CoreDefn defn = CoreDefns.find(id, defns);
+        if (defn!=null) {
+          dependencies = defn.uniqueCons(dependencies);
+        }
+      }
 }

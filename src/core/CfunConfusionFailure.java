@@ -17,15 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class CfunConfusionFailure extends Failure {
 
-  public CfunConfusionFailure(BitdataConDefn cf, BitdataConDefn df, obdd.Pat conf) {
-    super(
-        cf.getPos(),
-        "Constructors " + cf.getId() + " and " + df.getId() + " both match " + conf.showBits()[0]);
-  }
+    public CfunConfusionFailure(BitdataConDefn cf, BitdataConDefn df, obdd.Pat conf) {
+        super(cf.getPos(), "Constructors " + cf.getId() + " and " + df.getId()
+                         + " both match " + conf.showBits()[0]);
+      }
 }

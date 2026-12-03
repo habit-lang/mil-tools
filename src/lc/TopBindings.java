@@ -17,24 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A null-terminated linked list of TopBinding objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of TopBinding objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class TopBindings {
 
-  public TopBinding head;
+    public TopBinding head;
 
-  public TopBindings next;
+    public TopBindings next;
 
-  /** Default constructor. */
-  public TopBindings(TopBinding head, TopBindings next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public TopBindings(TopBinding head, TopBindings next) {
+        this.head = head;
+        this.next = next;
+    }
 }

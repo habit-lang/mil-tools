@@ -17,25 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * Represents a continuation that takes a Tail that will produce the final result of a previous
- * calculation and returns a code sequence that uses the Tail to complete a computation.
+/** Represents a continuation that takes a Tail that will produce the
+ *  final result of a previous calculation and returns a code sequence
+ *  that uses the Tail to complete a computation. 
  */
 abstract class TailCont {
 
-  /** Invoke this TailCont with the given Tail to be embedded in a complete code sequence. */
-  abstract Code with(final Tail t);
+    /** Invoke this TailCont with the given Tail to be embedded in a
+     *  complete code sequence. 
+     */
+    abstract Code with(final Tail t);
 
-  /** A TailCont that wraps the incoming Tail in a simple Done. */
-  static final TailCont done =
-      new TailCont() {
-        Code with(final Tail t) {
-          return new Done(t);
-        }
+    /** A TailCont that wraps the incoming Tail in a simple Done. 
+     */
+    static final TailCont done = new TailCont() {
+        Code with(final Tail t) { return new Done(t); }
       };
 }

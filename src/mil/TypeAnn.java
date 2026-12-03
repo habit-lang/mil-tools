@@ -17,14 +17,18 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 abstract class TypeAnn extends Annotation {
 
-  /** Default constructor. */
-  TypeAnn(Position pos, String[] ids) {
-    super(pos, ids);
-  }
+    /** Default constructor.
+     */
+    TypeAnn(Position pos, String[] ids) {
+        super(pos, ids);
+    }
 }

@@ -17,21 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for signed comparison operators on Words. */
+/** A base class for signed comparison operators on Words. 
+ */
 public abstract class PrimSCmpOp extends PrimCmpOp {
 
-  /** Default constructor. */
-  public PrimSCmpOp(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimSCmpOp(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /** Return the upper (or lower) bound for this comparison type. */
-  public long bound(boolean upper) {
-    long max = Word.maxSigned().longValue();
-    return upper ? max : (-max - 1);
-  }
+    /** Return the upper (or lower) bound for this comparison type. 
+     */
+    public long bound(boolean upper) {
+        long max = Word.maxSigned().longValue();
+        return upper ? max : (-max-1);
+      }
 }

@@ -18,18 +18,15 @@
 */
 package compiler;
 
-/** Provides a representation for the position of builtin entities. */
+/** Provides a representation for the position of builtin entities.  
+ */
 public class BuiltinPosition extends Position {
 
-  private BuiltinPosition() {}
+    private BuiltinPosition() { }
 
-  public static final BuiltinPosition pos = new BuiltinPosition();
+    public static final BuiltinPosition pos = new BuiltinPosition();
 
-  public String describe() {
-    return "builtin";
-  }
+    public String describe() { return "builtin"; }
 
-  public Position copy() {
-    return pos;
-  }
+    public Position copy() { return pos;  }
 }

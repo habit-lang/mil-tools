@@ -17,19 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public class KindMismatchFailure extends Failure {
 
-  public KindMismatchFailure(TypeExp t, Kind kexpected, Kind kinferred) {
-    super(
-        t.position(),
-        "Cannot unify expected kind \""
-            + kexpected
-            + "\" with inferred kind \""
-            + kinferred
-            + "\"");
-  }
+    public KindMismatchFailure(TypeExp t, Kind kexpected, Kind kinferred) {
+        super(t.position(), "Cannot unify expected kind \"" + kexpected
+                             + "\" with inferred kind \"" + kinferred + "\"");
+      }
 }

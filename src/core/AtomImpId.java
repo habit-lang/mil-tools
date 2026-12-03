@@ -17,22 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class AtomImpId extends ExtImpId {
 
-  private Atom a;
+    private Atom a;
 
-  /** Default constructor. */
-  AtomImpId(Position pos, String id, Atom a) {
-    super(pos, id);
-    this.a = a;
-  }
+    /** Default constructor.
+     */
+    AtomImpId(Position pos, String id, Atom a) {
+        super(pos, id);
+        this.a = a;
+    }
 
-  /** Calculate a MIL External object corresponding to this ExtImpId. */
-  External toExternal(Prefix prefix, CoreProgram prog, Scheme declared) throws Failure {
-    return new External(pos, id, declared, new AtomImp(a));
-  }
+    /** Calculate a MIL External object corresponding to this ExtImpId. 
+     */
+    External toExternal(Prefix prefix, CoreProgram prog, Scheme declared)
+      throws Failure { return new External(pos, id, declared, new AtomImp(a)); }
 }

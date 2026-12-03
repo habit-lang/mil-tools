@@ -17,27 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class TopImpId extends ExtImpId {
 
-  private Position impPos;
+    private Position impPos;
 
-  private String impId;
+    private String impId;
 
-  /** Default constructor. */
-  TopImpId(Position pos, String id, Position impPos, String impId) {
-    super(pos, id);
-    this.impPos = impPos;
-    this.impId = impId;
-  }
+    /** Default constructor.
+     */
+    TopImpId(Position pos, String id, Position impPos, String impId) {
+        super(pos, id);
+        this.impPos = impPos;
+        this.impId = impId;
+    }
 
-  /** Calculate a MIL External object corresponding to this ExtImpId. */
-  External toExternal(Prefix prefix, CoreProgram prog, Scheme declared) throws Failure {
-    External e = new External(pos, id, declared, null);
-    prog.addTopImpFixup(impPos, e, impId);
-    return e;
-  }
+    /** Calculate a MIL External object corresponding to this ExtImpId. 
+     */
+    External toExternal(Prefix prefix, CoreProgram prog, Scheme declared)
+      throws Failure {
+        External e = new External(pos, id, declared, null);
+        prog.addTopImpFixup(impPos, e, impId);
+        return e;
+      }
 }

@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class FieldSizeNotDeterminedFailure extends Failure {
 
-  public FieldSizeNotDeterminedFailure(Position pos, Type type) {
-    super(pos, "Unable to determine a ByteSize for a field of type " + type);
-  }
+    public FieldSizeNotDeterminedFailure(Position pos, Type type) {
+        super(pos, "Unable to determine a ByteSize for a field of type " + type);
+      }
 }

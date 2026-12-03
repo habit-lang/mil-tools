@@ -17,38 +17,42 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class AssertExp extends CodeExp {
 
-  private AtomExp a;
+    private AtomExp a;
 
-  private String id;
+    private String id;
 
-  private String subid;
+    private String subid;
 
-  private CodeExp cexp;
+    private CodeExp cexp;
 
-  /** Default constructor. */
-  AssertExp(Position pos, AtomExp a, String id, String subid, CodeExp cexp) {
-    super(pos);
-    this.a = a;
-    this.id = id;
-    this.subid = subid;
-    this.cexp = cexp;
-  }
+    /** Default constructor.
+     */
+    AssertExp(Position pos, AtomExp a, String id, String subid, CodeExp cexp) {
+        super(pos);
+        this.a = a;
+        this.id = id;
+        this.subid = subid;
+        this.cexp = cexp;
+    }
 
-  /**
-   * Perform scope analysis on the AST for a sequence of code, checking that all of the referenced
-   * identifiers are in scope, introducing new temporaries for each identifier that is bound in a
-   * BindExp, and returning the corresponding MIL Code sequence.
-   */
-  Code inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv) throws Failure {
-    return new Assert(
-        a.inScopeOf(handler, milenv, tenv),
-        milenv.mustFindCfun(pos, id, subid),
-        cexp.inScopeOf(handler, milenv, tenv));
-  }
+    /** Perform scope analysis on the AST for a sequence of code, checking
+     *  that all of the referenced identifiers are in scope, introducing new
+     *  temporaries for each identifier that is bound in a BindExp, and
+     *  returning the corresponding MIL Code sequence. 
+     */
+    Code inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv)
+      throws Failure {
+        return new Assert(a.inScopeOf(handler, milenv, tenv),
+                          milenv.mustFindCfun(pos, id, subid),
+                          cexp.inScopeOf(handler, milenv, tenv));
+      }
 }

@@ -17,31 +17,36 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Extract a component from a structure/aggregate type. (Does not support full generality of LLVM,
- * which allows the instruction to specify a sequence of index values.)
+/** Extract a component from a structure/aggregate type.  (Does not
+ *  support full generality of LLVM, which allows the instruction to
+ *  specify a sequence of index values.) 
  */
 public class ExtractValue extends Rhs {
 
-  /** A structure value. */
-  private Value v;
+    /** A structure value. 
+     */
+    private Value v;
 
-  /** Index of the required component of v. */
-  private int n;
+    /** Index of the required component of v. 
+     */
+    private int n;
 
-  /** Default constructor. */
-  public ExtractValue(Value v, int n) {
-    this.v = v;
-    this.n = n;
-  }
+    /** Default constructor.
+     */
+    public ExtractValue(Value v, int n) {
+        this.v = v;
+        this.n = n;
+    }
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append("extractvalue ");
-    v.append(buf);
-    buf.append(", ");
-    buf.append(n);
-  }
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append("extractvalue ");
+        v.append(buf);
+        buf.append(", ");
+        buf.append(n);
+      }
 }

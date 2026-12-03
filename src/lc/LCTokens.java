@@ -17,18 +17,17 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 interface LCTokens extends CoreTokens {
 
-  int DO = 55;
+    int DO = 55;
 
-  int LAMBDA = 56;
+    int LAMBDA = 56;
 
-  int AMPAMP = 57;
+    int AMPAMP = 57;
 
-  int BARBAR = 58;
+    int BARBAR = 58;
 }

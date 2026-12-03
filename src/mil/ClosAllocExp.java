@@ -17,23 +17,28 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class ClosAllocExp extends CallExp {
 
-  /** Default constructor. */
-  ClosAllocExp(Position pos, String id, AtomExp[] as) {
-    super(pos, id, as);
-  }
+    /** Default constructor.
+     */
+    ClosAllocExp(Position pos, String id, AtomExp[] as) {
+        super(pos, id, as);
+    }
 
-  /**
-   * Perform scope analysis on the callee in this CallExp, checking to ensure that it has been
-   * defined elsewhere in the program. The resulting Call object can then be extended with the
-   * appropriate list of arguments in the implementation of inScopeOf() for CallExp objects.
-   */
-  Call calleeInScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    return new ClosAlloc(milenv.mustFindClosureDefn(pos, id));
-  }
+    /** Perform scope analysis on the callee in this CallExp, checking to ensure
+     *  that it has been defined elsewhere in the program.  The resulting Call
+     *  object can then be extended with the appropriate list of arguments in
+     *  the implementation of inScopeOf() for CallExp objects. 
+     */
+    Call calleeInScopeOf(Handler handler, MILEnv milenv)
+      throws Failure {
+        return new ClosAlloc(milenv.mustFindClosureDefn(pos, id));
+      }
 }

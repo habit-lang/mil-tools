@@ -17,24 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/** Represents a function kind of the form dom -> rng. */
+/** Represents a function kind of the form dom -> rng. 
+ */
 public class KFunExp extends KindExp {
 
-  private KindExp dom;
+    private KindExp dom;
 
-  private KindExp rng;
+    private KindExp rng;
 
-  /** Default constructor. */
-  public KFunExp(KindExp dom, KindExp rng) {
-    this.dom = dom;
-    this.rng = rng;
-  }
+    /** Default constructor.
+     */
+    public KFunExp(KindExp dom, KindExp rng) {
+        this.dom = dom;
+        this.rng = rng;
+    }
 
-  public Kind toKind() throws Failure {
-    return new KFun(dom.toKind(), rng.toKind());
-  }
+    public Kind toKind()
+      throws Failure { return new KFun(dom.toKind(), rng.toKind()); }
 }

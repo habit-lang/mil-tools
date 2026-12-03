@@ -17,23 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
 import lc.TopBindings;
 import mil.*;
 
 public class BitdataFieldExp extends Name {
 
-  /** Default constructor. */
-  public BitdataFieldExp(Position pos, String id) {
-    super(pos, id);
-  }
+    /** Default constructor.
+     */
+    public BitdataFieldExp(Position pos, String id) {
+        super(pos, id);
+    }
 
-  public BitdataField makeField(Type type, int offset, int width) {
-    return new BitdataField(pos, id, type, offset, width);
-  }
+    public BitdataField makeField(Type type, int offset, int width) {
+        return new BitdataField(pos, id, type, offset, width);
+      }
 
-  public TopBindings coreBindings(TopBindings tbs) {
-    return tbs;
-  }
+    public TopBindings coreBindings(TopBindings tbs) {
+        return tbs;
+      }
 }

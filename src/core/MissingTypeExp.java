@@ -17,43 +17,47 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public class MissingTypeExp extends PosTypeExp {
 
-  /** Default constructor. */
-  public MissingTypeExp(Position pos) {
-    super(pos);
-  }
+    /** Default constructor.
+     */
+    public MissingTypeExp(Position pos) {
+        super(pos);
+    }
 
-  /**
-   * Remove occurrences of InfixTypeExp nodes from this type expression using fixity information.
-   * For all other node types, we update individual fields in place (in case they included
-   * InfixTypeExp nodes) and return the original node (this).
-   */
-  public TypeExp tidyInfix(TyconEnv env) throws Failure {
-    return this; // No infix operators in this type expression!
-  }
-
-  /**
-   * Worker function that performs the main scope analysis on type expressions. An additional arity
-   * parameter is used here so that we can track and validate the number of arguments that are
-   * passed to type constructors.
-   */
-  public TypeExp scopeType(TyvarEnv params, TyconDeps tdeps, TyconEnv env, int arity)
+    /** Remove occurrences of InfixTypeExp nodes from this type expression using
+     *  fixity information.  For all other node types, we update individual
+     *  fields in place (in case they included InfixTypeExp nodes) and return
+     *  the original node (this). 
+     */
+    public TypeExp tidyInfix(TyconEnv env)
       throws Failure {
-    debug.Internal.error("scopeType on MissingTypeExp");
-    return this; // not reached
-  }
+        return this; // No infix operators in this type expression!
+      }
 
-  public Kind inferKind() throws Failure {
-    debug.Internal.error("inferKind on MissingTypeExp");
-    return null;
-  }
+    /** Worker function that performs the main scope analysis on type expressions.
+     *  An additional arity parameter is used here so that we can track and
+     *  validate the number of arguments that are passed to type constructors. 
+     */
+    public TypeExp scopeType(TyvarEnv params, TyconDeps tdeps, TyconEnv env, int arity)
+      throws Failure {
+        debug.Internal.error("scopeType on MissingTypeExp");
+        return this; // not reached
+      }
 
-  public Type toType(Prefix prefix) throws Failure {
-    throw new TypeSyntaxFailure(this);
-  }
+    public Kind inferKind()
+      throws Failure {
+        debug.Internal.error("inferKind on MissingTypeExp");
+        return null;
+      }
+
+    public Type toType(Prefix prefix)
+      throws Failure {
+        throw new TypeSyntaxFailure(this);
+      }
 }

@@ -17,26 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 public class LCBlock extends Block {
 
-  private Type result;
+    private Type result;
 
-  public LCBlock(Position pos, Type result, Code code) {
-    super(pos, (Temp[]) null, code);
-    this.result = result;
-  }
+    public LCBlock(Position pos, Type result, Code code) {
+        super(pos, (Temp[])null, code);
+        this.result = result;
+      }
 
-  public Temp[] addArgs() throws Failure {
-    if (params == null) { // compute formal params and type on first visit
-      params = Temps.toArray(code.addArgs());
-      BlockType bt = new BlockType(Type.tuple(Temp.types(params)), Type.tuple(result));
-      declared = bt.generalize();
-    }
-    return params;
-  }
+    public Temp[] addArgs()
+      throws Failure {
+            if (params==null) { // compute formal params and type on first visit
+              params       = Temps.toArray(code.addArgs());
+              BlockType bt = new BlockType(Type.tuple(Temp.types(params)),
+                                           Type.tuple(result));
+              declared     = bt.generalize();
+            }
+            return params;
+          }
 }

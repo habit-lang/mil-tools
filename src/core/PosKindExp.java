@@ -17,17 +17,20 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/** Represents a kind expression with an associated position. */
+/** Represents a kind expression with an associated position. 
+ */
 public abstract class PosKindExp extends KindExp {
 
-  protected Position pos;
+    protected Position pos;
 
-  /** Default constructor. */
-  public PosKindExp(Position pos) {
-    this.pos = pos;
-  }
+    /** Default constructor.
+     */
+    public PosKindExp(Position pos) {
+        this.pos = pos;
+    }
 }

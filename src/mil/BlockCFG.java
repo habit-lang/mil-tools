@@ -17,58 +17,64 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BlockCFG extends CFG {
 
-  /** Block name. */
-  private Block b;
+    /** Block name. 
+     */
+    private Block b;
 
-  /** (non unit) parameters. */
-  Temp[] fparams;
+    /** (non unit) parameters. 
+     */
+    Temp[] fparams;
 
-  /** Default constructor. */
-  BlockCFG(Block b, Temp[] fparams) {
-    this.b = b;
-    this.fparams = fparams;
+    /** Default constructor.
+     */
+    BlockCFG(Block b, Temp[] fparams) {
+        this.b = b;
+        this.fparams = fparams;
+    
+        includedBlocks = b.identifyBlocks();
+        succs          = new Label[] { this.edge(this, b, fparams) };
+        findSuccs();
+      }
 
-    includedBlocks = b.identifyBlocks();
-    succs = new Label[] {this.edge(this, b, fparams)};
-    findSuccs();
-  }
+    private DefnVarMap dvm = new DefnVarMap();
 
-  private DefnVarMap dvm = new DefnVarMap();
+    VarMap getVarMap() { return dvm; }
 
-  VarMap getVarMap() {
-    return dvm;
-  }
+    /** Return a string that can be used as the name of this node in debugging
+     *  output. 
+     */
+    String nodeName() { return b.functionName(); }
 
-  /** Return a string that can be used as the name of this node in debugging output. */
-  String nodeName() {
-    return b.functionName();
-  }
+    /** Return a string with the options (e.g., fillcolor) for displaying
+     *  this CFG node. 
+     */
+    String dotAttrs() { return b.dotAttrs(); }
 
-  /** Return a string with the options (e.g., fillcolor) for displaying this CFG node. */
-  String dotAttrs() {
-    return b.dotAttrs();
-  }
+    /** Calculate an array of formal parameters for the associated LLVM
+     *  function definition. 
+     */
+    llvm.Local[] formals(LLVMMap lm, VarMap vm) {
+        llvm.Local[] formals = new llvm.Local[fparams.length];
+        for (int i=0; i<fparams.length; i++) {
+          formals[i] = vm.lookup(lm, fparams[i]);
+        }
+        return formals;
+      }
 
-  /** Calculate an array of formal parameters for the associated LLVM function definition. */
-  llvm.Local[] formals(LLVMMap lm, VarMap vm) {
-    llvm.Local[] formals = new llvm.Local[fparams.length];
-    for (int i = 0; i < fparams.length; i++) {
-      formals[i] = vm.lookup(lm, fparams[i]);
-    }
-    return formals;
-  }
-
-  /**
-   * Helper function for constructing a function definition with the given formal parameters and
-   * code by dispatching on the associated MIL Defn to collect additional details.
-   */
-  llvm.FuncDefn toLLVMFuncDefn(LLVMMap lm, llvm.Local[] formals, String[] ss, llvm.Code[] cs) {
-    return b.toLLVMFuncDefn(lm, dvm, formals, ss, cs, succs);
-  }
+    /** Helper function for constructing a function definition with the given
+     *  formal parameters and code by dispatching on the associated MIL Defn
+     *  to collect additional details. 
+     */
+    llvm.FuncDefn toLLVMFuncDefn(LLVMMap lm, llvm.Local[] formals, String[] ss, llvm.Code[] cs) {
+        return b.toLLVMFuncDefn(lm, dvm, formals, ss, cs, succs);
+      }
 }

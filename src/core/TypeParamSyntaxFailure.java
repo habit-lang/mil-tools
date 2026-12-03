@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class TypeParamSyntaxFailure extends Failure {
 
-  public TypeParamSyntaxFailure(TypeExp t) {
-    super(t.position(), "Syntax error in type parameter");
-  }
+    public TypeParamSyntaxFailure(TypeExp t) {
+        super(t.position(), "Syntax error in type parameter");
+      }
 }

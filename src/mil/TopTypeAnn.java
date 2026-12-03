@@ -17,37 +17,42 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class TopTypeAnn extends TypeAnn {
 
-  private TypeExp type;
+    private TypeExp type;
 
-  /** Default constructor. */
-  TopTypeAnn(Position pos, String[] ids, TypeExp type) {
-    super(pos, ids);
-    this.type = type;
-  }
-
-  private Scheme scheme;
-
-  /**
-   * Worker function for addTo(handler, milenv) that throws an exception if an error is detected.
-   */
-  void addTo(MILEnv milenv) throws Failure { // ids :: type
-    scheme = type.toScheme(milenv.getTyconEnv());
-  }
-
-  /**
-   * Perform scope analysis on this definition to ensure that all referenced identifiers are
-   * appropriately bound.
-   */
-  void inScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    for (int i = 0; i < ids.length; i++) {
-      Top t = milenv.mustFindTop(pos, ids[i]);
-      t.setDeclared(pos, scheme);
+    /** Default constructor.
+     */
+    TopTypeAnn(Position pos, String[] ids, TypeExp type) {
+        super(pos, ids);
+        this.type = type;
     }
-  }
+
+    private Scheme scheme;
+
+    /** Worker function for addTo(handler, milenv) that throws an exception
+     *  if an error is detected. 
+     */
+    void addTo(MILEnv milenv)
+      throws Failure { // ids :: type
+        scheme = type.toScheme(milenv.getTyconEnv());
+      }
+
+    /** Perform scope analysis on this definition to ensure that all referenced
+     *  identifiers are appropriately bound. 
+     */
+    void inScopeOf(Handler handler, MILEnv milenv)
+      throws Failure {
+        for (int i=0; i<ids.length;i++) {
+          Top t = milenv.mustFindTop(pos, ids[i]);
+          t.setDeclared(pos, scheme);
+        }
+      }
 }

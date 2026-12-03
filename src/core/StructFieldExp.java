@@ -17,23 +17,22 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
 import lc.TopBindings;
 import mil.*;
 
 public class StructFieldExp extends Name {
 
-  /** Default constructor. */
-  public StructFieldExp(Position pos, String id) {
-    super(pos, id);
-  }
+    /** Default constructor.
+     */
+    public StructFieldExp(Position pos, String id) {
+        super(pos, id);
+    }
 
-  public StructField makeField(Type type, int offset, int width) {
-    return new StructField(pos, id, type, offset, width);
-  }
+    public StructField makeField(Type type, int offset, int width) { return new StructField(pos, id, type, offset, width); }
 
-  public TopBindings coreBindings(TopBindings tbs) {
-    return tbs;
-  }
+    public TopBindings coreBindings(TopBindings tbs) {
+        return tbs;
+      }
 }

@@ -17,29 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for primitives that convert a Word to a Flag. */
+/** A base class for primitives that convert a Word to a Flag. 
+ */
 public abstract class PrimWtoF extends PrimSing {
 
-  /** Default constructor. */
-  public PrimWtoF(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimWtoF(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /** Primitive semantics: operators from Word to Flag. */
-  public abstract boolean op(long n);
+    /** Primitive semantics: operators from Word to Flag. 
+     */
+    public abstract boolean op(long n);
 
-  void exec(PrintWriter out, int fp, Value[] stack) throws Failure {
-    stack[fp] = new BoolValue(op(stack[fp].getInt()));
-  }
+    void exec(PrintWriter out, int fp, Value[] stack)
+      throws Failure { stack[fp] = new BoolValue(op(stack[fp].getInt())); }
 
-  /** Perform constant folding for a long-valued unary primitive. */
-  Code fold(long n) {
-    MILProgram.report("constant folding for " + getId());
-    return PrimCall.done(op(n));
-  }
+    /** Perform constant folding for a long-valued unary primitive. 
+     */
+    Code fold(long n) {
+        MILProgram.report("constant folding for " + getId());
+        return PrimCall.done(op(n));
+      }
 }

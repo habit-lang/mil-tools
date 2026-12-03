@@ -17,42 +17,41 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A lexical analyzer for the MIL language. */
+/** A lexical analyzer for the MIL language.
+ */
 class MILLexer extends LayoutLexer implements MILTokens {
 
-  /** Construct a lexical analyzer for the MIL language. */
-  MILLexer(Handler handler, boolean optional, Source source) {
-    super(handler, optional, source);
-    reserved.put("primitive", Integer.valueOf(PRIMITIVE));
-    reserved.put("return", Integer.valueOf(RETURN));
-    reserved.put("assert", Integer.valueOf(ASSERT));
-    reserved.put("@", Integer.valueOf(APPLY));
-    reserved.put(">>=", Integer.valueOf(TBIND));
-    reserved.put(Tycon.milArrowId, Integer.valueOf(MILTO));
-    nextToken(); // force reading of first token
-  }
+    /** Construct a lexical analyzer for the MIL language. 
+     */
+    MILLexer(Handler handler, boolean optional, Source source) {
+        super(handler, optional, source);
+        reserved.put("primitive",  Integer.valueOf(PRIMITIVE));
+        reserved.put("return",     Integer.valueOf(RETURN));
+        reserved.put("assert",     Integer.valueOf(ASSERT));
+        reserved.put("@",          Integer.valueOf(APPLY));
+        reserved.put(">>=",        Integer.valueOf(TBIND));
+        reserved.put(Tycon.milArrowId, Integer.valueOf(MILTO));
+        nextToken(); // force reading of first token
+      }
 
-  /** Return a printable representation of a token. */
-  public String describeToken(int token, String lexeme) {
-    switch (token) {
-      case PRIMITIVE:
-        return "\"primitive\" keyword";
-      case RETURN:
-        return "\"return\" keyword";
-      case ASSERT:
-        return "\"assert\" keyword";
-      case APPLY:
-        return "@";
-      case TBIND:
-        return ">>= (block type arrow)";
-      case MILTO:
-        return "\"" + Tycon.milArrowId + "\" symbol";
-      default:
-        return super.describeToken(token, lexeme);
-    }
-  }
+    /** Return a printable representation of a token. 
+     */
+    public String describeToken(int token, String lexeme) {
+        switch (token) {
+          case PRIMITIVE : return "\"primitive\" keyword";
+          case RETURN    : return "\"return\" keyword";
+          case ASSERT    : return "\"assert\" keyword";
+          case APPLY     : return "@";
+          case TBIND     : return ">>= (block type arrow)";
+          case MILTO     : return "\"" + Tycon.milArrowId + "\" symbol";
+          default        : return super.describeToken(token, lexeme);
+        }
+      }
 }

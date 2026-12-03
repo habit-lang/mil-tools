@@ -17,30 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a request to specialize a TopLevel definition. */
+/** Represents a request to specialize a TopLevel definition. 
+ */
 class SpecTopLevel extends SpecReq {
 
-  /** The original TopLevel. */
-  private TopLevel torig;
+    /** The original TopLevel. 
+     */
+    private TopLevel torig;
 
-  /** A specialized version of the TopLevel. */
-  private TopLevel tspec;
+    /** A specialized version of the TopLevel. 
+     */
+    private TopLevel tspec;
 
-  /** Default constructor. */
-  SpecTopLevel(TopLevel torig, TopLevel tspec) {
-    this.torig = torig;
-    this.tspec = tspec;
-  }
+    /** Default constructor.
+     */
+    SpecTopLevel(TopLevel torig, TopLevel tspec) {
+        this.torig = torig;
+        this.tspec = tspec;
+    }
 
-  /**
-   * Complete the construction of a specialized version of a definition in the original program as
-   * specified by a specialization request.
-   */
-  void specialize(MILSpec spec) {
-    tspec.specialize(spec, torig);
-  }
+    /** Complete the construction of a specialized version of a definition in the
+     *  original program as specified by a specialization request. 
+     */
+    void specialize(MILSpec spec) { tspec.specialize(spec, torig); }
 }

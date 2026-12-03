@@ -17,31 +17,32 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * An environment that extends the enclosing environment with bindings for an array of identifiers.
+/** An environment that extends the enclosing environment with
+ *  bindings for an array of identifiers. 
  */
 class VarsEnv extends Env {
 
-  private DefVar[] vs;
+    private DefVar[] vs;
 
-  /** Default constructor. */
-  VarsEnv(Env enclosing, DefVar[] vs) {
-    super(enclosing);
-    this.vs = vs;
-  }
-
-  /** Lookup the definition for an identifier in this environment node. */
-  DefVar findInThis(String id) {
-    for (int i = 0; i < vs.length; i++) {
-      if (vs[i].answersTo(id)) {
-        return vs[i];
-      }
+    /** Default constructor.
+     */
+    VarsEnv(Env enclosing, DefVar[] vs) {
+        super(enclosing);
+        this.vs = vs;
     }
-    return null;
-  }
+
+    /** Lookup the definition for an identifier in this environment node. 
+     */
+    DefVar findInThis(String id) {
+        for (int i=0; i<vs.length; i++) {
+          if (vs[i].answersTo(id)) {
+            return vs[i];
+          }
+        }
+        return null;
+      }
 }

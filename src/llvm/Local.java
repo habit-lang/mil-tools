@@ -17,37 +17,37 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Represents a local variable, like a register or temporary, that can be used to hold the result of
- * an LLVM operation.
+/** Represents a local variable, like a register or temporary, that can
+ *  be used to hold the result of an LLVM operation. 
  */
 public class Local extends Location {
 
-  /**
-   * A number that distinguishes this particular local from any other local in the same function.
-   */
-  private int num;
+    /** A number that distinguishes this particular local
+     *  from any other local in the same function. 
+     */
+    private int num;
 
-  /** Default constructor. */
-  public Local(Type ty, int num) {
-    super(ty);
-    this.num = num;
+    /** Default constructor.
+     */
+    public Local(Type ty, int num) {
+        super(ty);
+        this.num = num;
+    
+        str = "%r" + num; // "%r" prefix for "register"
+      }
 
-    str = "%r" + num; // "%r" prefix for "register"
-  }
+    /** Caches a string representation for this left hand side in LLVM
+     *  code. 
+     */
+    protected String str;
 
-  /** Caches a string representation for this left hand side in LLVM code. */
-  protected String str;
-
-  /**
-   * Return the LLVM name for this value. We provide a default definition that relies on the
-   * existence of an appendName() implementation, which has a default implementation in terms of
-   * getName(). To avoid an infinite loop, at least one of these methods must be implemented for
-   * every concrete instance of Value.
-   */
-  public String getName() {
-    return str;
-  }
+    /** Return the LLVM name for this value.  We provide a default definition
+     *  that relies on the existence of an appendName() implementation, which
+     *  has a default implementation in terms of getName().  To avoid an
+     *  infinite loop, at least one of these methods must be implemented for
+     *  every concrete instance of Value. 
+     */
+    public String getName() { return str; }
 }

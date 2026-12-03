@@ -17,36 +17,41 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BindExp extends CodeExp {
 
-  private String[] ids;
+    private String[] ids;
 
-  private TailExp texp;
+    private TailExp texp;
 
-  private CodeExp cexp;
+    private CodeExp cexp;
 
-  /** Default constructor. */
-  BindExp(Position pos, String[] ids, TailExp texp, CodeExp cexp) {
-    super(pos);
-    this.ids = ids;
-    this.texp = texp;
-    this.cexp = cexp;
-  }
+    /** Default constructor.
+     */
+    BindExp(Position pos, String[] ids, TailExp texp, CodeExp cexp) {
+        super(pos);
+        this.ids = ids;
+        this.texp = texp;
+        this.cexp = cexp;
+    }
 
-  /**
-   * Perform scope analysis on the AST for a sequence of code, checking that all of the referenced
-   * identifiers are in scope, introducing new temporaries for each identifier that is bound in a
-   * BindExp, and returning the corresponding MIL Code sequence.
-   */
-  Code inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv) throws Failure {
-    Temp[] vs = Temp.makeTemps(ids.length);
-    return new Bind(
-        vs,
-        texp.inScopeOf(handler, milenv, tenv),
-        cexp.inScopeOf(handler, milenv, new TempEnv(ids, vs, tenv)));
-  }
+    /** Perform scope analysis on the AST for a sequence of code, checking
+     *  that all of the referenced identifiers are in scope, introducing new
+     *  temporaries for each identifier that is bound in a BindExp, and
+     *  returning the corresponding MIL Code sequence. 
+     */
+    Code inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv)
+      throws Failure {
+        Temp[] vs = Temp.makeTemps(ids.length);
+        return new Bind(vs,
+                        texp.inScopeOf(handler, milenv, tenv),
+                        cexp.inScopeOf(handler, milenv,
+                          new TempEnv(ids, vs, tenv)));
+      }
 }

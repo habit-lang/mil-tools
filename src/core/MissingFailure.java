@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class MissingFailure extends Failure {
 
-  public MissingFailure(Position pos, String what, String unexpected) {
-    super(pos, "Missing " + what + " (unexpected " + unexpected + ")");
-  }
+    public MissingFailure(Position pos, String what, String unexpected) {
+        super(pos, "Missing " + what + " (unexpected " + unexpected + ")");
+      }
 }

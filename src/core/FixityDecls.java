@@ -17,23 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/**
- * A null-terminated linked list of FixityDecl objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of FixityDecl objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class FixityDecls {
 
-  public FixityDecl head;
+    public FixityDecl head;
 
-  public FixityDecls next;
+    public FixityDecls next;
 
-  /** Default constructor. */
-  public FixityDecls(FixityDecl head, FixityDecls next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public FixityDecls(FixityDecl head, FixityDecls next) {
+        this.head = head;
+        this.next = next;
+    }
 }

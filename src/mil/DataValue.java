@@ -17,31 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class DataValue extends Value {
 
-  private int tag;
+    private int tag;
 
-  private Value[] fields;
+    private Value[] fields;
 
-  /** Default constructor. */
-  DataValue(int tag, Value[] fields) {
-    this.tag = tag;
-    this.fields = fields;
-  }
+    /** Default constructor.
+     */
+    DataValue(int tag, Value[] fields) {
+        this.tag = tag;
+        this.fields = fields;
+    }
 
-  public String toString() {
-    return "tag: " + tag + ", " + fields.length + " fields";
-  }
+    public String toString() { return "tag: " + tag + ", " + fields.length + " fields"; }
 
-  int getTag() throws Failure {
-    return tag;
-  }
+    int getTag()
+      throws Failure { return tag; }
 
-  Value getComponent(int i) throws Failure {
-    return fields[i];
-  }
+    Value getComponent(int i)
+      throws Failure { return fields[i]; }
 }

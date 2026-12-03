@@ -17,12 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/** Represents a kind expression. */
+/** Represents a kind expression. 
+ */
 public abstract class KindExp {
 
-  public abstract Kind toKind() throws Failure;
+    public abstract Kind toKind()
+      throws Failure;
 }

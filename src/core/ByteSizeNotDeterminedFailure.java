@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class ByteSizeNotDeterminedFailure extends Failure {
 
-  public ByteSizeNotDeterminedFailure(Position pos, StructType st) {
-    super(pos, "Unable to determine a unique ByteSize value for " + st);
-  }
+    public ByteSizeNotDeterminedFailure(Position pos, StructType st) {
+        super(pos, "Unable to determine a unique ByteSize value for " + st);
+      }
 }

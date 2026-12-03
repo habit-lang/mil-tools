@@ -17,18 +17,19 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Zero extension to a larger bitsize. */
+/** Zero extension to a larger bitsize. 
+ */
 public class Zext extends Cast {
 
-  /** Default constructor. */
-  public Zext(Value v, Type ty) {
-    super(v, ty);
-  }
+    /** Default constructor.
+     */
+    public Zext(Value v, Type ty) {
+        super(v, ty);
+    }
 
-  /** Return the LLVM opcode for this cast operation. */
-  String castString() {
-    return "zext";
-  }
+    /** Return the LLVM opcode for this cast operation. 
+     */
+    String castString() { return "zext"; }
 }

@@ -17,31 +17,33 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 abstract class Env {
 
-  protected Env enclosing;
+    protected Env enclosing;
 
-  /** Default constructor. */
-  Env(Env enclosing) {
-    this.enclosing = enclosing;
-  }
-
-  /** Lookup the definition for a specific identifier in an environment. */
-  static DefVar find(String id, Env env) {
-    for (; env != null; env = env.enclosing) {
-      DefVar v = env.findInThis(id);
-      if (v != null) {
-        return v;
-      }
+    /** Default constructor.
+     */
+    Env(Env enclosing) {
+        this.enclosing = enclosing;
     }
-    return null;
-  }
 
-  /** Lookup the definition for an identifier in this environment node. */
-  abstract DefVar findInThis(String id);
+    /** Lookup the definition for a specific identifier in an environment. 
+     */
+    static DefVar find(String id, Env env) {
+        for (; env!=null; env=env.enclosing) {
+          DefVar v = env.findInThis(id);
+          if (v!=null) {
+            return v;
+          }
+        }
+        return null;
+      }
+
+    /** Lookup the definition for an identifier in this environment node. 
+     */
+    abstract DefVar findInThis(String id);
 }

@@ -17,63 +17,60 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for primitive relational operators on Words. */
+/** A base class for primitive relational operators on Words. 
+ */
 public abstract class PrimRelOp extends PrimSing {
 
-  /** Default constructor. */
-  public PrimRelOp(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimRelOp(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /** Primitive semantics: comparisons of Word values. */
-  public abstract boolean op(long n, long m);
+    /** Primitive semantics: comparisons of Word values. 
+     */
+    public abstract boolean op(long n, long m);
 
-  void exec(PrintWriter out, int fp, Value[] stack) throws Failure {
-    stack[fp] = BoolValue.make(op(stack[fp].getInt(), stack[fp + 1].getInt()));
-  }
+    void exec(PrintWriter out, int fp, Value[] stack)
+      throws Failure {
+        stack[fp] = BoolValue.make(op(stack[fp].getInt(), stack[fp+1].getInt()));
+      }
 
-  Code fold(long n, long m) {
-    MILProgram.report("constant folding for " + getId());
-    return new Done(new Return(Flag.fromBool(op(n, m))));
-  }
+    Code fold(long n, long m) {
+        MILProgram.report("constant folding for " + getId());
+        return new Done(new Return(Flag.fromBool(op(n, m))));
+      }
 
-  /**
-   * Generate code for a MIL PrimCall with the specified arguments in a context where the primitive
-   * is not expected to produce any results, but execution is expected to continue with the given
-   * code.
-   */
-  llvm.Code toLLVMPrimVoid(
-      LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Code c) {
-    debug.Internal.error(id + " is not a void primitive");
-    return c;
-  }
+    /** Generate code for a MIL PrimCall with the specified arguments in a
+     *  context where the primitive is not expected to produce any results,
+     *  but execution is expected to continue with the given code. 
+     */
+    llvm.Code toLLVMPrimVoid(LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Code c) {
+        debug.Internal.error(id + " is not a void primitive");
+        return c;
+      }
 
-  /**
-   * Generate code for a MIL PrimCall with the specified arguments in a context where the primitive
-   * is expected to return a result (that should be captured in the specified lhs), and then
-   * execution is expected to continue on to the specified code, c.
-   */
-  llvm.Code toLLVMPrimCont(
-      LLVMMap lm,
-      VarMap vm,
-      TempSubst s,
-      Atom[] args,
-      boolean isTail,
-      llvm.Local lhs,
-      llvm.Code c) {
-    return new llvm.Op(
-        lhs,
-        this.op(llvm.Type.word(), args[0].toLLVMAtom(lm, vm, s), args[1].toLLVMAtom(lm, vm, s)),
-        c);
-  }
+    /** Generate code for a MIL PrimCall with the specified arguments in a
+     *  context where the primitive is expected to return a result (that should
+     *  be captured in the specified lhs), and then execution is expected to
+     *  continue on to the specified code, c. 
+     */
+    llvm.Code toLLVMPrimCont(LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Local lhs, llvm.Code c) {
+        return new llvm.Op(lhs,
+          this.op(llvm.Type.word(),
+            args[0].toLLVMAtom(lm, vm, s),
+            args[1].toLLVMAtom(lm, vm, s)), c);
+      }
 
-  /**
-   * Generate an LLVM right hand side for this binary MIL primitive with the given values as input.
-   */
-  abstract llvm.Rhs op(llvm.Type ty, llvm.Value l, llvm.Value r);
+    /** Generate an LLVM right hand side for this binary MIL primitive with
+     *  the given values as input. 
+     */
+    abstract llvm.Rhs op(llvm.Type ty, llvm.Value l, llvm.Value r);
 }

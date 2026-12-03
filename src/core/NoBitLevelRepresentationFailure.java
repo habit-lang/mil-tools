@@ -17,13 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NoBitLevelRepresentationFailure extends Failure {
 
-  public NoBitLevelRepresentationFailure(Position pos, Type type) {
-    super(pos, "Cannot determine bit level representation for values of type " + type);
-  }
+    public NoBitLevelRepresentationFailure(Position pos, Type type) {
+        super(pos,
+          "Cannot determine bit level representation for values of type " + type);
+      }
 }

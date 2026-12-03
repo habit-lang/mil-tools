@@ -17,24 +17,25 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/** An environment that extends the enclosing environment with a binding for a single identifier. */
+/** An environment that extends the enclosing environment with
+ *  a binding for a single identifier. 
+ */
 class VarEnv extends Env {
 
-  private DefVar v;
+    private DefVar v;
 
-  /** Default constructor. */
-  VarEnv(Env enclosing, DefVar v) {
-    super(enclosing);
-    this.v = v;
-  }
+    /** Default constructor.
+     */
+    VarEnv(Env enclosing, DefVar v) {
+        super(enclosing);
+        this.v = v;
+    }
 
-  /** Lookup the definition for an identifier in this environment node. */
-  DefVar findInThis(String id) {
-    return v.answersTo(id) ? v : null;
-  }
+    /** Lookup the definition for an identifier in this environment node. 
+     */
+    DefVar findInThis(String id) { return v.answersTo(id) ? v : null; }
 }

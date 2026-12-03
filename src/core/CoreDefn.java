@@ -17,143 +17,141 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
 import lc.TopBindings;
 import mil.*;
 
 public abstract class CoreDefn {
 
-  protected Position pos;
+    protected Position pos;
 
-  /** Default constructor. */
-  public CoreDefn(Position pos) {
-    this.pos = pos;
-  }
-
-  public boolean answersTo(String id) {
-    return false;
-  }
-
-  /** Records the successors/callees of this node. */
-  private CoreDefns callees = null;
-
-  /** Records the predecessors/callers of this node. */
-  private CoreDefns callers = null;
-
-  /** Update callees/callers information with dependencies. */
-  public void calls(CoreDefns xs) {
-    for (callees = xs; xs != null; xs = xs.next) {
-      xs.head.callers = new CoreDefns(this, xs.head.callers);
+    /** Default constructor.
+     */
+    public CoreDefn(Position pos) {
+        this.pos = pos;
     }
-  }
 
-  /**
-   * Flag to indicate that this node has been visited during the depth-first search of the forward
-   * dependency graph.
-   */
-  private boolean visited = false;
+    public boolean answersTo(String id) { return false; }
 
-  /** Visit this X during a depth-first search of the forward dependency graph. */
-  CoreDefns forwardVisit(CoreDefns result) {
-    if (!this.visited) {
-      this.visited = true;
-      return new CoreDefns(this, CoreDefns.searchForward(this.callees, result));
-    }
-    return result;
-  }
+    /** Records the successors/callees of this node. 
+     */
+    private CoreDefns callees = null;
 
-  /**
-   * Records the binding scc in which this binding has been placed. This field is initialized to
-   * null but is set to the appropriate binding scc during dependency analysis.
-   */
-  private CoreDefnSCC scc = null;
+    /** Records the predecessors/callers of this node. 
+     */
+    private CoreDefns callers = null;
 
-  /** Return the binding scc that contains this binding. */
-  public CoreDefnSCC getScc() {
-    return scc;
-  }
-
-  /**
-   * Visit this binding during a depth-first search of the reverse dependency graph. The scc
-   * parameter is the binding scc in which all unvisited bindings that we find should be placed.
-   */
-  void reverseVisit(CoreDefnSCC scc) {
-    if (this.scc == null) {
-      // If we arrive at a binding that hasn't been allocated to any
-      // SCC, then we should put it in this SCC.
-      this.scc = scc;
-      scc.add(this);
-      for (CoreDefns callers = this.callers; callers != null; callers = callers.next) {
-        callers.head.reverseVisit(scc);
+    /** Update callees/callers information with dependencies. 
+     */
+    public void calls(CoreDefns xs) {
+        for (callees=xs; xs!=null; xs=xs.next) {
+          xs.head.callers = new CoreDefns(this, xs.head.callers);
+        }
       }
-    } else if (this.scc == scc) {
-      // If we arrive at a binding that has the same binding scc
-      // as the one we're building, then we know that it is recursive.
-      scc.setRecursive();
-      return;
-    } else {
-      // The only remaining possibility is that we've strayed outside
-      // the binding scc we're building to a scc that *depends on*
-      // the one we're building.  In other words, we've found a binding
-      // scc dependency from this.scc to scc.
-      CoreDefnSCC.addDependency(this.scc, scc);
+
+    /** Flag to indicate that this node has been visited during the
+     *  depth-first search of the forward dependency graph. 
+     */
+    private boolean visited = false;
+
+    /** Visit this X during a depth-first search of the forward
+     *  dependency graph. 
+     */
+    CoreDefns forwardVisit(CoreDefns result) {
+        if (!this.visited) {
+          this.visited = true;
+          return new CoreDefns(this, CoreDefns.searchForward(this.callees, result));
+        }
+        return result;
+      }
+
+    /** Records the binding scc in which this binding has been placed.
+     *  This field is initialized to null but is set to the appropriate
+     *  binding scc during dependency analysis. 
+     */
+    private CoreDefnSCC scc = null;
+
+    /** Return the binding scc that contains this binding. 
+     */
+    public CoreDefnSCC getScc() {
+        return scc;
     }
-  }
 
-  /** Add this value to the front of a list if it is not already present. */
-  public CoreDefns uniqueCons(CoreDefns xs) {
-    return CoreDefns.isIn(this, xs) ? xs : new CoreDefns(this, xs);
-  }
+    /** Visit this binding during a depth-first search of the reverse
+     *  dependency graph.  The scc parameter is the binding scc in
+     *  which all unvisited bindings that we find should be placed. 
+     */
+    void reverseVisit(CoreDefnSCC scc) {
+        if (this.scc==null) {
+          // If we arrive at a binding that hasn't been allocated to any
+          // SCC, then we should put it in this SCC.
+          this.scc = scc;
+          scc.add(this);
+          for (CoreDefns callers=this.callers; callers!=null; callers=callers.next) {
+            callers.head.reverseVisit(scc);
+          }
+        } else if (this.scc==scc) {
+          // If we arrive at a binding that has the same binding scc
+          // as the one we're building, then we know that it is recursive.
+          scc.setRecursive();
+          return;
+        } else {
+          // The only remaining possibility is that we've strayed outside
+          // the binding scc we're building to a scc that *depends on*
+          // the one we're building.  In other words, we've found a binding
+          // scc dependency from this.scc to scc.
+          CoreDefnSCC.addDependency(this.scc, scc);
+        }
+      }
 
-  public void setRecursive() {
-    /* by default, no action is required */
-  }
+    /** Add this value to the front of a list if it is not already present. 
+     */
+    public CoreDefns uniqueCons(CoreDefns xs) { return CoreDefns.isIn(this, xs) ? xs : new CoreDefns(this, xs); }
 
-  /** Add environment entries for the type constructors introduced in this definition. */
-  public abstract void introduceTycons(Handler handler, TyconEnv env);
+    public void setRecursive() { /* by default, no action is required */ }
 
-  /**
-   * Determine the list of type definitions (a sublist of defns) that this particular definition
-   * depends on.
-   */
-  public abstract void scopeDefn(Handler handler, TyconDeps tdeps, TyconEnv env) throws Failure;
+    /** Add environment entries for the type constructors introduced in this
+     *  definition. 
+     */
+    public abstract void introduceTycons(Handler handler, TyconEnv env);
 
-  public abstract void kindInfer(Handler handler);
+    /** Determine the list of type definitions (a sublist of defns) that this
+     *  particular definition depends on.
+     */
+    public abstract void scopeDefn(Handler handler, TyconDeps tdeps, TyconEnv env)
+      throws Failure;
 
-  /** Default kind variables to STAR, unless they have already been bound. */
-  public abstract void defaultKinds();
+    public abstract void kindInfer(Handler handler);
 
-  /** Initialize size information for this definition, if appropriate. */
-  void initSizes(Handler handler) {
-    /* Nothing to do here */
-  }
+    /** Default kind variables to STAR, unless they have already been bound. 
+     */
+    public abstract void defaultKinds();
 
-  /**
-   * Initialize linear equation to calculate size information for this definition, if appropriate.
-   */
-  public LinearEqns initEqns(Handler handler, LinearEqns eqns) {
-    return eqns;
-  }
+    /** Initialize size information for this definition, if appropriate. 
+     */
+    void initSizes(Handler handler) { /* Nothing to do here */ }
 
-  void checkSizes() throws Failure {
-    /* do nothing */
-  }
+    /** Initialize linear equation to calculate size information for this
+     *  definition, if appropriate. 
+     */
+    public LinearEqns initEqns(Handler handler, LinearEqns eqns) { return eqns; }
 
-  BitdataDefn checkPats() throws Failure {
-    return null;
-  }
+    void checkSizes()
+      throws Failure { /* do nothing */ }
 
-  /** Calculate types for each of the values that are introduced by this definition. */
-  public abstract void calcCfuns(Handler handler);
+    BitdataDefn checkPats()
+      throws Failure { return null; }
 
-  /**
-   * Extend the specified MIL environment with entries for any functions or values introduced in
-   * this definition.
-   */
-  public abstract void addToMILEnv(Handler handler, CoreProgram prog, MILEnv milenv);
+    /** Calculate types for each of the values that are introduced by this
+     *  definition. 
+     */
+    public abstract void calcCfuns(Handler handler);
 
-  public TopBindings coreBindings(TopBindings tbs) {
-    return tbs;
-  }
+    /** Extend the specified MIL environment with entries for any functions
+     *  or values introduced in this definition. 
+     */
+    public abstract void addToMILEnv(Handler handler, CoreProgram prog, MILEnv milenv);
+
+    public TopBindings coreBindings(TopBindings tbs) { return tbs; }
 }

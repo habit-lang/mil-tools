@@ -17,17 +17,18 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * Represents a continuation that takes an atom containing the result of a previous calculation and
- * returns a code sequence that uses that atom to complete a computation.
+/** Represents a continuation that takes an atom containing the result
+ *  of a previous calculation and returns a code sequence that uses that
+ *  atom to complete a computation. 
  */
 abstract class AtomCont {
 
-  /** Invoke this AtomCont with the given Atom to be embedded in a complete code sequence. */
-  abstract Code with(final Atom v);
+    /** Invoke this AtomCont with the given Atom to be embedded in a
+     *  complete code sequence. 
+     */
+    abstract Code with(final Atom v);
 }

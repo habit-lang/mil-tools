@@ -17,101 +17,98 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Represents a polymorphic allocator type with some generic variables that are bound by the given
- * prefix.
+/** Represents a polymorphic allocator type with some generic variables
+ *  that are bound by the given prefix. 
  */
 class PolyAllocType extends AllocType {
 
-  private Prefix prefix;
+    private Prefix prefix;
 
-  /** Default constructor. */
-  PolyAllocType(Type[] stored, Type result, Prefix prefix) {
-    super(stored, result);
-    this.prefix = prefix;
-  }
-
-  /**
-   * Construct a printable representation of a block type. This method is not intended for use with
-   * TIndAllocTypes; that case is technically covered by the default definition for BlockType but
-   * should not be expected to give useful results because it ignores the type environment.
-   */
-  public String toString() {
-    return toString(prefix);
-  }
-
-  /**
-   * Calculate a type scheme for a curried constructor function corresponding to this AllocType.
-   * This method is only intended to be used on AllocTypes resulting from explicit declarations or
-   * generalization (i.e., no TIndAllocType objects).
-   */
-  public Scheme toScheme() {
-    return prefix.forall(toType());
-  }
-
-  /**
-   * Instantiate this AllocType, creating a monomorphic instance (either an AllocType or a
-   * TIndAllocType) in which any universally quantified variables bound to fresh type variables.
-   */
-  public AllocType instantiate() {
-    return prefix.instantiateAllocType(stored, result);
-  }
-
-  /**
-   * Generalize this monomorphic AllocType to a polymorphic type using the specified list of generic
-   * variables.
-   */
-  public AllocType generalize(TVar[] generics) {
-    // TODO: could omit this case; covered by AllocType branch.
-    // Should not be called with a PolyAllocType ...
-    debug.Internal.error("generalize on PolyAllocType");
-    return null;
-  }
-
-  /**
-   * Test whether two allocator types are alpha equivalent. We assume that this method will only be
-   * used with AllocType and PolyAllocType objects (i.e., not TIndAllocType) because these are the
-   * only forms of AllocTypes that can be obtained as the result of generalization or an explicity
-   * declared type.
-   */
-  public boolean alphaEquiv(AllocType at) {
-    return at.alphaAllocType(this, prefix.isEmpty() ? null : new TGenCorresp());
-  }
-
-  /** Test to see if this allocator type is monomorphic. */
-  public AllocType isMonomorphic() {
-    return null;
-  }
-
-  /** Instantiate this AllocType, ensuring that the result is a newly allocated object. */
-  AllocType freshInstantiate() {
-    return instantiate();
-  }
-
-  /** Calculate a new version of this allocator type with canonical components. */
-  AllocType canonAllocType(TypeSet set) {
-    return instantiate().canonAllocType(set).generalize();
-  }
-
-  /** Apply the given substitution to this AllocType. */
-  AllocType apply(TVarSubst s) {
-    debug.Internal.error("Unable to specialize polymorphic allocator type");
-    return null;
-  }
-
-  /**
-   * Construct a substitution by matching this (potentially polymorphic) AllocType against a
-   * monomorphic instance.
-   */
-  TVarSubst specializingSubst(TVar[] generics, AllocType inst) {
-    Type[] tenv = prefix.instantiate();
-    if (tenv.length != generics.length || !this.match(tenv, inst, null)) {
-      debug.Internal.error("specializingSubst fails on PolyAllocType");
+    /** Default constructor.
+     */
+    PolyAllocType(Type[] stored, Type result, Prefix prefix) {
+        super(stored, result);
+        this.prefix = prefix;
     }
-    return TVarSubst.make(generics, tenv);
-  }
+
+    /** Construct a printable representation of a block type.  This method
+     *  is not intended for use with TIndAllocTypes; that case is technically
+     *  covered by the default definition for BlockType but should not be
+     *  expected to give useful results because it ignores the type
+     *  environment. 
+     */
+    public String toString() { return toString(prefix); }
+
+    /** Calculate a type scheme for a curried constructor function
+     *  corresponding to this AllocType. This method is only intended to
+     *  be used on AllocTypes resulting from explicit declarations or
+     *  generalization (i.e., no TIndAllocType objects). 
+     */
+    public Scheme toScheme() { return prefix.forall(toType()); }
+
+    /** Instantiate this AllocType, creating a monomorphic instance (either
+     *  an AllocType or a TIndAllocType) in which any universally quantified
+     *  variables bound to fresh type variables. 
+     */
+    public AllocType instantiate() { return prefix.instantiateAllocType(stored, result); }
+
+    /** Generalize this monomorphic AllocType to a polymorphic type using
+     *  the specified list of generic variables. 
+     */
+    public AllocType generalize(TVar[] generics) {
+        // TODO: could omit this case; covered by AllocType branch.
+        // Should not be called with a PolyAllocType ...
+        debug.Internal.error("generalize on PolyAllocType");
+        return null;
+      }
+
+    /** Test whether two allocator types are alpha equivalent.
+     *  We assume that this method will only be used with AllocType and
+     *  PolyAllocType objects (i.e., not TIndAllocType) because these are
+     *  the only forms of AllocTypes that can be obtained as the result of
+     *  generalization or an explicity declared type. 
+     */
+    public boolean alphaEquiv(AllocType at) {
+        return at.alphaAllocType(this, prefix.isEmpty()
+                                         ? null : new TGenCorresp()); }
+
+    /** Test to see if this allocator type is monomorphic. 
+     */
+    public AllocType isMonomorphic() { return null; }
+
+    /** Instantiate this AllocType, ensuring that the result is a newly
+     *  allocated object. 
+     */
+    AllocType freshInstantiate() { return instantiate(); }
+
+    /** Calculate a new version of this allocator type with canonical
+     *  components. 
+     */
+    AllocType canonAllocType(TypeSet set) { return instantiate().canonAllocType(set)
+        .generalize(); }
+
+    /** Apply the given substitution to this AllocType. 
+     */
+    AllocType apply(TVarSubst s) {
+        debug.Internal.error("Unable to specialize polymorphic allocator type");
+        return null;
+      }
+
+    /** Construct a substitution by matching this (potentially polymorphic)
+     *  AllocType against a monomorphic instance. 
+     */
+    TVarSubst specializingSubst(TVar[] generics, AllocType inst) {
+        Type[] tenv = prefix.instantiate();
+        if (tenv.length!=generics.length || !this.match(tenv, inst, null)) {
+          debug.Internal.error("specializingSubst fails on PolyAllocType");
+        }
+        return TVarSubst.make(generics, tenv);
+      }
 }

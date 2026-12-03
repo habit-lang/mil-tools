@@ -17,23 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of BlockCall objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of BlockCall objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class BlockCalls {
 
-  public BlockCall head;
+    public BlockCall head;
 
-  public BlockCalls next;
+    public BlockCalls next;
 
-  /** Default constructor. */
-  public BlockCalls(BlockCall head, BlockCalls next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public BlockCalls(BlockCall head, BlockCalls next) {
+        this.head = head;
+        this.next = next;
+    }
 }

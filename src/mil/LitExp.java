@@ -17,24 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class LitExp extends AtomExp {
 
-  private Atom a;
+    private Atom a;
 
-  /** Default constructor. */
-  LitExp(Atom a) {
-    this.a = a;
-  }
+    /** Default constructor.
+     */
+    LitExp(Atom a) {
+        this.a = a;
+    }
 
-  /**
-   * Perform scope analysis on this AtomExp, checking that any referenced identifier is in scope,
-   * and returning a corresponding MIL Atom.
-   */
-  Atom inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv) throws Failure {
-    return a;
-  }
+    /** Perform scope analysis on this AtomExp, checking that any referenced
+     *  identifier is in scope, and returning a corresponding MIL Atom. 
+     */
+    Atom inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv)
+      throws Failure { return a; }
 }

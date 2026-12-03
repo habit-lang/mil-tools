@@ -17,26 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class LCClosureDefn extends ClosureDefn {
 
-  private Type result;
+    private Type result;
 
-  LCClosureDefn(Position pos, Type result, Temp[] args, Tail tail) {
-    super(pos, (Temp[]) null, args, tail);
-    this.result = result;
-  }
+    LCClosureDefn(Position pos, Type result, Temp[] args, Tail tail) {
+        super(pos, (Temp[])null, args, tail);
+        this.result = result;
+      }
 
-  public Temp[] addArgs() throws Failure {
-    if (params == null) { // compute stored params on first visit
-      params = Temps.toArray(Temps.remove(args, tail.addArgs(null)));
-      AllocType at = new AllocType(Temp.types(params), result);
-      declared = at.generalize();
-    }
-    return params;
-  }
+    public Temp[] addArgs()
+      throws Failure {
+            if (params==null) { // compute stored params on first visit
+              params       = Temps.toArray(Temps.remove(args, tail.addArgs(null)));
+              AllocType at = new AllocType(Temp.types(params), result);
+              declared     = at.generalize();
+            }
+            return params;
+          }
 }

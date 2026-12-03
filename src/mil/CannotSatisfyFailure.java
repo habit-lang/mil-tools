@@ -17,13 +17,16 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class CannotSatisfyFailure extends Failure {
 
-  public CannotSatisfyFailure(LinearEqn eqn) {
-    super(eqn.getPos(), "Cannot satisfy constraint " + eqn);
-  }
+    public CannotSatisfyFailure(LinearEqn eqn) {
+        super(eqn.getPos(), "Cannot satisfy constraint " + eqn);
+      }
 }

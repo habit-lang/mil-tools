@@ -17,22 +17,22 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
 import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NatDivOp extends NatArithOp {
 
-  public String toString() {
-    return "/";
-  }
+    public String toString() { return "/"; }
 
-  public BigInteger op(BigInteger m, BigInteger n) throws ArithmeticException {
-    BigInteger[] qr = m.divideAndRemainder(n);
-    if (qr[1].signum() != 0) {
-      throw new ArithmeticException("Result of division leaves a remainder");
-    }
-    return qr[0];
-  }
+    public BigInteger op(BigInteger m, BigInteger n)
+      throws ArithmeticException {
+        BigInteger[] qr = m.divideAndRemainder(n);
+        if (qr[1].signum()!=0) {
+          throw new ArithmeticException(
+                       "Result of division leaves a remainder");
+        }
+        return qr[0];
+      }
 }

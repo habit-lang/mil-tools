@@ -17,146 +17,140 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class Prefix {
 
-  private Tyvar[] vars;
+    private Tyvar[] vars;
 
-  /** Default constructor. */
-  public Prefix(Tyvar[] vars) {
-    this.vars = vars;
-    numGenerics = vars.length;
-  }
+    /** Default constructor.
+     */
+    public Prefix(Tyvar[] vars) {
+        this.vars = vars;
+     numGenerics = vars.length; }
 
-  private int numGenerics;
+    private int numGenerics;
 
-  public Prefix() {
-    this(Tyvar.noTyvars);
-  }
+    public Prefix() { this(Tyvar.noTyvars); }
 
-  public Tyvar getGen(int i) {
-    return vars[i];
-  }
+    public Tyvar getGen(int i) { return vars[i]; }
 
-  public int numGenerics() {
-    return numGenerics;
-  }
+    public int numGenerics() { return numGenerics; }
 
-  public boolean isEmpty() {
-    return numGenerics == 0;
-  }
+    public boolean isEmpty() { return numGenerics==0; }
 
-  /** Add a variable to the end of this prefix, returning the offset at which it is added. */
-  public int add(Tyvar var) {
-    if (numGenerics >= vars.length) {
-      Tyvar[] newvars = new Tyvar[Math.max(1, 2 * numGenerics)];
-      for (int offset = 0; offset < numGenerics; offset++) {
-        newvars[offset] = vars[offset];
+    /** Add a variable to the end of this prefix, returning the offset at
+     *  which it is added. 
+     */
+    public int add(Tyvar var) {
+        if (numGenerics>=vars.length) {
+          Tyvar[] newvars = new Tyvar[Math.max(1,2*numGenerics)];
+          for (int offset=0; offset<numGenerics; offset++) {
+            newvars[offset] = vars[offset];
+          }
+          vars = newvars;
+        }
+        vars[numGenerics] = var;
+        return numGenerics++;
       }
-      vars = newvars;
-    }
-    vars[numGenerics] = var;
-    return numGenerics++;
-  }
 
-  /**
-   * Find a variable in this prefix, returning the offset at which it appears, or else a negative
-   * result.
-   */
-  public int find(Tyvar var) {
-    for (int offset = 0; offset < numGenerics; offset++) {
-      if (vars[offset] == var) {
-        return offset;
+    /** Find a variable in this prefix, returning the offset at which it
+     *  appears, or else a negative result. 
+     */
+    public int find(Tyvar var) {
+        for (int offset=0; offset<numGenerics; offset++) {
+          if (vars[offset]==var) {
+            return offset;
+          }
+        }
+        return (-1);
       }
-    }
-    return (-1);
-  }
 
-  /**
-   * Generate a type scheme that uses this prefix to specify the quantified variables in the given
-   * type. If the prefix is empty, then we can return the type directly, without constructing a
-   * Forall object.
-   */
-  public Scheme forall(Type type) {
-    return (numGenerics > 0) ? new Forall(this, type) : type;
-  }
+    /** Generate a type scheme that uses this prefix to specify the
+     *  quantified variables in the given type.  If the prefix is empty,
+     *  then we can return the type directly, without constructing a
+     *  Forall object. 
+     */
+    public Scheme forall(Type type) {
+        return (numGenerics>0) ? new Forall(this, type) : type;
+      }
 
-  public static final Prefix star = new Prefix(new Tyvar[] {Tyvar.star});
+    public static final Prefix star = new Prefix(new Tyvar[] {Tyvar.star});
 
-  public static final Prefix nat = new Prefix(new Tyvar[] {Tyvar.nat});
+    public static final Prefix nat = new Prefix(new Tyvar[] {Tyvar.nat});
 
-  public static final Prefix area = new Prefix(new Tyvar[] {Tyvar.area});
+    public static final Prefix area = new Prefix(new Tyvar[] {Tyvar.area});
 
-  public static final Prefix tuple = new Prefix(new Tyvar[] {Tyvar.tuple});
+    public static final Prefix tuple = new Prefix(new Tyvar[] {Tyvar.tuple});
 
-  public static final Prefix nat_nat = new Prefix(new Tyvar[] {Tyvar.nat, Tyvar.nat});
+    public static final Prefix nat_nat = new Prefix(new Tyvar[] {Tyvar.nat,  Tyvar.nat});
 
-  public static final Prefix star_star = new Prefix(new Tyvar[] {Tyvar.star, Tyvar.star});
+    public static final Prefix star_star = new Prefix(new Tyvar[] {Tyvar.star, Tyvar.star});
 
-  public static final Prefix star_nat = new Prefix(new Tyvar[] {Tyvar.star, Tyvar.nat});
+    public static final Prefix star_nat = new Prefix(new Tyvar[] {Tyvar.star, Tyvar.nat});
 
-  public static final Prefix nat_star = new Prefix(new Tyvar[] {Tyvar.nat, Tyvar.star});
+    public static final Prefix nat_star = new Prefix(new Tyvar[] {Tyvar.nat,  Tyvar.star});
 
-  public static final Prefix nat_area = new Prefix(new Tyvar[] {Tyvar.nat, Tyvar.area});
+    public static final Prefix nat_area = new Prefix(new Tyvar[] {Tyvar.nat,  Tyvar.area});
 
-  public static final Prefix nat_nat_nat =
-      new Prefix(new Tyvar[] {Tyvar.nat, Tyvar.nat, Tyvar.nat});
+    public static final Prefix nat_nat_nat = new Prefix(new Tyvar[] {Tyvar.nat,  Tyvar.nat, Tyvar.nat});
 
-  public static final Prefix star_nat_nat =
-      new Prefix(new Tyvar[] {Tyvar.star, Tyvar.nat, Tyvar.nat});
+    public static final Prefix star_nat_nat = new Prefix(new Tyvar[] {Tyvar.star, Tyvar.nat, Tyvar.nat});
 
-  public static final Prefix area_lab_area =
-      new Prefix(new Tyvar[] {Tyvar.area, Tyvar.lab, Tyvar.area});
+    public static final Prefix area_lab_area = new Prefix(new Tyvar[] {Tyvar.area, Tyvar.lab, Tyvar.area});
 
-  /** Construct a prefix from a list of type variables. */
-  public Prefix(TVar[] vs) {
-    this(TVar.toSig(vs));
-  }
+    /** Construct a prefix from a list of type variables. 
+     */
+    public Prefix(TVar[] vs) { this(TVar.toSig(vs)); }
 
-  public Type[] instantiate() {
-    Type[] tenv = new Type[numGenerics];
-    for (int i = 0; i < numGenerics; i++) {
-      tenv[i] = new TVar(vars[i]);
-    }
-    return tenv;
-  }
+    public Type[] instantiate() {
+        Type[] tenv = new Type[numGenerics];
+        for (int i=0; i<numGenerics; i++) {
+          tenv[i] = new TVar(vars[i]);
+        }
+        return tenv;
+      }
 
-  /**
-   * Create a polymorphic BlockType that uses this Prefix to document the generic variables in the
-   * type. (If the Prefix is empty, then the result can be described by a simple BlockType.)
-   */
-  public BlockType forall(Type dom, Type rng) {
-    return (numGenerics > 0) ? new PolyBlockType(dom, rng, this) : new BlockType(dom, rng);
-  }
+    /** Create a polymorphic BlockType that uses this Prefix to document the
+     *  generic variables in the type. (If the Prefix is empty, then the
+     *  result can be described by a simple BlockType.) 
+     */
+    public BlockType forall(Type dom, Type rng) {
+        return (numGenerics>0)
+             ? new PolyBlockType(dom, rng, this)
+             : new BlockType(dom, rng);
+      }
 
-  /**
-   * Create a fresh instance of a BlockType using this prefix to determine whether we need to
-   * allocate any fresh type variables.
-   */
-  public BlockType instantiateBlockType(Type dom, Type rng) {
-    return (numGenerics > 0) ? new TIndBlockType(dom, rng, instantiate()) : new BlockType(dom, rng);
-  }
+    /** Create a fresh instance of a BlockType using this prefix to determine
+     *  whether we need to allocate any fresh type variables. 
+     */
+    public BlockType instantiateBlockType(Type dom, Type rng) {
+        return (numGenerics>0)
+             ? new TIndBlockType(dom, rng, instantiate())
+             : new BlockType(dom, rng);
+      }
 
-  /**
-   * Create a polymorphic AllocType that uses this Prefix to document the generic variables in the
-   * type. (If the Prefix is empty, then the result can be described by a simple AllocType.)
-   */
-  public AllocType forall(Type[] stored, Type result) {
-    return (numGenerics > 0)
-        ? new PolyAllocType(stored, result, this)
-        : new AllocType(stored, result);
-  }
+    /** Create a polymorphic AllocType that uses this Prefix to document the
+     *  generic variables in the type.  (If the Prefix is empty, then the
+     *  result can be described by a simple AllocType.) 
+     */
+    public AllocType forall(Type[] stored, Type result) {
+        return (numGenerics>0)
+             ? new PolyAllocType(stored, result, this)
+             : new AllocType(stored, result);
+      }
 
-  /**
-   * Create a fresh instance of an AllocType using this prefix to determine whether we need to
-   * allocate any fresh type variables.
-   */
-  public AllocType instantiateAllocType(Type[] stored, Type result) {
-    return (numGenerics > 0)
-        ? new TIndAllocType(stored, result, instantiate())
-        : new AllocType(stored, result);
-  }
+    /** Create a fresh instance of an AllocType using this prefix to
+     *  determine whether we need to allocate any fresh type variables. 
+     */
+    public AllocType instantiateAllocType(Type[] stored, Type result) {
+        return (numGenerics>0)
+             ? new TIndAllocType(stored, result, instantiate())
+             : new AllocType(stored, result);
+      }
 }

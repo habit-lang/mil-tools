@@ -17,45 +17,50 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BlockTypeAnn extends TypeAnn {
 
-  private TypeExp dom;
+    private TypeExp dom;
 
-  private TypeExp rng;
+    private TypeExp rng;
 
-  /** Default constructor. */
-  BlockTypeAnn(Position pos, String[] ids, TypeExp dom, TypeExp rng) {
-    super(pos, ids);
-    this.dom = dom;
-    this.rng = rng;
-  }
-
-  private BlockType blockType;
-
-  /**
-   * Worker function for addTo(handler, milenv) that throws an exception if an error is detected.
-   */
-  void addTo(MILEnv milenv) throws Failure { // ids :: dom >>= rng
-    blockType = BlockType.validate(milenv.getTyconEnv(), dom, rng);
-  }
-
-  /**
-   * Perform scope analysis on this definition to ensure that all referenced identifiers are
-   * appropriately bound.
-   */
-  void inScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    for (int i = 0; i < ids.length; i++) {
-      Block b = milenv.mustFindBlock(pos, ids[i]);
-      if (b.getDeclared() != null) {
-        handler.report(
-            new Failure(pos, "Multiple type annotations for block \"" + b.getId() + "\""));
-      } else {
-        b.setDeclared(blockType);
-      }
+    /** Default constructor.
+     */
+    BlockTypeAnn(Position pos, String[] ids, TypeExp dom, TypeExp rng) {
+        super(pos, ids);
+        this.dom = dom;
+        this.rng = rng;
     }
-  }
+
+    private BlockType blockType;
+
+    /** Worker function for addTo(handler, milenv) that throws an exception
+     *  if an error is detected. 
+     */
+    void addTo(MILEnv milenv)
+      throws Failure { // ids :: dom >>= rng
+        blockType = BlockType.validate(milenv.getTyconEnv(), dom, rng);
+      }
+
+    /** Perform scope analysis on this definition to ensure that all referenced
+     *  identifiers are appropriately bound. 
+     */
+    void inScopeOf(Handler handler, MILEnv milenv)
+      throws Failure {
+        for (int i=0; i<ids.length;i++) {
+          Block b = milenv.mustFindBlock(pos, ids[i]);
+          if (b.getDeclared()!=null) {
+            handler.report(new Failure(pos,
+              "Multiple type annotations for block \"" + b.getId() + "\""));
+          } else {
+            b.setDeclared(blockType);
+          }
+        }
+      }
 }

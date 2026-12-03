@@ -17,29 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for primitive unary flag operators. */
+/** A base class for primitive unary flag operators. 
+ */
 public abstract class PrimUnFOp extends PrimSing {
 
-  /** Default constructor. */
-  public PrimUnFOp(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimUnFOp(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /** Primitive semantics: unary operators on Flag values. */
-  public abstract boolean op(boolean b);
+    /** Primitive semantics: unary operators on Flag values. 
+     */
+    public abstract boolean op(boolean b);
 
-  void exec(PrintWriter out, int fp, Value[] stack) throws Failure {
-    stack[fp] = BoolValue.make(op(stack[fp].getBool()));
-  }
+    void exec(PrintWriter out, int fp, Value[] stack)
+      throws Failure { stack[fp] = BoolValue.make(op(stack[fp].getBool())); }
 
-  /** Perform constant folding for a boolean-valued unary primitive. */
-  Code fold(boolean n) {
-    MILProgram.report("constant folding for " + getId());
-    return PrimCall.done(op(n));
-  }
+    /** Perform constant folding for a boolean-valued unary primitive. 
+     */
+    Code fold(boolean n) {
+        MILProgram.report("constant folding for " + getId());
+        return PrimCall.done(op(n));
+      }
 }

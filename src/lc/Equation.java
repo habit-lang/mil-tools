@@ -17,38 +17,40 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class Equation extends LCDefn {
 
-  private String id;
+    private String id;
 
-  private Expr e;
+    private Expr e;
 
-  /** Default constructor. */
-  Equation(Position pos, String id, Expr e) {
-    super(pos);
-    this.id = id;
-    this.e = e;
-  }
+    /** Default constructor.
+     */
+    Equation(Position pos, String id, Expr e) {
+        super(pos);
+        this.id = id;
+        this.e = e;
+    }
 
-  /** Add bindings corresponding to this definition to the given list of bindings. */
-  Bindings addBindings(Handler handler, Bindings bs) {
-    // TODO: combine multiple equations into a single binding?
-    // TODO: add new binding to end of list?
-    return new Bindings(new Binding(pos, id, e), bs);
-  }
+    /** Add bindings corresponding to this definition to the given list
+     *  of bindings. 
+     */
+    Bindings addBindings(Handler handler, Bindings bs) {
+        // TODO: combine multiple equations into a single binding?
+        // TODO: add new binding to end of list?
+        return new Bindings(new Binding(pos, id, e), bs);
+      }
 
-  /**
-   * Print an indented description of this abstract syntax node, including a name for the node
-   * itself at the specified level of indentation, plus more deeply indented descriptions of any
-   * child nodes.
-   */
-  void indent(IndentOutput out, int n) {
-    out.indent(n, id + " = ");
-    e.indent(out, n + 1);
-  }
+    /** Print an indented description of this abstract syntax node,
+     *  including a name for the node itself at the specified level
+     *  of indentation, plus more deeply indented descriptions of any
+     *  child nodes. 
+     */
+    void indent(IndentOutput out, int n) {
+        out.indent(n, id + " = ");
+        e.indent(out, n+1);
+      }
 }

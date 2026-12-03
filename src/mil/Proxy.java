@@ -17,24 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a proxy/singleton value. */
+/** Represents a proxy/singleton value. 
+ */
 public abstract class Proxy extends Const {
 
-  /** Find the Value for a given mil constant. */
-  Value constValue() {
-    return new WordValue(0);
-  }
+    /** Find the Value for a given mil constant. 
+     */
+    Value constValue() { return new WordValue(0); }
 
-  Atom[] repArg(RepTypeSet set, RepEnv env) {
-    return Const.unit;
-  }
+    Atom[] repArg(RepTypeSet set, RepEnv env) { return Const.unit; }
 
-  /** Calculate an LLVM Value corresponding to a given MIL argument. */
-  llvm.Value toLLVMAtom(LLVMMap lm, VarMap vm) {
-    return new llvm.Word(0);
-  }
+    /** Calculate an LLVM Value corresponding to a given MIL argument. 
+     */
+    llvm.Value toLLVMAtom(LLVMMap lm, VarMap vm) { return new llvm.Word(0); }
 }

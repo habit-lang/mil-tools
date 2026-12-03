@@ -17,43 +17,50 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class AltExp {
 
-  private Position pos;
+    private Position pos;
 
-  private String id;
+    private String id;
 
-  private String subid;
+    private String subid;
 
-  private BlockCallExp bc;
+    private BlockCallExp bc;
 
-  /** Default constructor. */
-  AltExp(Position pos, String id, String subid, BlockCallExp bc) {
-    this.pos = pos;
-    this.id = id;
-    this.subid = subid;
-    this.bc = bc;
-  }
-
-  /** Perform scope analysis on the given array of case alternatives. */
-  static Alts inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv, AltExp[] altexps, Alts alts)
-      throws Failure {
-    for (int i = altexps.length; --i >= 0; ) {
-      alts = altexps[i].inScopeOf(handler, milenv, tenv, alts);
+    /** Default constructor.
+     */
+    AltExp(Position pos, String id, String subid, BlockCallExp bc) {
+        this.pos = pos;
+        this.id = id;
+        this.subid = subid;
+        this.bc = bc;
     }
-    return alts;
-  }
 
-  /**
-   * Perform scope analysis on this case alternative, checking that the referenced constructor
-   * function is in scope and that the block call is valid.
-   */
-  Alts inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv, Alts alts) throws Failure {
-    return new CfunAlt(
-        milenv.mustFindCfun(pos, id, subid), bc.blockCallInScopeOf(handler, milenv, tenv), alts);
-  }
+    /** Perform scope analysis on the given array of case alternatives. 
+     */
+    static Alts inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv, AltExp[] altexps, Alts alts)
+      throws Failure {
+        for (int i=altexps.length; --i>=0; ) {
+          alts = altexps[i].inScopeOf(handler, milenv, tenv, alts);
+        }
+        return alts;
+      }
+
+    /** Perform scope analysis on this case alternative, checking that the
+     *  referenced constructor function is in scope and that the block call
+     *  is valid. 
+     */
+    Alts inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv, Alts alts)
+      throws Failure {
+        return new CfunAlt(milenv.mustFindCfun(pos, id, subid),
+                           bc.blockCallInScopeOf(handler, milenv, tenv),
+                           alts);
+      }
 }

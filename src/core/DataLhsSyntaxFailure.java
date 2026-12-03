@@ -17,15 +17,16 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class DataLhsSyntaxFailure extends Failure {
 
-  public DataLhsSyntaxFailure(TypeExp t) {
-    super(
-        t.position(),
-        "Syntax error in left hand side of data definition; " + "a constructor id is required");
-  }
+    public DataLhsSyntaxFailure(TypeExp t) {
+        super(t.position(),
+          "Syntax error in left hand side of data definition; " +
+          "a constructor id is required");
+      }
 }

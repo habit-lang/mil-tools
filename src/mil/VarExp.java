@@ -17,35 +17,39 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class VarExp extends AtomExp {
 
-  private Position pos;
+    private Position pos;
 
-  private String id;
+    private String id;
 
-  /** Default constructor. */
-  VarExp(Position pos, String id) {
-    this.pos = pos;
-    this.id = id;
-  }
-
-  /**
-   * Perform scope analysis on this AtomExp, checking that any referenced identifier is in scope,
-   * and returning a corresponding MIL Atom.
-   */
-  Atom inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv) throws Failure {
-    Temp a = TempEnv.find(id, tenv); // Look for locally bound atom
-    if (a != null) {
-      return a;
+    /** Default constructor.
+     */
+    VarExp(Position pos, String id) {
+        this.pos = pos;
+        this.id = id;
     }
-    Cfun cf = milenv.findCfun(id); // Look for a constructor function
-    if (cf != null) {
-      return cf.getTop();
-    }
-    return milenv.mustFindTop(pos, id); // Look for a top-level definition
-  }
+
+    /** Perform scope analysis on this AtomExp, checking that any referenced
+     *  identifier is in scope, and returning a corresponding MIL Atom. 
+     */
+    Atom inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv)
+      throws Failure {
+        Temp a = TempEnv.find(id, tenv);     // Look for locally bound atom
+        if (a!=null) {
+          return a;
+        }
+        Cfun cf = milenv.findCfun(id);       // Look for a constructor function
+        if (cf!=null) {
+          return cf.getTop();
+        }
+        return milenv.mustFindTop(pos, id);  // Look for a top-level definition
+      }
 }

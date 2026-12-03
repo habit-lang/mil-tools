@@ -17,114 +17,107 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents definitions of one or more top-level variables. */
+/** Represents definitions of one or more top-level variables. 
+ */
 public abstract class Top extends Atom {
 
-  protected Type type;
+    protected Type type;
 
-  /** Default constructor. */
-  public Top(Type type) {
-    this.type = type;
-  }
-
-  /** Return the definition associated with this Top object. */
-  public abstract Defn getDefn();
-
-  /** Return the identifer referenced by this Top. */
-  public abstract String getId();
-
-  /** Create a clone of this Top object. */
-  public abstract Top clone();
-
-  /** Find the dependencies of this AST fragment. */
-  Defns dependencies(Defns ds) {
-    return getDefn().dependencies(ds);
-  }
-
-  /** Generate a printable description of this atom. */
-  public String toString() {
-    return getId();
-  }
-
-  /** Apply a TempSubst to this Atom. */
-  Atom apply(TempSubst s) {
-    return this.clone();
-  }
-
-  /**
-   * Return a type for an instantiated version of this item when used as an Atom (input operand).
-   */
-  public Type instantiate() {
-    return type = getDeclared().instantiate();
-  }
-
-  /** Type check the implementation for an external. */
-  void checkImp(Handler handler, Position pos) {
-    Scheme declared = getDeclared();
-    if (declared == null) {
-      handler.report(new Failure(pos, "Implementation for external does not have a declared type"));
-    } else if (declared.isMonomorphic() == null) {
-      handler.report(
-          new Failure(pos, "Implementation for external does not have a monomorphic type"));
+    /** Default constructor.
+     */
+    public Top(Type type) {
+        this.type = type;
     }
-    instantiate();
-  }
 
-  /** Return the declared type for this Top. */
-  public abstract Scheme getDeclared();
+    /** Return the definition associated with this Top object. 
+     */
+    public abstract Defn getDefn();
 
-  /** Determine whether this Atom has a known (static) value. */
-  boolean isStatic() {
-    return true;
-  }
+    /** Return the identifer referenced by this Top. 
+     */
+    public abstract String getId();
 
-  Atom isKnown(boolean allowWord) {
-    return this;
-  }
+    /** Create a clone of this Top object. 
+     */
+    public abstract Top clone();
 
-  /** Collect the set of types in this AST fragment and replace them with canonical versions. */
-  void collect(TypeSet set) {
-    if (type != null) {
-      type = type.canonType(set);
-    }
-  }
+    /** Find the dependencies of this AST fragment. 
+     */
+    Defns dependencies(Defns ds) { return getDefn().dependencies(ds); }
 
-  /** Return the representation vector for this Atom. */
-  Type[] repCalc() {
-    return type.repCalc(null);
-  }
+    /** Generate a printable description of this atom. 
+     */
+    public String toString() { return getId(); }
 
-  public static final Top Unit =
-      new TopDef(
-          new TopLevel(BuiltinPosition.pos, new TopLhs(), new DataAlloc(Cfun.Unit).withArgs()), 0);
+    /** Apply a TempSubst to this Atom. 
+     */
+    Atom apply(TempSubst s) { return this.clone(); }
 
-  public void setDeclared(Position pos, Scheme scheme) throws Failure {
-    throw new Failure(
-        pos, "Cannot use type signature; \"" + getId() + "\" is not a top level variable");
-  }
+    /** Return a type for an instantiated version of this item when used
+     *  as an Atom (input operand). 
+     */
+    public Type instantiate() { return type = getDeclared().instantiate(); }
 
-  /**
-   * Determine whether this item is for a non-Unit, corresponding to a value that requires a
-   * run-time representation in the generated LLVM.
-   */
-  boolean nonUnit() {
-    return type.nonUnit();
-  }
+    /** Type check the implementation for an external. 
+     */
+    void checkImp(Handler handler, Position pos) {
+        Scheme declared = getDeclared();
+        if (declared==null) {
+          handler.report(new Failure(pos,
+               "Implementation for external does not have a declared type"));
+        } else if (declared.isMonomorphic()==null) {
+          handler.report(new Failure(pos,
+              "Implementation for external does not have a monomorphic type"));
+        }
+        instantiate();
+       }
 
-  public llvm.Value staticValue() {
-    return null;
-  }
+    /** Return the declared type for this Top. 
+     */
+    public abstract Scheme getDeclared();
 
-  Type getType() {
-    return type;
-  }
+    /** Determine whether this Atom has a known (static) value. 
+     */
+    boolean isStatic() { return true; }
 
-  /** Calculate an LLVM Value corresponding to a given MIL argument. */
-  llvm.Value toLLVMAtom(LLVMMap lm, VarMap vm) {
-    return vm.lookupGlobal(lm, this);
-  }
+    Atom isKnown(boolean allowWord) { return this; }
+
+    /** Collect the set of types in this AST fragment and replace them with
+     *  canonical versions. 
+     */
+    void collect(TypeSet set) { if (type!=null) { type = type.canonType(set); } }
+
+    /** Return the representation vector for this Atom. 
+     */
+    Type[] repCalc() { return type.repCalc(null); }
+
+    public static final Top Unit = new TopDef(new TopLevel(BuiltinPosition.pos,
+        new TopLhs(),
+        new DataAlloc(Cfun.Unit).withArgs()), 0);
+
+    public void setDeclared(Position pos, Scheme scheme)
+      throws Failure {
+        throw new Failure(pos, "Cannot use type signature; \"" + getId() +
+                               "\" is not a top level variable");
+      }
+
+    /** Determine whether this item is for a non-Unit, corresponding to a
+     *  value that requires a run-time representation in the generated LLVM. 
+     */
+    boolean nonUnit() { return type.nonUnit(); }
+
+    public llvm.Value staticValue() { return null; }
+
+    Type getType() { return type; }
+
+    /** Calculate an LLVM Value corresponding to a given MIL argument. 
+     */
+    llvm.Value toLLVMAtom(LLVMMap lm, VarMap vm) { return vm.lookupGlobal(lm, this); }
 }

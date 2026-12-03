@@ -17,33 +17,32 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A TVarsInScope for code that appears within the scope of an array of variables (i.e., a lambda or
- * a case alternative).
+/** A TVarsInScope for code that appears within the scope of an
+ *  array of variables (i.e., a lambda or a case alternative). 
  */
 class TVISVars extends TVarsInScope {
 
-  private DefVar[] vs;
+    private DefVar[] vs;
 
-  /** Default constructor. */
-  TVISVars(TVarsInScope enclosing, DefVar[] vs) {
-    super(enclosing);
-    this.vs = vs;
-  }
-
-  /**
-   * Extend the given list of unbound type variables, tvs, from the enclosing scope with any
-   * additional unbound type variables that appear in this specific object.
-   */
-  TVars tvarsInScope(TVars tvs) {
-    for (int i = 0; i < vs.length; i++) {
-      tvs = vs[i].getScheme().tvars(tvs);
+    /** Default constructor.
+     */
+    TVISVars(TVarsInScope enclosing, DefVar[] vs) {
+        super(enclosing);
+        this.vs = vs;
     }
-    return tvs;
-  }
+
+    /** Extend the given list of unbound type variables, tvs, from
+     *  the enclosing scope with any additional unbound type variables
+     *  that appear in this specific object. 
+     */
+    TVars tvarsInScope(TVars tvs) {
+        for (int i=0; i<vs.length; i++) {
+          tvs = vs[i].getScheme().tvars(tvs);
+        }
+        return tvs;
+      }
 }

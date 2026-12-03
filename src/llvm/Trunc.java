@@ -17,18 +17,19 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Truncate operators. */
+/** Truncate operators. 
+ */
 public class Trunc extends Cast {
 
-  /** Default constructor. */
-  public Trunc(Value v, Type ty) {
-    super(v, ty);
-  }
+    /** Default constructor.
+     */
+    public Trunc(Value v, Type ty) {
+        super(v, ty);
+    }
 
-  /** Return the LLVM opcode for this cast operation. */
-  String castString() {
-    return "trunc";
-  }
+    /** Return the LLVM opcode for this cast operation. 
+     */
+    String castString() { return "trunc"; }
 }

@@ -17,27 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Captures information about predecessors, including the predecessor node and the list of (non
- * unit) arguments from that node. The latter can be used to determine where phi nodes are needed
- * (or to determine renamings that are needed for blocks with a single entry).
+/** Captures information about predecessors, including the predecessor
+ *  node and the list of (non unit) arguments from that node.  The latter
+ *  can be used to determine where phi nodes are needed (or to determine
+ *  renamings that are needed for blocks with a single entry). 
  */
 class PredNodes {
 
-  Node head;
+    Node head;
 
-  Atom[] args;
+    Atom[] args;
 
-  PredNodes next;
+    PredNodes next;
 
-  /** Default constructor. */
-  PredNodes(Node head, Atom[] args, PredNodes next) {
-    this.head = head;
-    this.args = args;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    PredNodes(Node head, Atom[] args, PredNodes next) {
+        this.head = head;
+        this.args = args;
+        this.next = next;
+    }
 }

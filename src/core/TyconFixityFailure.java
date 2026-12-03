@@ -17,13 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class TyconFixityFailure extends Failure {
 
-  public TyconFixityFailure(Position pos, String id) {
-    super(pos, "Cannot find type constructor for \"" + id + "\" in fixity declaration");
-  }
+    public TyconFixityFailure(Position pos, String id) {
+        super(pos, "Cannot find type constructor for \"" + id +
+                   "\" in fixity declaration");
+      }
 }

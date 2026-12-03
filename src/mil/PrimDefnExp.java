@@ -17,77 +17,70 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class PrimDefnExp extends DefnExp {
 
-  private String id;
+    private String id;
 
-  private int purity;
+    private int purity;
 
-  private boolean makechain;
+    private boolean makechain;
 
-  private boolean thunk;
+    private boolean thunk;
 
-  private TupleTypeExp domtuple;
+    private TupleTypeExp domtuple;
 
-  private TupleTypeExp rngtuple;
+    private TupleTypeExp rngtuple;
 
-  /** Default constructor. */
-  PrimDefnExp(
-      Position pos,
-      String id,
-      int purity,
-      boolean makechain,
-      boolean thunk,
-      TupleTypeExp domtuple,
-      TupleTypeExp rngtuple) {
-    super(pos);
-    this.id = id;
-    this.purity = purity;
-    this.makechain = makechain;
-    this.thunk = thunk;
-    this.domtuple = domtuple;
-    this.rngtuple = rngtuple;
-  }
-
-  private TopLevel t;
-
-  private Prim prim;
-
-  /**
-   * Worker function for addTo(handler, milenv) that throws an exception if an error is detected.
-   */
-  void addTo(MILEnv milenv) throws Failure {
-    BlockType bt = BlockType.validate(milenv.getTyconEnv(), domtuple, rngtuple);
-    prim = new Prim(id, bt, purity);
-    debug.Log.println("primitive " + id + " :: " + bt);
-    if (milenv.addPrim(prim) != null) {
-      MILEnv.multipleDefns(pos, "primitive", id);
+    /** Default constructor.
+     */
+    PrimDefnExp(Position pos, String id, int purity, boolean makechain, boolean thunk, TupleTypeExp domtuple, TupleTypeExp rngtuple) {
+        super(pos);
+        this.id = id;
+        this.purity = purity;
+        this.makechain = makechain;
+        this.thunk = thunk;
+        this.domtuple = domtuple;
+        this.rngtuple = rngtuple;
     }
-    if (makechain) {
-      t = new TopLevel(pos, id, prim.maker(pos, thunk));
-      if (milenv.addTop(id, new TopDef(t, 0)) != null) {
-        MILEnv.multipleDefns(pos, "primitive function", id);
+
+    private TopLevel t;
+
+    private Prim prim;
+
+    /** Worker function for addTo(handler, milenv) that throws an exception
+     *  if an error is detected. 
+     */
+    void addTo(MILEnv milenv)
+      throws Failure {
+        BlockType bt = BlockType.validate(milenv.getTyconEnv(), domtuple, rngtuple);
+        prim         = new Prim(id, bt, purity);
+        debug.Log.println("primitive " + id + " :: " + bt);
+        if (milenv.addPrim(prim)!=null) {
+          MILEnv.multipleDefns(pos, "primitive", id);
+        }
+        if (makechain) {
+          t = new TopLevel(pos, id, prim.maker(pos, thunk));
+          if (milenv.addTop(id, new TopDef(t, 0))!=null) {
+            MILEnv.multipleDefns(pos, "primitive function", id);
+          }
+        }
       }
-    }
-  }
 
-  /**
-   * Perform scope analysis on this definition to ensure that all referenced identifiers are
-   * appropriately bound.
-   */
-  void inScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    /* nothing to do here */
-  }
+    /** Perform scope analysis on this definition to ensure that all referenced
+     *  identifiers are appropriately bound. 
+     */
+    void inScopeOf(Handler handler, MILEnv milenv)
+      throws Failure { /* nothing to do here */ }
 
-  /**
-   * Add the MIL definition associated with this DefnExp, if any, as an entrypoint to the specified
-   * program.
-   */
-  void addAsEntryTo(MILProgram mil) {
-    if (t != null) mil.addEntry(t);
-  }
+    /** Add the MIL definition associated with this DefnExp, if any, as an
+     *  entrypoint to the specified program. 
+     */
+    void addAsEntryTo(MILProgram mil) { if (t!=null) mil.addEntry(t); }
 }

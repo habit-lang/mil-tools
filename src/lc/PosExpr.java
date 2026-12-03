@@ -17,23 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/** Represents an expression with an associated position. */
+/** Represents an expression with an associated position. 
+ */
 abstract class PosExpr extends Expr {
 
-  protected Position pos;
+    protected Position pos;
 
-  /** Default constructor. */
-  PosExpr(Position pos) {
-    this.pos = pos;
-  }
+    /** Default constructor.
+     */
+    PosExpr(Position pos) {
+        this.pos = pos;
+    }
 
-  /** Return a source code position for this expression. */
-  Position getPos() {
-    return pos;
-  }
+    /** Return a source code position for this expression. 
+     */
+    Position getPos() { return pos; }
 }

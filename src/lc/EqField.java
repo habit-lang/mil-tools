@@ -17,19 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class EqField extends EField {
 
-  /** Default constructor. */
-  EqField(Position pos, String id, Expr e) {
-    super(pos, id, e);
-  }
+    /** Default constructor.
+     */
+    EqField(Position pos, String id, Expr e) {
+        super(pos, id, e);
+    }
 
-  int checkTypeStructInit(TVarsInScope tis, StructType st, StructField[] sfields) throws Failure {
-    throw new Failure(pos, "Error in structure initializer syntax for field \"" + id + "\"");
-  }
+    int checkTypeStructInit(TVarsInScope tis, StructType st, StructField[] sfields)
+      throws Failure {
+        throw new Failure(pos,
+          "Error in structure initializer syntax for field \"" + id + "\"");
+      }
 }

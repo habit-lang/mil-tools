@@ -17,46 +17,51 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Binary operators. */
+/** Binary operators. 
+ */
 public abstract class BinOp extends Rhs {
 
-  /** The type of the result. */
-  protected Type ty;
+    /** The type of the result. 
+     */
+    protected Type ty;
 
-  /** The left operand. */
-  private Value l;
+    /** The left operand. 
+     */
+    private Value l;
 
-  /** The right operand. */
-  private Value r;
+    /** The right operand. 
+     */
+    private Value r;
 
-  /** Default constructor. */
-  public BinOp(Type ty, Value l, Value r) {
-    this.ty = ty;
-    this.l = l;
-    this.r = r;
-  }
+    /** Default constructor.
+     */
+    public BinOp(Type ty, Value l, Value r) {
+        this.ty = ty;
+        this.l = l;
+        this.r = r;
+    }
 
-  /**
-   * Return the result type of this operation, which by default is the same as the type of the
-   * arguments.
-   */
-  public Type resultType() {
-    return ty;
-  }
+    /** Return the result type of this operation, which by default is the same
+     *  as the type of the arguments. 
+     */
+    public Type resultType() { return ty; }
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append(binOpString());
-    buf.append(" ");
-    ty.append(buf);
-    buf.append(" ");
-    l.appendName(buf);
-    buf.append(", ");
-    r.appendName(buf);
-  }
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append(binOpString());
+        buf.append(" ");
+        ty.append(buf);
+        buf.append(" ");
+        l.appendName(buf);
+        buf.append(", ");
+        r.appendName(buf);
+      }
 
-  /** Return the LLVM opcode for this binary operation. */
-  public abstract String binOpString();
+    /** Return the LLVM opcode for this binary operation. 
+     */
+    public abstract String binOpString();
 }

@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class OffsetNotDeterminedFailure extends Failure {
 
-  public OffsetNotDeterminedFailure(Position pos, Type type) {
-    super(pos, "Unable to determine offset for a field of type " + type);
-  }
+    public OffsetNotDeterminedFailure(Position pos, Type type) {
+        super(pos, "Unable to determine offset for a field of type " + type);
+      }
 }

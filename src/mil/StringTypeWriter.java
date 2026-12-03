@@ -17,29 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A simple class for writing type and scheme values into a String. */
+/** A simple class for writing type and scheme values into a String. 
+ */
 public class StringTypeWriter extends PrefixTypeWriter {
 
-  public StringTypeWriter(Prefix prefix) {
-    super(prefix);
-    chooseNames();
-  }
+    public StringTypeWriter(Prefix prefix) {
+        super(prefix);
+        chooseNames();
+      }
 
-  StringBuilder buf = new StringBuilder();
+    StringBuilder buf = new StringBuilder();
 
-  public void write(String s) {
-    buf.append(s);
-  }
+    public void write(String s) { buf.append(s); }
 
-  public String toString() {
-    return buf.toString();
-  }
+    public String toString() { return buf.toString(); }
 
-  public void reset() {
-    buf.setLength(0);
-  }
+    public void reset() { buf.setLength(0); }
 }

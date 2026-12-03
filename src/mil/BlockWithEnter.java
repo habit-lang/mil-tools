@@ -17,15 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a block that was derived by adding a trailing enter to its code sequence. */
+/** Represents a block that was derived by adding a trailing enter to
+ *  its code sequence. 
+ */
 class BlockWithEnter extends DerivedBlock {
 
-  /** Default constructor. */
-  BlockWithEnter(Position pos, Temp[] params, Code code) {
-    super(pos, params, code);
-  }
+    /** Default constructor.
+     */
+    BlockWithEnter(Position pos, Temp[] params, Code code) {
+        super(pos, params, code);
+    }
 }

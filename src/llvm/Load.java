@@ -17,28 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Load a value from memory. */
+/** Load a value from memory. 
+ */
 public class Load extends Rhs {
 
-  /** The type of value that will be returned. */
-  private Type ty;
+    /** The type of value that will be returned. 
+     */
+    private Type ty;
 
-  /** A location from which a value will be loaded. */
-  private Value v;
+    /** A location from which a value will be loaded. 
+     */
+    private Value v;
 
-  /** Default constructor. */
-  public Load(Type ty, Value v) {
-    this.ty = ty;
-    this.v = v;
-  }
+    /** Default constructor.
+     */
+    public Load(Type ty, Value v) {
+        this.ty = ty;
+        this.v = v;
+    }
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append("load ");
-    ty.append(buf);
-    buf.append(", ");
-    v.append(buf);
-  }
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append("load ");
+        ty.append(buf);
+        buf.append(", ");
+        v.append(buf);
+      }
 }

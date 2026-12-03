@@ -17,47 +17,53 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Cast operators that convert a value to a different type. */
+/** Cast operators that convert a value to a different type. 
+ */
 public abstract class Cast extends Expr {
 
-  /** The value to be recast. */
-  private Value v;
+    /** The value to be recast. 
+     */
+    private Value v;
 
-  /** The desired result type. */
-  private Type ty;
+    /** The desired result type. 
+     */
+    private Type ty;
 
-  /** Default constructor. */
-  public Cast(Value v, Type ty) {
-    this.v = v;
-    this.ty = ty;
-  }
+    /** Default constructor.
+     */
+    public Cast(Value v, Type ty) {
+        this.v = v;
+        this.ty = ty;
+    }
 
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return ty;
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return ty; }
 
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    buf.append(castString());
-    buf.append("(");
-    v.append(buf);
-    buf.append(" to ");
-    ty.append(buf);
-    buf.append(")");
-  }
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        buf.append(castString());
+        buf.append("(");
+        v.append(buf);
+        buf.append(" to ");
+        ty.append(buf);
+        buf.append(")");
+      }
 
-  /** Return the LLVM opcode for this cast operation. */
-  abstract String castString();
+    /** Return the LLVM opcode for this cast operation. 
+     */
+    abstract String castString();
 
-  /** Generate a string for executing this expression as a right hand side. */
-  void appendEval(StringBuilder buf) {
-    buf.append(castString());
-    buf.append(" ");
-    v.append(buf);
-    buf.append(" to ");
-    ty.append(buf);
-  }
+    /** Generate a string for executing this expression as a right hand side. 
+     */
+    void appendEval(StringBuilder buf) {
+        buf.append(castString());
+        buf.append(" ");
+        v.append(buf);
+        buf.append(" to ");
+        ty.append(buf);
+      }
 }

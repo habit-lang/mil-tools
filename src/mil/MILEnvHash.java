@@ -17,97 +17,91 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 import java.util.HashMap;
 
 abstract class MILEnvHash extends MILEnv {
 
-  /** Default constructor. */
-  MILEnvHash(TyconEnv tyconEnv) {
-    super(tyconEnv);
-  }
+    /** Default constructor.
+     */
+    MILEnvHash(TyconEnv tyconEnv) {
+        super(tyconEnv);
+    }
 
-  /**
-   * Look for an element corresponding to the given identifier in this specific environment layer.
-   */
-  Cfun findCfunInThis(String id) {
-    return tableCfun.get(id);
-  }
+    /** Look for an element corresponding to the given identifier in this
+     *  specific environment layer. 
+     */
+    Cfun findCfunInThis(String id) { return tableCfun.get(id); }
 
-  /** Construct a hash table to store mappings for this environment component. */
-  protected HashMap<String, Cfun> tableCfun = (new HashMap<String, Cfun>());
+    /** Construct a hash table to store mappings for this environment
+     *  component. 
+     */
+    protected HashMap< String, Cfun > tableCfun = (new HashMap<String, Cfun>());
 
-  public void printThis() {
-    System.out.println(Cfun.class.getSimpleName() + ": " + tableCfun);
+    public void printThis() {
+        System.out.println(Cfun.class.getSimpleName() + ": " + tableCfun);
+      
+        System.out.println(Prim.class.getSimpleName() + ": " + tablePrim);
+      
+        System.out.println(Block.class.getSimpleName() + ": " + tableBlock);
+      
+        System.out.println(ClosureDefn.class.getSimpleName() + ": " + tableClosureDefn);
+      
+        System.out.println(Top.class.getSimpleName() + ": " + tableTop);
+      }
 
-    System.out.println(Prim.class.getSimpleName() + ": " + tablePrim);
+    public Cfun addCfun(String id, Cfun x) { return tableCfun.put(id, x); }
 
-    System.out.println(Block.class.getSimpleName() + ": " + tableBlock);
+    /** Look for an element corresponding to the given identifier in this
+     *  specific environment layer. 
+     */
+    Prim findPrimInThis(String id) { return tablePrim.get(id); }
 
-    System.out.println(ClosureDefn.class.getSimpleName() + ": " + tableClosureDefn);
+    /** Construct a hash table to store mappings for this environment
+     *  component. 
+     */
+    protected HashMap< String, Prim > tablePrim = (new HashMap<String, Prim>());
 
-    System.out.println(Top.class.getSimpleName() + ": " + tableTop);
-  }
+    public Prim addPrim(String id, Prim x) { return tablePrim.put(id, x); }
 
-  public Cfun addCfun(String id, Cfun x) {
-    return tableCfun.put(id, x);
-  }
+    /** Look for an element corresponding to the given identifier in this
+     *  specific environment layer. 
+     */
+    Block findBlockInThis(String id) { return tableBlock.get(id); }
 
-  /**
-   * Look for an element corresponding to the given identifier in this specific environment layer.
-   */
-  Prim findPrimInThis(String id) {
-    return tablePrim.get(id);
-  }
+    /** Construct a hash table to store mappings for this environment
+     *  component. 
+     */
+    protected HashMap< String, Block > tableBlock = (new HashMap<String, Block>());
 
-  /** Construct a hash table to store mappings for this environment component. */
-  protected HashMap<String, Prim> tablePrim = (new HashMap<String, Prim>());
+    public Block addBlock(String id, Block x) { return tableBlock.put(id, x); }
 
-  public Prim addPrim(String id, Prim x) {
-    return tablePrim.put(id, x);
-  }
+    /** Look for an element corresponding to the given identifier in this
+     *  specific environment layer. 
+     */
+    ClosureDefn findClosureDefnInThis(String id) { return tableClosureDefn.get(id); }
 
-  /**
-   * Look for an element corresponding to the given identifier in this specific environment layer.
-   */
-  Block findBlockInThis(String id) {
-    return tableBlock.get(id);
-  }
+    /** Construct a hash table to store mappings for this environment
+     *  component. 
+     */
+    protected HashMap< String, ClosureDefn > tableClosureDefn = (new HashMap<String, ClosureDefn>());
 
-  /** Construct a hash table to store mappings for this environment component. */
-  protected HashMap<String, Block> tableBlock = (new HashMap<String, Block>());
+    public ClosureDefn addClosureDefn(String id, ClosureDefn x) { return tableClosureDefn.put(id, x); }
 
-  public Block addBlock(String id, Block x) {
-    return tableBlock.put(id, x);
-  }
+    /** Look for an element corresponding to the given identifier in this
+     *  specific environment layer. 
+     */
+    Top findTopInThis(String id) { return tableTop.get(id); }
 
-  /**
-   * Look for an element corresponding to the given identifier in this specific environment layer.
-   */
-  ClosureDefn findClosureDefnInThis(String id) {
-    return tableClosureDefn.get(id);
-  }
+    /** Construct a hash table to store mappings for this environment
+     *  component. 
+     */
+    protected HashMap< String, Top > tableTop = (new HashMap<String, Top>());
 
-  /** Construct a hash table to store mappings for this environment component. */
-  protected HashMap<String, ClosureDefn> tableClosureDefn = (new HashMap<String, ClosureDefn>());
-
-  public ClosureDefn addClosureDefn(String id, ClosureDefn x) {
-    return tableClosureDefn.put(id, x);
-  }
-
-  /**
-   * Look for an element corresponding to the given identifier in this specific environment layer.
-   */
-  Top findTopInThis(String id) {
-    return tableTop.get(id);
-  }
-
-  /** Construct a hash table to store mappings for this environment component. */
-  protected HashMap<String, Top> tableTop = (new HashMap<String, Top>());
-
-  public Top addTop(String id, Top x) {
-    return tableTop.put(id, x);
-  }
+    public Top addTop(String id, Top x) { return tableTop.put(id, x); }
 }

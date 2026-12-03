@@ -17,14 +17,16 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package obdd;
-
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.math.BigInteger;
 
 class RangeTest {
 
-  public static void main(String[] args) {
-    Pat p = Pat.range(8, 0L, 36L);
-    p.toDot("range");
-    System.out.println("Smallest outside is: " + p.smallestOutside());
-    System.out.println("Done!");
-  }
+    public static void main(String[] args) {
+        Pat p = Pat.range(8, 0L, 36L);
+        p.toDot("range");
+        System.out.println("Smallest outside is: " + p.smallestOutside());
+        System.out.println("Done!");
+       }
 }

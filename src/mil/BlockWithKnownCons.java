@@ -17,21 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BlockWithKnownCons extends DerivedBlock {
 
-  private Call[] calls;
+    private Call[] calls;
 
-  /** Default constructor. */
-  BlockWithKnownCons(Position pos, Temp[] params, Code code, Call[] calls) {
-    super(pos, params, code);
-    this.calls = calls;
-  }
+    /** Default constructor.
+     */
+    BlockWithKnownCons(Position pos, Temp[] params, Code code, Call[] calls) {
+        super(pos, params, code);
+        this.calls = calls;
+    }
 
-  boolean hasKnownCons(Call[] calls) {
-    return Call.sameCallForms(calls, this.calls);
-  }
+    boolean hasKnownCons(Call[] calls) { return Call.sameCallForms(calls, this.calls); }
 }

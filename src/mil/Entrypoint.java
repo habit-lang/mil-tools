@@ -17,22 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class Entrypoint extends Export {
 
-  /** Default constructor. */
-  Entrypoint(Position pos, String[] ids) {
-    super(pos, ids);
-  }
-
-  /** Add items in export lists to the specified MIL environment. */
-  void addExports(MILEnv exports, MILProgram program) {
-    super.addExports(exports, program);
-    for (int i = 0; i < defns.length; i++) {
-      program.addEntry(defns[i]);
+    /** Default constructor.
+     */
+    Entrypoint(Position pos, String[] ids) {
+        super(pos, ids);
     }
-  }
+
+    /** Add items in export lists to the specified MIL environment.
+     */
+    void addExports(MILEnv exports, MILProgram program) {
+        super.addExports(exports, program);
+        for (int i=0; i<defns.length; i++) {
+          program.addEntry(defns[i]);
+        }
+      }
 }

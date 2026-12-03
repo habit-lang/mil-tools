@@ -17,88 +17,86 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class KFun extends Kind {
 
-  private Kind dom;
+    private Kind dom;
 
-  private Kind rng;
+    private Kind rng;
 
-  /** Default constructor. */
-  public KFun(Kind dom, Kind rng) {
-    this.dom = dom;
-    this.rng = rng;
-  }
-
-  /**
-   * Construct a printable representation of a kind, adding parentheses around a function kind if
-   * the boolean argument is true.
-   */
-  public String toString(boolean needParens) {
-    String s = dom.toString(true) + " -> " + rng.toString(false);
-    return needParens ? ("(" + s + ")") : s;
-  }
-
-  public boolean same(Kind that) {
-    if (that instanceof KFun) {
-      KFun kf = (KFun) that;
-      if (dom.same(kf.dom)) {
-        // TODO: the following code rewrites the graph to reduce duplication
-        // of kind data structures; is it worth the trouble?
-        dom = kf.dom;
-        if (rng.same(kf.rng)) {
-          rng = kf.rng;
-          return true;
-        }
-      }
+    /** Default constructor.
+     */
+    public KFun(Kind dom, Kind rng) {
+        this.dom = dom;
+        this.rng = rng;
     }
-    return false;
-  }
 
-  /** Test to see if this kind includes any occurrences of the given (unbound) kind variable. */
-  boolean contains(KVar v) {
-    return dom.contains(v) || rng.contains(v);
-  }
+    /** Construct a printable representation of a kind, adding parentheses around
+     *  a function kind if the boolean argument is true. 
+     */
+    public String toString(boolean needParens) {
+        String s = dom.toString(true) + " -> " + rng.toString(false);
+        return needParens ? ("(" + s + ")") : s;
+      }
 
-  /** Copy a kind, replacing any unbound kind variables with star. */
-  Kind defaultKind() {
-    return new KFun(dom.defaultKind(), rng.defaultKind());
-  }
+    public boolean same(Kind that) {
+        if (that instanceof KFun) {
+          KFun kf = (KFun)that;
+          if (dom.same(kf.dom)) {
+            // TODO: the following code rewrites the graph to reduce duplication
+            // of kind data structures; is it worth the trouble?
+            dom = kf.dom;
+            if (rng.same(kf.rng)) {
+              rng = kf.rng;
+              return true;
+            }
+          }
+        }
+        return false;
+      }
 
-  /**
-   * Attempt to unify two kinds, returning a boolean to indicate if the operation was successful.
-   */
-  public boolean unify(Kind that) {
-    return that.unifyKFun(this);
-  }
+    /** Test to see if this kind includes any occurrences of the given
+     *  (unbound) kind variable. 
+     */
+    boolean contains(KVar v) { return dom.contains(v) || rng.contains(v); }
 
-  /** Attempt to unify this kind with a known atomic kind ka. */
-  boolean unifyKAtom(KAtom ka) {
-    return false;
-  }
+    /** Copy a kind, replacing any unbound kind variables with star. 
+     */
+    Kind defaultKind() { return new KFun(dom.defaultKind(), rng.defaultKind()); }
 
-  /** Attempt to unify this kind with a known function kind, kf. */
-  boolean unifyKFun(KFun kf) {
-    return kf.dom.unify(dom) && kf.rng.unify(rng);
-  }
+    /** Attempt to unify two kinds, returning a boolean to indicate if the
+     *  operation was successful. 
+     */
+    public boolean unify(Kind that) { return that.unifyKFun(this); }
 
-  Kind getRng() {
-    return rng;
-  }
+    /** Attempt to unify this kind with a known atomic kind ka. 
+     */
+    boolean unifyKAtom(KAtom ka) { return false; }
 
-  /** Output a representation for the head of a datatype definition. */
-  Type makeHead(Position pos, PrintWriter out, int i, Type h) {
-    int suffix = (i / 26);
-    String id = ((char) ('a' + (i % 26))) + ((suffix > 0) ? Integer.toString(suffix) : "");
-    out.print(" (");
-    out.print(id);
-    out.print(" :: ");
-    out.print(dom.toString());
-    out.print(")");
-    return rng.makeHead(pos, out, i + 1, new TAp(h, new TTycon(new PrimTycon(pos, id, dom, 0))));
-  }
+    /** Attempt to unify this kind with a known function kind, kf. 
+     */
+    boolean unifyKFun(KFun kf) { return kf.dom.unify(dom) && kf.rng.unify(rng); }
+
+    Kind getRng() { return rng;  }
+
+    /** Output a representation for the head of a datatype definition. 
+     */
+    Type makeHead(Position pos, PrintWriter out, int i, Type h) {
+        int    suffix = (i/26);
+        String id     = ((char)('a' + (i % 26)))
+                      + ((suffix>0) ? Integer.toString(suffix) : "");
+        out.print(" (");
+        out.print(id);
+        out.print(" :: ");
+        out.print(dom.toString());
+        out.print(")");
+        return rng.makeHead(pos, out, i+1,
+                 new TAp(h, new TTycon(new PrimTycon(pos, id, dom, 0))));
+      }
 }

@@ -17,31 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents an undefined value. */
+/** Represents an undefined value. 
+ */
 public class Undef extends Value {
 
-  /** The type for this undefined value. */
-  private Type ty;
+    /** The type for this undefined value. 
+     */
+    private Type ty;
 
-  /** Default constructor. */
-  public Undef(Type ty) {
-    this.ty = ty;
-  }
+    /** Default constructor.
+     */
+    public Undef(Type ty) {
+        this.ty = ty;
+    }
 
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return ty;
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return ty; }
 
-  /**
-   * Return the LLVM name for this value. We provide a default definition that relies on the
-   * existence of an appendName() implementation, which has a default implementation in terms of
-   * getName(). To avoid an infinite loop, at least one of these methods must be implemented for
-   * every concrete instance of Value.
-   */
-  public String getName() {
-    return "undef";
-  }
+    /** Return the LLVM name for this value.  We provide a default definition
+     *  that relies on the existence of an appendName() implementation, which
+     *  has a default implementation in terms of getName().  To avoid an
+     *  infinite loop, at least one of these methods must be implemented for
+     *  every concrete instance of Value. 
+     */
+    public String getName() { return "undef"; }
 }

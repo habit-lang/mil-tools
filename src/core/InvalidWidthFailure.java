@@ -17,15 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class InvalidWidthFailure extends Failure {
 
-  public InvalidWidthFailure(Position pos, BitdataType bt, java.math.BigInteger size) {
-    super(
-        pos,
-        "BitSize(" + bt + ") = " + size + " is outside valid range 0 to " + Type.MAX_BIT_WIDTH);
-  }
+    public InvalidWidthFailure(Position pos, BitdataType bt, java.math.BigInteger size) {
+        super(pos, "BitSize(" + bt + ") = " + size
+                + " is outside valid range 0 to " + Type.MAX_BIT_WIDTH);
+      }
 }

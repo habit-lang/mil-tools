@@ -17,26 +17,30 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/** Represents a primitive kind expression. */
+/** Represents a primitive kind expression. 
+ */
 public class KPrimExp extends PosKindExp {
 
-  String id;
+    String id;
 
-  /** Default constructor. */
-  public KPrimExp(Position pos, String id) {
-    super(pos);
-    this.id = id;
-  }
-
-  public Kind toKind() throws Failure {
-    Kind k = KAtom.byName(id);
-    if (k == null) {
-      throw new KindSyntaxFailure(pos, id);
+    /** Default constructor.
+     */
+    public KPrimExp(Position pos, String id) {
+        super(pos);
+        this.id = id;
     }
-    return k;
-  }
+
+    public Kind toKind()
+      throws Failure {
+        Kind k = KAtom.byName(id);
+        if (k==null) {
+          throw new KindSyntaxFailure(pos, id);
+        }
+        return k;
+      }
 }

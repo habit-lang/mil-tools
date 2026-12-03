@@ -17,55 +17,54 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 import java.util.HashMap;
 
-/**
- * An address map structure that uses a hash table to associate addresses of globals and code
- * definitions with string labels. In principle, we could use two separate hash tables here, one for
- * globals and one for code. But instead we use a single table with negative indices corresponding
- * to globals (global g has index -(1+g)) and non-negative indices corresponding to code labels.
+/** An address map structure that uses a hash table to associate addresses
+ *  of globals and code definitions with string labels.  In principle, we
+ *  could use two separate hash tables here, one for globals and one for
+ *  code.  But instead we use a single table with negative indices
+ *  corresponding to globals (global g has index -(1+g)) and non-negative
+ *  indices corresponding to code labels. 
  */
 public class HashAddrMap extends AddrMap {
 
-  private HashMap<Integer, String> map = (new HashMap<Integer, String>());
+    private HashMap< Integer, String > map = (new HashMap<Integer, String>());
 
-  void addGlobalLabel(int addr, String label) {
-    map.put(-(1 + addr), label);
-  }
+    void addGlobalLabel(int addr, String label) { map.put(-(1+addr), label); }
 
-  String globalLabel(int addr) {
-    String s = map.get(-(1 + addr));
-    return (s != null) ? s : super.globalLabel(addr);
-  }
-
-  void addCodeLabel(int addr, String label) {
-    map.put(addr, label);
-  }
-
-  String codeLabel(int addr) {
-    String s = map.get(addr);
-    return (s != null) ? s : super.codeLabel(addr);
-  }
-
-  void dump(PrintWriter out) {
-    out.println("Global symbols: ------");
-    for (Integer n : map.keySet()) {
-      int addr = n.intValue();
-      if (addr < 0) {
-        out.println("  " + (-(1 + addr)) + "\t" + map.get(n));
+    String globalLabel(int addr) {
+        String s = map.get(-(1+addr));
+        return (s!=null) ? s : super.globalLabel(addr);
       }
-    }
-    out.println("Code symbols: --------");
-    for (Integer n : map.keySet()) {
-      int addr = n.intValue();
-      if (addr >= 0) {
-        out.println("  " + addr + "\t" + map.get(n));
+
+    void addCodeLabel(int addr, String label) { map.put(addr, label); }
+
+    String codeLabel(int addr) {
+        String s = map.get(addr);
+        return (s!=null) ? s : super.codeLabel(addr);
       }
-    }
-    out.println("----------------------");
-  }
+
+    void dump(PrintWriter out) {
+        out.println("Global symbols: ------");
+        for (Integer n : map.keySet()) {
+          int addr = n.intValue();
+          if (addr<0) {
+            out.println("  " + (-(1+addr)) + "\t" + map.get(n));
+          }
+        }
+        out.println("Code symbols: --------");
+        for (Integer n : map.keySet()) {
+          int addr = n.intValue();
+          if (addr>=0) {
+            out.println("  " + addr + "\t" + map.get(n));
+          }
+        }
+        out.println("----------------------");
+      }
 }

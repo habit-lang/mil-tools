@@ -17,51 +17,55 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class Builtin extends MILEnvHash {
 
-  /** Default constructor. */
-  Builtin(TyconEnv tyconEnv) {
-    super(tyconEnv);
-  }
-
-  void print() {
-    System.out.println("Builtin: --------");
-    printThis();
-  }
-
-  private Builtin() {
-    super(TyconEnv.builtin);
-    try {
-      // Add definitions for built-in constructor functions:
-      addCfunAndTop(Cfun.Unit);
-      addCfunAndTop(Cfun.Null);
-      addCfunAndTop(Cfun.Ref);
-      addCfunAndTop(Cfun.Func); // TODO: maybe we shouldn't add the Top here ...
-      addCfunAndTop(Cfun.Proc); // TODO: maybe we shouldn't add the Top here ...
-
-      // Add definitions for built-in primitive functions:
-      Prim.addBuiltins(this);
-
-    } catch (Exception e) { // Should this be a more specific exception?
-      debug.Internal.error("Failed to initialize primitives");
+    /** Default constructor.
+     */
+    Builtin(TyconEnv tyconEnv) {
+        super(tyconEnv);
     }
-  }
 
-  public static final Builtin obj = new Builtin();
+    void print() {
+        System.out.println("Builtin: --------");
+        printThis();
+      }
 
-  /**
-   * Add specified primitive to this MILEnv, triggering a failure if there is already a primitive
-   * with the same name.
-   */
-  void addNewPrim(Prim p) throws Failure {
-    if (addPrim(p) != null) {
-      // TODO: it would be good to give better position information for this
-      // primitive (and for the other definition too).
-      multipleDefns(BuiltinPosition.pos, "primitive", p.getId());
-    }
-  }
+    private Builtin() {
+        super(TyconEnv.builtin);
+        try {
+          // Add definitions for built-in constructor functions:
+          addCfunAndTop(Cfun.Unit);
+          addCfunAndTop(Cfun.Null);
+          addCfunAndTop(Cfun.Ref);
+          addCfunAndTop(Cfun.Func); // TODO: maybe we shouldn't add the Top here ...
+          addCfunAndTop(Cfun.Proc); // TODO: maybe we shouldn't add the Top here ...
+    
+          // Add definitions for built-in primitive functions:
+          Prim.addBuiltins(this);
+    
+        } catch (Exception e) { // Should this be a more specific exception?
+          debug.Internal.error("Failed to initialize primitives");
+        }
+      }
+
+    public static final Builtin obj = new Builtin();
+
+    /** Add specified primitive to this MILEnv, triggering a failure if there
+     *  is already a primitive with the same name. 
+     */
+    void addNewPrim(Prim p)
+      throws Failure {
+        if (addPrim(p)!=null) {
+          // TODO: it would be good to give better position information for this
+          // primitive (and for the other definition too).
+          multipleDefns(BuiltinPosition.pos, "primitive", p.getId());
+        }
+      }
 }

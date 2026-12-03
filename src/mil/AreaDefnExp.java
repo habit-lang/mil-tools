@@ -17,51 +17,56 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class AreaDefnExp extends DefnExp {
 
-  private String id;
+    private String id;
 
-  private TypeExp typeExp;
+    private TypeExp typeExp;
 
-  private AtomExp init;
+    private AtomExp init;
 
-  private TypeExp alignExp;
+    private TypeExp alignExp;
 
-  /** Default constructor. */
-  AreaDefnExp(Position pos, String id, TypeExp typeExp, AtomExp init, TypeExp alignExp) {
-    super(pos);
-    this.id = id;
-    this.typeExp = typeExp;
-    this.init = init;
-    this.alignExp = alignExp;
-  }
-
-  private MemArea a;
-
-  /**
-   * Worker function for addTo(handler, milenv) that throws an exception if an error is detected.
-   */
-  void addTo(MILEnv milenv) throws Failure {
-    typeExp = typeExp.scopeType(null, milenv.getTyconEnv());
-    typeExp.checkKind(KAtom.AREA);
-    Type areaType = typeExp.toType(null).skeleton();
-    Type size = areaType.calcAreaSize(pos);
-    long alignment = areaType.calcAreaAlignment(pos, milenv, alignExp);
-    a = new MemArea(pos, id, alignment, areaType, size);
-    if (milenv.addTop(id, new TopArea(a)) != null) {
-      MILEnv.multipleDefns(pos, "top level/area symbol", id);
+    /** Default constructor.
+     */
+    AreaDefnExp(Position pos, String id, TypeExp typeExp, AtomExp init, TypeExp alignExp) {
+        super(pos);
+        this.id = id;
+        this.typeExp = typeExp;
+        this.init = init;
+        this.alignExp = alignExp;
     }
-  }
 
-  /**
-   * Perform scope analysis on this definition to ensure that all referenced identifiers are
-   * appropriately bound.
-   */
-  void inScopeOf(Handler handler, MILEnv milenv) throws Failure { // id <- area l a init
-    a.inScopeOf(handler, milenv, init);
-  }
+    private MemArea a;
+
+    /** Worker function for addTo(handler, milenv) that throws an exception
+     *  if an error is detected. 
+     */
+    void addTo(MILEnv milenv)
+      throws Failure {
+        typeExp        = typeExp.scopeType(null, milenv.getTyconEnv());
+        typeExp.checkKind(KAtom.AREA);
+        Type areaType  = typeExp.toType(null).skeleton();
+        Type size      = areaType.calcAreaSize(pos);
+        long alignment = areaType.calcAreaAlignment(pos, milenv, alignExp);
+        a              = new MemArea(pos, id, alignment, areaType, size);
+        if (milenv.addTop(id, new TopArea(a))!=null) {
+          MILEnv.multipleDefns(pos, "top level/area symbol", id);
+        }
+      }
+
+    /** Perform scope analysis on this definition to ensure that all referenced
+     *  identifiers are appropriately bound. 
+     */
+    void inScopeOf(Handler handler, MILEnv milenv)
+      throws Failure { // id <- area l a init
+        a.inScopeOf(handler, milenv, init);
+      }
 }

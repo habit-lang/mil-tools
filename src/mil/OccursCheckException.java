@@ -17,30 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class OccursCheckException extends UnifyException {
 
-  TVar v;
+    TVar v;
 
-  Type t;
+    Type t;
 
-  Type[] tenv;
+    Type[] tenv;
 
-  /** Default constructor. */
-  public OccursCheckException(TVar v, Type t, Type[] tenv) {
-    this.v = v;
-    this.t = t;
-    this.tenv = tenv;
-  }
+    /** Default constructor.
+     */
+    public OccursCheckException(TVar v, Type t, Type[] tenv) {
+        this.v = v;
+        this.t = t;
+        this.tenv = tenv;
+    }
 
-  public String describe() {
-    return "Occurs check error: Type variable \""
-        + v
-        + "\" occurs in \""
-        + t.skeleton(tenv)
-        + "\"\n";
-  }
+    public String describe() {
+        return "Occurs check error: Type variable \"" + v +
+                 "\" occurs in \"" + t.skeleton(tenv) + "\"\n";
+      }
 }

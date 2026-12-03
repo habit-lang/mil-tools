@@ -17,14 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class SignatureWithoutBindingFailure extends Failure {
 
-  SignatureWithoutBindingFailure(Position pos, String id) {
-    super(pos, "Type signature for \"" + id + "\" does not have a corresponding binding");
-  }
+    SignatureWithoutBindingFailure(Position pos, String id) {
+        super(pos, "Type signature for \"" + id
+                     + "\" does not have a corresponding binding");
+      }
 }

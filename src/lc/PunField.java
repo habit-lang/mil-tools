@@ -17,15 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class PunField extends EField {
 
-  /** Default constructor. */
-  PunField(Position pos, String id, Expr e) {
-    super(pos, id, e);
-  }
+    /** Default constructor.
+     */
+    PunField(Position pos, String id, Expr e) {
+        super(pos, id, e);
+    }
 }

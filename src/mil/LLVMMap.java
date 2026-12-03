@@ -17,164 +17,167 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 import java.util.HashMap;
 
 class LLVMMap extends TypeSet {
 
-  private llvm.Program prog;
+    private llvm.Program prog;
 
-  /** Default constructor. */
-  LLVMMap(llvm.Program prog) {
-    this.prog = prog;
-  }
-
-  /** Add a type definition to the program associated with this LLVMMap. */
-  void typedef(llvm.DefinedType dt) {
-    prog.add(new llvm.Typedef(dt));
-  }
-
-  void typedef(String comment, llvm.DefinedType dt) {
-    prog.add(new llvm.DefnComment(comment, new llvm.Typedef(dt)));
-  }
-
-  /** Add a declaration for a primitive function to the program associated with this LLVMMap. */
-  void declare(String name, llvm.FunctionType ftype) {
-    prog.add(new llvm.FuncDecl(name, ftype));
-  }
-
-  private HashMap<Type, llvm.Type> typeMap = (new HashMap<Type, llvm.Type>());
-
-  llvm.Type toLLVM(Type t) {
-    Type c = t.canonType(this);
-    llvm.Type u = typeMap.get(c);
-    if (u == null) {
-      u = c.toLLVMCalc(c, this, 0); // Calculate an appropriate llvm type
-      typeMap.put(c, u); // Save the mapping from c to t
+    /** Default constructor.
+     */
+    LLVMMap(llvm.Program prog) {
+        this.prog = prog;
     }
-    return u;
-  }
 
-  /**
-   * Return the type of the tag values that are used to distinguish between different constructors.
-   */
-  public static llvm.Type tagType() {
-    return llvm.Type.word();
-  }
+    /** Add a type definition to the program associated with this LLVMMap. 
+     */
+    void typedef(llvm.DefinedType dt) {
+        prog.add(new llvm.Typedef(dt));
+      }
 
-  /** The layout of a data value with unknown constructor. */
-  public llvm.DefinedType dataTypeLayout = null;
+    void typedef(String comment, llvm.DefinedType dt) {
+        prog.add(new llvm.DefnComment(comment, new llvm.Typedef(dt)));
+      }
 
-  public llvm.DefinedType dataLayout() {
-    if (dataTypeLayout == null) {
-      dataTypeLayout = new llvm.DefinedType(new llvm.StructType(new llvm.Type[] {tagType()}));
-      typedef("layout for data types", dataTypeLayout);
-    }
-    return dataTypeLayout;
-  }
+    /** Add a declaration for a primitive function to the program associated
+     *  with this LLVMMap. 
+     */
+    void declare(String name, llvm.FunctionType ftype) {
+        prog.add(new llvm.FuncDecl(name, ftype));
+      }
 
-  private HashMap<Cfun, llvm.Type> cfunLayoutTypeCache = (new HashMap<Cfun, llvm.Type>());
+    private HashMap< Type, llvm.Type > typeMap = (new HashMap<Type, llvm.Type>());
 
-  llvm.Type cfunLayoutType(Cfun key) {
-    llvm.Type t = cfunLayoutTypeCache.get(key);
-    if (t == null) {
-      llvm.DefinedType dt = new llvm.DefinedType(key.cfunLayoutTypeCalc(this));
-      typedef("layout for " + key, dt);
-      cfunLayoutTypeCache.put(key, dt);
-      return dt;
-    }
-    return t;
-  }
+    llvm.Type toLLVM(Type t) {
+        Type      c = t.canonType(this);
+        llvm.Type u = typeMap.get(c);
+        if (u==null) {
+          u = c.toLLVMCalc(c, this, 0); // Calculate an appropriate llvm type
+          typeMap.put(c, u);            // Save the mapping from c to t
+        }
+        return u;
+      }
 
-  /** The layout of a closure with an unknown layout type. */
-  public llvm.DefinedType closureTypeLayout = null;
+    /** Return the type of the tag values that are used to distinguish
+     *  between different constructors. 
+     */
+    public static llvm.Type tagType() { return llvm.Type.word(); }
 
-  public llvm.DefinedType closureLayout() {
-    if (closureTypeLayout == null) {
-      closureTypeLayout =
-          new llvm.DefinedType(new llvm.StructType(new llvm.Type[] {llvm.Type.ptr}));
-      typedef("layout for closure types", closureTypeLayout);
-    }
-    return closureTypeLayout;
-  }
+    /** The layout of a data value with unknown constructor. 
+     */
+    public llvm.DefinedType dataTypeLayout = null;
 
-  private HashMap<ClosureDefn, llvm.Type> closureLayoutTypeCache =
-      (new HashMap<ClosureDefn, llvm.Type>());
+    public llvm.DefinedType dataLayout() {
+        if (dataTypeLayout == null) {
+          dataTypeLayout = new llvm.DefinedType(
+                             new llvm.StructType(new llvm.Type[] { tagType() }));
+          typedef("layout for data types", dataTypeLayout);
+        }
+        return dataTypeLayout;
+      }
 
-  llvm.Type closureLayoutType(ClosureDefn key) {
-    llvm.Type t = closureLayoutTypeCache.get(key);
-    if (t == null) {
-      llvm.DefinedType dt = new llvm.DefinedType(key.closureLayoutTypeCalc(this));
-      typedef("layout for " + key, dt);
-      closureLayoutTypeCache.put(key, dt);
-      return dt;
-    }
-    return t;
-  }
+    private HashMap< Cfun, llvm.Type > cfunLayoutTypeCache = (new HashMap<Cfun, llvm.Type>());
 
-  private HashMap<Block, llvm.Global> blockGlobalMap = (new HashMap<Block, llvm.Global>());
+    llvm.Type cfunLayoutType(Cfun key) {
+        llvm.Type t = cfunLayoutTypeCache.get(key);
+        if (t==null) {
+          llvm.DefinedType dt = new llvm.DefinedType(key.cfunLayoutTypeCalc(this));
+          typedef("layout for " + key, dt);
+          cfunLayoutTypeCache.put(key, dt);
+          return dt;
+        }
+        return t;
+      }
 
-  /**
-   * Look for a global reference for the given definition in this LLVMMap, adding a new entry if
-   * required.
-   */
-  llvm.Global globalFor(Block d) {
-    llvm.Global g = blockGlobalMap.get(d);
-    if (g == null) {
-      blockGlobalMap.put(d, g = d.blockGlobalCalc(this));
-    }
-    return g;
-  }
+    /** The layout of a closure with an unknown layout type. 
+     */
+    public llvm.DefinedType closureTypeLayout = null;
 
-  private HashMap<ClosureDefn, llvm.Global> closureGlobalMap =
-      (new HashMap<ClosureDefn, llvm.Global>());
+    public llvm.DefinedType closureLayout() {
+        if (closureTypeLayout == null) {
+          closureTypeLayout
+             = new llvm.DefinedType(
+                 new llvm.StructType(new llvm.Type[] { llvm.Type.ptr }));
+          typedef("layout for closure types", closureTypeLayout);
+        }
+        return closureTypeLayout;
+      }
 
-  /**
-   * Look for a global reference for the given definition in this LLVMMap, adding a new entry if
-   * required.
-   */
-  llvm.Global globalFor(ClosureDefn d) {
-    llvm.Global g = closureGlobalMap.get(d);
-    if (g == null) {
-      closureGlobalMap.put(d, g = d.closureGlobalCalc(this));
-    }
-    return g;
-  }
+    private HashMap< ClosureDefn, llvm.Type > closureLayoutTypeCache = (new HashMap<ClosureDefn, llvm.Type>());
 
-  private HashMap<Prim, llvm.Global> primGlobalMap = (new HashMap<Prim, llvm.Global>());
+    llvm.Type closureLayoutType(ClosureDefn key) {
+        llvm.Type t = closureLayoutTypeCache.get(key);
+        if (t==null) {
+          llvm.DefinedType dt = new llvm.DefinedType(key.closureLayoutTypeCalc(this));
+          typedef("layout for " + key, dt);
+          closureLayoutTypeCache.put(key, dt);
+          return dt;
+        }
+        return t;
+      }
 
-  /**
-   * Look for a global reference for the given definition in this LLVMMap, adding a new entry if
-   * required.
-   */
-  llvm.Global globalFor(Prim d) {
-    llvm.Global g = primGlobalMap.get(d);
-    if (g == null) {
-      primGlobalMap.put(d, g = d.primGlobalCalc(this));
-    }
-    return g;
-  }
+    private HashMap< Block, llvm.Global > blockGlobalMap = (new HashMap<Block, llvm.Global>());
 
-  /**
-   * A global reference to the allocator function, initialized on first use, at which point we emit
-   * an external declaration.
-   */
-  private llvm.Global allocFuncGlobal = null;
+    /** Look for a global reference for the given definition in this
+     *  LLVMMap, adding a new entry if required. 
+     */
+    llvm.Global globalFor(Block d) {
+        llvm.Global g = blockGlobalMap.get(d);
+        if (g==null) {
+          blockGlobalMap.put(d, g = d.blockGlobalCalc(this));
+        }
+        return g;
+      }
 
-  /**
-   * Return a Global reference to the alloc function, generating an appropriate LLVM declaration for
-   * the first use.
-   */
-  llvm.Global allocFuncGlobal() {
-    if (allocFuncGlobal == null) {
-      String id = "alloc";
-      llvm.FunctionType ft =
-          new llvm.FunctionType(llvm.Type.ptr, new llvm.Type[] {llvm.Type.word()});
-      allocFuncGlobal = new llvm.Global(ft, id);
-      declare(id, ft);
-    }
-    return allocFuncGlobal;
-  }
+    private HashMap< ClosureDefn, llvm.Global > closureGlobalMap = (new HashMap<ClosureDefn, llvm.Global>());
+
+    /** Look for a global reference for the given definition in this
+     *  LLVMMap, adding a new entry if required. 
+     */
+    llvm.Global globalFor(ClosureDefn d) {
+        llvm.Global g = closureGlobalMap.get(d);
+        if (g==null) {
+          closureGlobalMap.put(d, g = d.closureGlobalCalc(this));
+        }
+        return g;
+      }
+
+    private HashMap< Prim, llvm.Global > primGlobalMap = (new HashMap<Prim, llvm.Global>());
+
+    /** Look for a global reference for the given definition in this
+     *  LLVMMap, adding a new entry if required. 
+     */
+    llvm.Global globalFor(Prim d) {
+        llvm.Global g = primGlobalMap.get(d);
+        if (g==null) {
+          primGlobalMap.put(d, g = d.primGlobalCalc(this));
+        }
+        return g;
+      }
+
+    /** A global reference to the allocator function, initialized on first
+     *  use, at which point we emit an external declaration. 
+     */
+    private llvm.Global allocFuncGlobal = null;
+
+    /** Return a Global reference to the alloc function, generating an
+     *  appropriate LLVM declaration for the first use. 
+     */
+    llvm.Global allocFuncGlobal() {
+        if (allocFuncGlobal==null) {
+          String            id = "alloc";
+          llvm.FunctionType ft
+            = new llvm.FunctionType(llvm.Type.ptr,
+                                    new llvm.Type[] { llvm.Type.word() });
+          allocFuncGlobal      = new llvm.Global(ft, id);
+          declare(id, ft);
+        }
+        return allocFuncGlobal;
+      }
 }

@@ -17,42 +17,46 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Represents a phi function. TODO: This abstract syntax does not reflect the fact that all Phi
- * functions must appear at the start of a block before any other code.
+/** Represents a phi function.
+ *  TODO: This abstract syntax does not reflect the fact that all Phi
+ *  functions must appear at the start of a block before any other code. 
  */
 public class Phi extends Rhs {
 
-  /** List of predecessor blocks. */
-  private String[] blocks;
+    /** List of predecessor blocks. 
+     */
+    private String[] blocks;
 
-  /**
-   * List of values passed in from predecessor blocks. (Length and order must match blocks array.)
-   */
-  private Value[] values;
+    /** List of values passed in from predecessor blocks.
+     *  (Length and order must match blocks array.) 
+     */
+    private Value[] values;
 
-  /** Default constructor. */
-  public Phi(String[] blocks, Value[] values) {
-    this.blocks = blocks;
-    this.values = values;
-  }
-
-  /** Append a printable string for this instruction to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append("phi ");
-    values[0].getType().append(buf);
-    buf.append(" ");
-    for (int i = 0; i < blocks.length; i++) {
-      if (i > 0) {
-        buf.append(", ");
-      }
-      buf.append("[");
-      values[i].appendName(buf);
-      buf.append(", %");
-      buf.append(blocks[i]);
-      buf.append("]");
+    /** Default constructor.
+     */
+    public Phi(String[] blocks, Value[] values) {
+        this.blocks = blocks;
+        this.values = values;
     }
-  }
+
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append("phi ");
+        values[0].getType().append(buf);
+        buf.append(" ");
+        for (int i=0; i<blocks.length; i++) {
+          if (i>0) {
+            buf.append(", ");
+          }
+          buf.append("[");
+          values[i].appendName(buf);
+          buf.append(", %");
+          buf.append(blocks[i]);
+          buf.append("]");
+        }
+      }
 }

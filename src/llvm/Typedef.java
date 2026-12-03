@@ -17,39 +17,38 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
-
 import java.io.PrintWriter;
 
-/** Represents an LLVM type definition. */
+/** Represents an LLVM type definition. 
+ */
 public class Typedef extends Defn {
 
-  /** The type that is being defined. */
-  private DefinedType def;
+    /** The type that is being defined. 
+     */
+    private DefinedType def;
 
-  /** Default constructor. */
-  public Typedef(DefinedType def) {
-    this.def = def;
-  }
+    /** Default constructor.
+     */
+    public Typedef(DefinedType def) {
+        this.def = def;
+    }
 
-  /** Print full text for this definition on the specified PrintWriter. */
-  void print(PrintWriter out) {
-    out.println(def + " = type " + def.definition());
-    out.println();
-  }
+    /** Print full text for this definition on the specified PrintWriter. 
+     */
+    void print(PrintWriter out) {
+        out.println(def + " = type " + def.definition());
+        out.println();
+      }
 
-  /**
-   * Return a boolean to indicate whether there should be any output from this definition in an LLVM
-   * interface description.
-   */
-  boolean includeInInterface() {
-    return true;
-  }
+    /** Return a boolean to indicate whether there should be any output from
+     *  this definition in an LLVM interface description. 
+     */
+    boolean includeInInterface() { return true; }
 
-  /**
-   * Print interface text for this definition on the specified PrintWriter, assuming that
-   * this.includeInInterface() == true.
-   */
-  void printInterface(PrintWriter out) {
-    print(out);
-  }
+    /** Print interface text for this definition on the specified PrintWriter,
+     *  assuming that this.includeInInterface() == true. 
+     */
+    void printInterface(PrintWriter out) {
+        print(out);
+      }
 }

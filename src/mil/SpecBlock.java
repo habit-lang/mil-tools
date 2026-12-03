@@ -17,30 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a request to specialize a Block. */
+/** Represents a request to specialize a Block. 
+ */
 class SpecBlock extends SpecReq {
 
-  /** The original Block. */
-  private Block borig;
+    /** The original Block. 
+     */
+    private Block borig;
 
-  /** A specialized version of the Block. */
-  private Block bspec;
+    /** A specialized version of the Block. 
+     */
+    private Block bspec;
 
-  /** Default constructor. */
-  SpecBlock(Block borig, Block bspec) {
-    this.borig = borig;
-    this.bspec = bspec;
-  }
+    /** Default constructor.
+     */
+    SpecBlock(Block borig, Block bspec) {
+        this.borig = borig;
+        this.bspec = bspec;
+    }
 
-  /**
-   * Complete the construction of a specialized version of a definition in the original program as
-   * specified by a specialization request.
-   */
-  void specialize(MILSpec spec) {
-    bspec.specialize(spec, borig);
-  }
+    /** Complete the construction of a specialized version of a definition in the
+     *  original program as specified by a specialization request. 
+     */
+    void specialize(MILSpec spec) { bspec.specialize(spec, borig); }
 }

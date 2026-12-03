@@ -17,15 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class ParseFailure extends Failure {
 
-  /** Default constructor. */
-  ParseFailure(Position pos, String msg) {
-    super(pos, msg);
-  }
+    /** Default constructor.
+     */
+    ParseFailure(Position pos, String msg) {
+        super(pos, msg);
+    }
 }

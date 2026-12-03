@@ -17,24 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public abstract class FixityDecl {
 
-  protected Position pos;
+    protected Position pos;
 
-  protected Fixity fixity;
+    protected Fixity fixity;
 
-  protected String[] ids;
+    protected String[] ids;
 
-  /** Default constructor. */
-  public FixityDecl(Position pos, Fixity fixity, String[] ids) {
-    this.pos = pos;
-    this.fixity = fixity;
-    this.ids = ids;
-  }
+    /** Default constructor.
+     */
+    public FixityDecl(Position pos, Fixity fixity, String[] ids) {
+        this.pos = pos;
+        this.fixity = fixity;
+        this.ids = ids;
+    }
 
-  public abstract void processFixityDecl(Handler handler, TyconEnv env);
+    public abstract void processFixityDecl(Handler handler, TyconEnv env);
 }

@@ -17,21 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * A null-terminated linked list of Defn objects that can be accessed using (public) head and next
- * fields.
+/** A null-terminated linked list of Defn objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class Defns {
 
-  public Defn head;
+    public Defn head;
 
-  public Defns next;
+    public Defns next;
 
-  /** Default constructor. */
-  public Defns(Defn head, Defns next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public Defns(Defn head, Defns next) {
+        this.head = head;
+        this.next = next;
+    }
 }

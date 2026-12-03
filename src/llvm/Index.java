@@ -17,29 +17,33 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents an index into a structure as required for getelementptr. */
+/** Represents an index into a structure as required for getelementptr. 
+ */
 public class Index extends Value {
 
-  /** The numeric value of the index. */
-  private int num;
+    /** The numeric value of the index. 
+     */
+    private int num;
 
-  /** Default constructor. */
-  public Index(int num) {
-    this.num = num;
-  }
+    /** Default constructor.
+     */
+    public Index(int num) {
+        this.num = num;
+    }
 
-  /** The index constant with all bits zero. */
-  public static final Index ZERO = new Index(0);
+    /** The index constant with all bits zero. 
+     */
+    public static final Index ZERO = new Index(0);
 
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return Type.i32;
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return Type.i32; }
 
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    buf.append(num);
-  }
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        buf.append(num);
+      }
 }

@@ -17,11 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Used to represent constant expressions/operations that can be executed using Eval. */
+/** Used to represent constant expressions/operations that can be executed
+ *  using Eval. 
+ */
 public abstract class Expr extends Value {
 
-  /** Generate a string for executing this expression as a right hand side. */
-  abstract void appendEval(StringBuilder buf);
+    /** Generate a string for executing this expression as a right hand side. 
+     */
+    abstract void appendEval(StringBuilder buf);
 }

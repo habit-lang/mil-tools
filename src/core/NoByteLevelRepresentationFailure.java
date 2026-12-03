@@ -17,13 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NoByteLevelRepresentationFailure extends Failure {
 
-  public NoByteLevelRepresentationFailure(Position pos, Type type) {
-    super(pos, "Cannot determine byte level representation for values of type " + type);
-  }
+    public NoByteLevelRepresentationFailure(Position pos, Type type) {
+        super(pos,
+          "Cannot determine byte level representation for values of type " + type);
+      }
 }

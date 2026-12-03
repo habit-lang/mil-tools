@@ -17,24 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Documents an error resulting from an attempt to declare a definition with a polymorphic type as
- * an entrypoint to a program.
+/** Documents an error resulting from an attempt to declare a definition
+ *  with a polymorphic type as an entrypoint to a program. 
  */
 class PolymorphicEntrypointFailure extends Failure {
 
-  /** Represents a failure that occurs when an entrypoint to a program has a polymorphic type. */
-  PolymorphicEntrypointFailure(String what, Defn d) {
-    super(
-        d.getPos(),
-        what
-            + " \""
-            + d
-            + "\" has a polymorphic type so it "
-            + "cannot be used as an entrypoint in a specialized program");
-  }
+    /** Represents a failure that occurs when an entrypoint to a program has
+     *  a polymorphic type. 
+     */
+    PolymorphicEntrypointFailure(String what, Defn d) {
+        super(d.getPos(), what + " \"" + d + "\" has a polymorphic type so it "
+                      + "cannot be used as an entrypoint in a specialized program");
+      }
 }

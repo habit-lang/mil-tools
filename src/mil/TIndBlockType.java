@@ -17,72 +17,65 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Represents a monomorphic block type in which any generic variables are interpreted using a lookup
- * in the specified type environment.
+/** Represents a monomorphic block type in which any generic variables are
+ *  interpreted using a lookup in the specified type environment. 
  */
 class TIndBlockType extends BlockType {
 
-  Type[] tenv;
+    Type[] tenv;
 
-  /** Default constructor. */
-  TIndBlockType(Type dom, Type rng, Type[] tenv) {
-    super(dom, rng);
-    this.tenv = tenv;
-  }
+    /** Default constructor.
+     */
+    TIndBlockType(Type dom, Type rng, Type[] tenv) {
+        super(dom, rng);
+        this.tenv = tenv;
+    }
 
-  /** Unify the domain of this BlockType with the given type. */
-  void domUnifiesWith(Position pos, Type type) throws Failure {
-    dom.unify(pos, tenv, type, null);
-  }
+    /** Unify the domain of this BlockType with the given type. 
+     */
+    void domUnifiesWith(Position pos, Type type)
+      throws Failure { dom.unify(pos, tenv, type, null); }
 
-  /** Return the domain type of this block type. */
-  Type domType() {
-    return dom.with(tenv);
-  }
+    /** Return the domain type of this block type. 
+     */
+    Type domType() { return dom.with(tenv); }
 
-  /** Return the range type of this block type. */
-  Type rngType() {
-    return rng.with(tenv);
-  }
+    /** Return the range type of this block type. 
+     */
+    Type rngType() { return rng.with(tenv); }
 
-  /** Return the arity (number of inputs) for this block type. */
-  int getArity() {
-    return dom.tupleArity(tenv, 0);
-  }
+    /** Return the arity (number of inputs) for this block type. 
+     */
+    int getArity() { return dom.tupleArity(tenv, 0); }
 
-  /** Return the outity (number of outputs) for this block type. */
-  int getOutity() {
-    return rng.tupleArity(tenv, 0);
-  }
+    /** Return the outity (number of outputs) for this block type. 
+     */
+    int getOutity() { return rng.tupleArity(tenv, 0); }
 
-  /**
-   * Find the list of all unbound TVars in this BlockType, adding to the given list (but not
-   * duplicating any entries it contains).
-   */
-  TVars tvars(TVars tvs) {
-    return rng.tvars(tenv, dom.tvars(tenv, tvs));
-  }
+    /** Find the list of all unbound TVars in this BlockType, adding to
+     *  the given list (but not duplicating any entries it contains). 
+     */
+    TVars tvars(TVars tvs) { return rng.tvars(tenv, dom.tvars(tenv, tvs)); }
 
-  /**
-   * Generalize this monomorphic BlockType to a polymorphic type using the specified list of generic
-   * variables.
-   */
-  public BlockType generalize(TVar[] generics) {
-    return generalize(generics, tenv, dom, rng);
-  }
+    /** Generalize this monomorphic BlockType to a polymorphic type using
+     *  the specified list of generic variables. 
+     */
+    public BlockType generalize(TVar[] generics) { return generalize(generics, tenv, dom, rng); }
 
-  /** Calculate a new version of this block type with canonical components. */
-  BlockType canonBlockType(TypeSet set) {
-    return new BlockType(dom.canonType(tenv, set), rng.canonType(tenv, set));
-  }
+    /** Calculate a new version of this block type with canonical
+     *  components. 
+     */
+    BlockType canonBlockType(TypeSet set) { return new BlockType(dom.canonType(tenv, set),
+        rng.canonType(tenv, set)); }
 
-  /** Apply the given substitution to this BlockType. */
-  BlockType apply(TVarSubst s) {
-    return apply(tenv, s);
-  }
+    /** Apply the given substitution to this BlockType. 
+     */
+    BlockType apply(TVarSubst s) { return apply(tenv, s); }
 }

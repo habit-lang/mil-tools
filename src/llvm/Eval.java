@@ -17,20 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Evaluate an Expr. */
+/** Evaluate an Expr. 
+ */
 public class Eval extends Rhs {
 
-  private Expr expr;
+    private Expr expr;
 
-  /** Default constructor. */
-  public Eval(Expr expr) {
-    this.expr = expr;
-  }
+    /** Default constructor.
+     */
+    public Eval(Expr expr) {
+        this.expr = expr;
+    }
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public void append(StringBuilder buf) {
-    expr.appendEval(buf);
-  }
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public void append(StringBuilder buf) {
+        expr.appendEval(buf);
+      }
 }

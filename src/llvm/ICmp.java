@@ -17,32 +17,28 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Integer comparison operations return a boolean as the result of comparing two integral values of
- * the same type.
+/** Integer comparison operations return a boolean as the result of
+ *  comparing two integral values of the same type. 
  */
 public class ICmp extends BinOp {
 
-  private String cond;
+    private String cond;
 
-  /** Default constructor. */
-  public ICmp(Type ty, Value l, Value r, String cond) {
-    super(ty, l, r);
-    this.cond = cond;
-  }
+    /** Default constructor.
+     */
+    public ICmp(Type ty, Value l, Value r, String cond) {
+        super(ty, l, r);
+        this.cond = cond;
+    }
 
-  /**
-   * Return the result type of this operation, which by default is the same as the type of the
-   * arguments.
-   */
-  public Type resultType() {
-    return Type.i1;
-  }
+    /** Return the result type of this operation, which by default is the same
+     *  as the type of the arguments. 
+     */
+    public Type resultType() { return Type.i1; }
 
-  /** Return the LLVM opcode for this binary operation. */
-  public String binOpString() {
-    return "icmp " + cond;
-  }
+    /** Return the LLVM opcode for this binary operation. 
+     */
+    public String binOpString() { return "icmp " + cond; }
 }

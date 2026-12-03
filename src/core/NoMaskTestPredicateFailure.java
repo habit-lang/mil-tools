@@ -17,23 +17,19 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NoMaskTestPredicateFailure extends Failure {
 
-  public NoMaskTestPredicateFailure(BitdataConDefn cf, BitdataConDefn ceq, BitdataConDefn cneq) {
-    super(
-        cf.getPos(),
-        "Unable to find a mask test for "
-            + cf.getId()
-            + ((ceq == cneq)
-                ? (" (the tests using == and /= conflict with " + ceq.getId() + ")")
-                : (" (the test using == conflicts with "
-                    + ceq.getId()
-                    + ", and the test using /= conflicts with "
-                    + cneq.getId()
-                    + ")")));
-  }
+    public NoMaskTestPredicateFailure(BitdataConDefn cf, BitdataConDefn ceq, BitdataConDefn cneq) {
+        super(cf.getPos(),
+          "Unable to find a mask test for " + cf.getId() +
+          ((ceq==cneq)
+            ? (" (the tests using == and /= conflict with " + ceq.getId() + ")")
+            : (" (the test using == conflicts with " + ceq.getId() +
+               ", and the test using /= conflicts with " + cneq.getId() + ")")));
+      }
 }

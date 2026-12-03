@@ -17,47 +17,49 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
-
 import java.io.PrintWriter;
 
-/** Represents a constant definition. */
+/** Represents a constant definition. 
+ */
 public class Constant extends Defn {
 
-  /** Modifiers. */
-  private int mods;
+    /** Modifiers. 
+     */
+    private int mods;
 
-  /** The name of the new item. */
-  private String name;
+    /** The name of the new item. 
+     */
+    private String name;
 
-  /** The constant value. */
-  private Value val;
+    /** The constant value. 
+     */
+    private Value val;
 
-  /** Default constructor. */
-  public Constant(int mods, String name, Value val) {
-    this.mods = mods;
-    this.name = name;
-    this.val = val;
-  }
+    /** Default constructor.
+     */
+    public Constant(int mods, String name, Value val) {
+        this.mods = mods;
+        this.name = name;
+        this.val = val;
+    }
 
-  /** Print full text for this definition on the specified PrintWriter. */
-  void print(PrintWriter out) {
-    out.println("@" + name + " = " + Mods.toString(mods) + "constant " + val);
-    out.println();
-  }
+    /** Print full text for this definition on the specified PrintWriter. 
+     */
+    void print(PrintWriter out) {
+        out.println("@" + name + " = "
+                     + Mods.toString(mods) + "constant " + val);
+        out.println();
+      }
 
-  /**
-   * Return a boolean to indicate whether there should be any output from this definition in an LLVM
-   * interface description.
-   */
-  boolean includeInInterface() {
-    return false;
-  }
+    /** Return a boolean to indicate whether there should be any output from
+     *  this definition in an LLVM interface description. 
+     */
+    boolean includeInInterface() { return false; }
 
-  /**
-   * Print interface text for this definition on the specified PrintWriter, assuming that
-   * this.includeInInterface() == true.
-   */
-  void printInterface(PrintWriter out) {
-    /* No output in this case. */
-  }
+    /** Print interface text for this definition on the specified PrintWriter,
+     *  assuming that this.includeInInterface() == true. 
+     */
+    void printInterface(PrintWriter out) {
+        /* No output in this case. */
+      }
 }

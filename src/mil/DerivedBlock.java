@@ -17,48 +17,47 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * An abstract base class for derived blocks. TODO: use a list of DerivedBlocks for the derived
- * field of Block, instead of a list of Blocks?
+/** An abstract base class for derived blocks.  TODO: use a list of
+ *  DerivedBlocks for the derived field of Block, instead of a list
+ *  of Blocks? 
  */
 abstract class DerivedBlock extends Block {
 
-  /** Default constructor. */
-  DerivedBlock(Position pos, Temp[] params, Code code) {
-    super(pos, params, code);
-  }
+    /** Default constructor.
+     */
+    DerivedBlock(Position pos, Temp[] params, Code code) {
+        super(pos, params, code);
+    }
 
-  /**
-   * Count the number of unused arguments for this definition. A zero count indicates that all
-   * arguments are used.
-   */
-  int countUnusedArgs(Temp[] dst) {
-    return 0;
-  }
+    /** Count the number of unused arguments for this definition.  A zero
+     *  count indicates that all arguments are used. 
+     */
+    int countUnusedArgs(Temp[] dst) {
+        return 0;
+      }
 
-  /**
-   * Find the list of variables that are used in a call to this definition, taking account of the
-   * usedArgs setting so that we only include variables appearing in argument positions that are
-   * known to be used.
-   */
-  Temps usedVars(Atom[] args, Temps vs) {
-    return useAllArgs(args, vs);
-  }
+    /** Find the list of variables that are used in a call to this definition,
+     *  taking account of the usedArgs setting so that we only include variables
+     *  appearing in argument positions that are known to be used. 
+     */
+    Temps usedVars(Atom[] args, Temps vs) { return useAllArgs(args, vs); }
 
-  /**
-   * Use information about which and how many argument positions are used to trim down an array of
-   * destinations (specifically, the formal parameters of a Block or a ClosureDefn).
-   */
-  Temp[] removeUnusedTemps(Temp[] dsts) {
-    return dsts;
-  }
+    /** Use information about which and how many argument positions are used
+     *  to trim down an array of destinations (specifically, the formal
+     *  parameters of a Block or a ClosureDefn). 
+     */
+    Temp[] removeUnusedTemps(Temp[] dsts) {
+        return dsts;
+      }
 
-  /** Remove unused arguments from block calls and closure definitions. */
-  void removeUnusedArgs() {
-    /* Nothing to do here */
-  }
+    /** Remove unused arguments from block calls and closure definitions. 
+     */
+    void removeUnusedArgs() { /* Nothing to do here */ }
 }

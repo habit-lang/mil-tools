@@ -17,67 +17,68 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class AreaVar extends Name {
 
-  private Expr init;
+    private Expr init;
 
-  /** Default constructor. */
-  AreaVar(Position pos, String id, Expr init) {
-    super(pos, id);
-    this.init = init;
-  }
-
-  /** Identifies the MIL Area corresponding to this area variable declaration. */
-  private MemArea area;
-
-  void addToEnv(
-      Handler handler, MILEnv milenv, long alignment, Type areaType, Type size, Type refType)
-      throws Failure {
-    if (milenv.findTop(id) != null) {
-      handler.report(
-          new Failure(
-              pos, "area definition conflicts " + "with previous definition for \"" + id + "\""));
-    } else {
-      // Create new area with an initializer to be filled in later ...
-      area = new MemArea(pos, id, alignment, areaType, size);
-      area.setDeclared(pos, refType);
-      // ... and add it to the MIL environment
-      milenv.addTop(id, new TopArea(refType, area));
+    /** Default constructor.
+     */
+    AreaVar(Position pos, String id, Expr init) {
+        super(pos, id);
+        this.init = init;
     }
-  }
 
-  /**
-   * Run scope analysis on a top level lc definition to ensure that all the items identified as
-   * exports or entrypoints are in scope, either as a binding in this program, or as a Top that is
-   * visible in the current environment.
-   */
-  void scopeTopDefn(Handler handler, MILEnv milenv, Env env) throws Failure {
-    // Ignore results of top level inScopeOf() call
-    init.inScopeOf(handler, milenv, env);
-  }
+    /** Identifies the MIL Area corresponding to this area variable
+     *  declaration. 
+     */
+    private MemArea area;
 
-  void inferTypes(Handler handler, Type initType) throws Failure {
-    init.checkType(null, initType);
-    init.findAmbigTVars(null);
-  }
+    void addToEnv(Handler handler, MILEnv milenv, long alignment, Type areaType, Type size, Type refType)
+      throws Failure {
+        if (milenv.findTop(id)!=null) {
+          handler.report(new Failure(pos, "area definition conflicts " +
+                             "with previous definition for \"" + id + "\""));
+        } else {
+          // Create new area with an initializer to be filled in later ...
+          area = new MemArea(pos, id, alignment, areaType, size);
+          area.setDeclared(pos, refType);
+          // ... and add it to the MIL environment
+          milenv.addTop(id, new TopArea(refType, area));
+        }
+      }
 
-  void liftTopDefn(LiftEnv lenv) {
-    init = init.lift(lenv);
-  }
+    /** Run scope analysis on a top level lc definition to ensure that all
+     *  the items identified as exports or entrypoints are in scope, either
+     *  as a binding in this program, or as a Top that is visible in the
+     *  current environment. 
+     */
+    void scopeTopDefn(Handler handler, MILEnv milenv, Env env)
+      throws Failure {
+        // Ignore results of top level inScopeOf() call
+        init.inScopeOf(handler, milenv, env);
+       }
 
-  /**
-   * Generate a new TopLevel definition for this AreaVar's initializer, and store it in the
-   * associated Area.
-   */
-  void compileAreaVar(Type initType) {
-    // Create a new top level definition for this variable's initializer:
-    Position ipos = init.getPos();
-    TopLevel tl = new TopLevel(ipos, new TopLhs(), init.compTopLevel(ipos));
-    area.setInit(new TopDef(initType, tl, 0));
-  }
+    void inferTypes(Handler handler, Type initType)
+      throws Failure {
+        init.checkType(null, initType);
+        init.findAmbigTVars(null);
+      }
+
+    void liftTopDefn(LiftEnv lenv) {
+        init = init.lift(lenv);
+      }
+
+    /** Generate a new TopLevel definition for this AreaVar's initializer,
+     *  and store it in the associated Area. 
+     */
+    void compileAreaVar(Type initType) {
+        // Create a new top level definition for this variable's initializer:
+        Position ipos = init.getPos();
+        TopLevel tl   = new TopLevel(ipos, new TopLhs(), init.compTopLevel(ipos));
+        area.setInit(new TopDef(initType, tl, 0));
+      }
 }

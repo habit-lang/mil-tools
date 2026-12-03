@@ -18,16 +18,17 @@
 */
 package compiler;
 
-/** Represents a warning diagnostic. */
+/** Represents a warning diagnostic. 
+ */
 public class Warning extends Diagnostic {
 
-  /** Default constructor. */
-  public Warning(Position pos, String text) {
-    super(pos, text);
-  }
+    /** Default constructor.
+     */
+    public Warning(Position pos, String text) {
+        super(pos, text);
+    }
 
-  /** Construct a warning with no associated position. */
-  public Warning(String text) {
-    super(text);
-  }
+    /** Construct a warning with no associated position. 
+     */
+    public Warning(String text) { super(text); }
 }

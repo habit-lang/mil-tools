@@ -17,21 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Captures the reason why a generator failed. */
+/** Captures the reason why a generator failed. 
+ */
 class GeneratorException extends Exception {
 
-  private String reason;
+    private String reason;
 
-  /** Default constructor. */
-  GeneratorException(String reason) {
-    this.reason = reason;
-  }
+    /** Default constructor.
+     */
+    GeneratorException(String reason) {
+        this.reason = reason;
+    }
 
-  String getReason() {
-    return reason;
-  }
+    String getReason() {
+        return reason;
+    }
 }

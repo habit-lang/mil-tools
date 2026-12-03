@@ -17,32 +17,37 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents an LLVM integer constant value. */
+/** Represents an LLVM integer constant value. 
+ */
 public class Word extends Value {
 
-  /** The numeric value associated with this Word. */
-  private long num;
+    /** The numeric value associated with this Word. 
+     */
+    private long num;
 
-  /** Default constructor. */
-  public Word(long num) {
-    this.num = num;
-  }
+    /** Default constructor.
+     */
+    public Word(long num) {
+        this.num = num;
+    }
 
-  /** The integer constant with all bits zero. */
-  public static final Word ZERO = new Word(0);
+    /** The integer constant with all bits zero. 
+     */
+    public static final Word ZERO = new Word(0);
 
-  /** The integer constant with all bits one. */
-  public static final Word ONES = new Word(~0);
+    /** The integer constant with all bits one. 
+     */
+    public static final Word ONES = new Word(~0);
 
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return Type.word();
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return Type.word(); }
 
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    buf.append(num);
-  }
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        buf.append(num);
+      }
 }

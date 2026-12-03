@@ -17,13 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class UndeterminedBitPatternFailure extends Failure {
 
-  public UndeterminedBitPatternFailure(Position pos, Type type) {
-    super(pos, "Bit level representation for values of type " + type + " is undetermined");
-  }
+    public UndeterminedBitPatternFailure(Position pos, Type type) {
+        super(pos, "Bit level representation for values of type " + type +
+                   " is undetermined");
+      }
 }

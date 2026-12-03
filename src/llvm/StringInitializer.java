@@ -17,45 +17,49 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents a string initializer for an array of characters. */
+/** Represents a string initializer for an array of characters. 
+ */
 public class StringInitializer extends Value {
 
-  /** A string, to be stored with a null terminator. */
-  private String str;
+    /** A string, to be stored with a null
+     *  terminator. 
+     */
+    private String str;
 
-  /** Default constructor. */
-  public StringInitializer(String str) {
-    this.str = str;
-
-    this.arrayType = new ArrayType(1 + str.length(), Type.i8);
-  }
-
-  private ArrayType arrayType;
-
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return arrayType;
-  }
-
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    buf.append("c\""); // Begin string literal
-    for (int i = 0; i < str.length(); i++) {
-      int c = str.charAt(i);
-      if (c >= 32 && c <= 126 && c != '\\') { // printable chars: [32..126]
-        buf.append((char) c);
-      } else {
-        buf.append('\\');
-        buf.append(hexDigit(c >> 4));
-        buf.append(hexDigit(c));
+    /** Default constructor.
+     */
+    public StringInitializer(String str) {
+        this.str = str;
+    
+        this.arrayType = new ArrayType(1+str.length(), Type.i8);
       }
-    }
-    buf.append("\\00\""); // Add null terminator and end string
-  }
 
-  private static char hexDigit(int c) {
-    return (char) (((c &= 0xf) < 10) ? ('0' + c) : ('a' + (c - 10)));
-  }
+    private ArrayType arrayType;
+
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return arrayType; }
+
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        buf.append("c\"");     // Begin string literal
+        for (int i=0; i<str.length(); i++) {
+          int c = str.charAt(i);
+          if (c>=32 && c<=126 && c!='\\') {  // printable chars: [32..126]
+            buf.append((char)c);
+          } else {
+            buf.append('\\');
+            buf.append(hexDigit(c>>4));
+            buf.append(hexDigit(c));
+          }
+        }
+        buf.append("\\00\"");  // Add null terminator and end string
+      }
+
+    private static char hexDigit(int c) {
+        return (char) (((c&=0xf)<10) ? ('0' + c) : ('a' + (c-10)));
+       }
 }

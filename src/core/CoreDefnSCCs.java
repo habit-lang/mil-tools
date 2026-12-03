@@ -17,23 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/**
- * A null-terminated linked list of CoreDefnSCC objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of CoreDefnSCC objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class CoreDefnSCCs {
 
-  public CoreDefnSCC head;
+    public CoreDefnSCC head;
 
-  public CoreDefnSCCs next;
+    public CoreDefnSCCs next;
 
-  /** Default constructor. */
-  public CoreDefnSCCs(CoreDefnSCC head, CoreDefnSCCs next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public CoreDefnSCCs(CoreDefnSCC head, CoreDefnSCCs next) {
+        this.head = head;
+        this.next = next;
+    }
 }

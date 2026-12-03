@@ -17,80 +17,86 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
-
 import java.io.PrintWriter;
 
-/** Represents an LLVM program comprising a sequence of definitions. */
+/** Represents an LLVM program comprising a sequence of definitions. 
+ */
 public class Program {
 
-  /** Points to the first item in the list (null if the list is empty). */
-  private Defns defns = null;
+    /** Points to the first item in the list (null if the list is empty). 
+     */
+    private Defns defns = null;
 
-  /** Points to the last item in the list (null if the list is empty). */
-  private Defns defnsLast = null;
+    /** Points to the last item in the list (null if the list is empty). 
+     */
+    private Defns defnsLast = null;
 
-  /** Add an element to the end of the list in this class. */
-  public void add(Defn elem) {
-    Defns ns = new Defns(elem, null);
-    defnsLast = (defnsLast == null) ? (defns = ns) : (defnsLast.next = ns);
-  }
+    /** Add an element to the end of the list in this class. 
+     */
+    public void add(Defn elem) {
+        Defns ns    = new Defns(elem, null);
+        defnsLast = (defnsLast==null) ? (defns=ns) : (defnsLast.next=ns);
+      }
 
-  /** Write a description of this LLVM program to an arbitrary PrintWriter. */
-  public void dump(PrintWriter out) {
-    // TODO: write general headers here
-    if (targetTriple != null) {
-      out.println("target triple = \"" + targetTriple + "\"");
-      out.println();
-    }
-    for (Defns ds = defns; ds != null; ds = ds.next) {
-      ds.head.print(out);
-    }
-  }
+    /** Write a description of this LLVM program to an arbitrary PrintWriter. 
+     */
+    public void dump(PrintWriter out) {
+        // TODO: write general headers here
+        if (targetTriple!=null) {
+          out.println("target triple = \"" + targetTriple + "\"");
+          out.println();
+        }
+        for (Defns ds=defns; ds!=null; ds=ds.next) {
+          ds.head.print(out);
+        }
+      }
 
-  /**
-   * Holds the LLVM target triple string that will be included in generated programs (or null, in
-   * which case, no target triple declaration will be included).
-   */
-  public static String targetTriple = null;
+    /** Holds the LLVM target triple string that will be included in generated
+     *  programs (or null, in which case, no target triple declaration will be
+     *  included). 
+     */
+    public static String targetTriple = null;
 
-  static void printComment(PrintWriter out, String indent, String comment) {
-    // Attempt to print a comment over multiple lines if necessary by
-    // interpreting embedded newlines
-    boolean indented = false;
-    int len = comment.length();
-    for (int i = 0; i < len; i++) {
-      char c = comment.charAt(i);
-      if (c == '\n') {
+    static void printComment(PrintWriter out, String indent, String comment) {
+        // Attempt to print a comment over multiple lines if necessary by
+        // interpreting embedded newlines
+        boolean indented = false;
+        int     len      = comment.length();
+        for (int i=0; i<len; i++) {
+          char c = comment.charAt(i);
+          if (c=='\n') {
+            if (indented) {
+              out.println();
+              indented = false;
+            }
+          } else {
+            if (!indented) {
+              out.print(indent);
+              out.print("; ");
+              indented = true;
+            }
+            out.print(c);
+          }
+        }
         if (indented) {
           out.println();
-          indented = false;
         }
-      } else {
-        if (!indented) {
-          out.print(indent);
-          out.print("; ");
-          indented = true;
+      }
+
+    /** Write a description of the interface for this LLVM program to an
+     *  arbitrary PrintWriter. 
+     */
+    public void dumpInterface(PrintWriter out) {
+        for (Defns ds=defns; ds!=null; ds=ds.next) {
+          if (ds.head.includeInInterface()) {
+            ds.head.printInterface(out);
+          }
         }
-        out.print(c);
       }
-    }
-    if (indented) {
-      out.println();
-    }
-  }
 
-  /** Write a description of the interface for this LLVM program to an arbitrary PrintWriter. */
-  public void dumpInterface(PrintWriter out) {
-    for (Defns ds = defns; ds != null; ds = ds.next) {
-      if (ds.head.includeInInterface()) {
-        ds.head.printInterface(out);
+    private static int count = 0;
+
+    public String freshName(String prefix) {
+        return prefix + "." + count++;
       }
-    }
-  }
-
-  private static int count = 0;
-
-  public String freshName(String prefix) {
-    return prefix + "." + count++;
-  }
 }

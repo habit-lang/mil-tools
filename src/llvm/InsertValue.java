@@ -17,37 +17,43 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Insert a value into a structure/aggregate type. (Does not support the full generality of LLVM,
- * which allows the instruction to specify a sequence of index values.)
+/** Insert a value into a structure/aggregate type.  (Does not support
+ *  the full generality of LLVM, which allows the instruction to specify
+ *  a sequence of index values.) 
  */
 public class InsertValue extends Rhs {
 
-  /** A structure/aggregate value. */
-  private Value v;
+    /** A structure/aggregate value. 
+     */
+    private Value v;
 
-  /** The field value to insert. */
-  private Value f;
+    /** The field value to insert. 
+     */
+    private Value f;
 
-  /** The index of the inserted field. */
-  private int n;
+    /** The index of the inserted field. 
+     */
+    private int n;
 
-  /** Default constructor. */
-  public InsertValue(Value v, Value f, int n) {
-    this.v = v;
-    this.f = f;
-    this.n = n;
-  }
+    /** Default constructor.
+     */
+    public InsertValue(Value v, Value f, int n) {
+        this.v = v;
+        this.f = f;
+        this.n = n;
+    }
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append("insertvalue ");
-    v.append(buf);
-    buf.append(", ");
-    f.append(buf);
-    buf.append(", ");
-    buf.append(n);
-  }
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append("insertvalue ");
+        v.append(buf);
+        buf.append(", ");
+        f.append(buf);
+        buf.append(", ");
+        buf.append(n);
+      }
 }

@@ -17,22 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
-
 import java.io.PrintWriter;
 
-/** Branch to the start of another basic block, ending the current block. */
+/** Branch to the start of another basic block, ending the current block. 
+ */
 public class Goto extends Code {
 
-  /** The label of the block that we should branch to. */
-  private String b;
+    /** The label of the block that we should branch to. 
+     */
+    private String b;
 
-  /** Default constructor. */
-  public Goto(String b) {
-    this.b = b;
-  }
+    /** Default constructor.
+     */
+    public Goto(String b) {
+        this.b = b;
+    }
 
-  /** Print out this code sequence to the specified PrintWriter. */
-  public void print(PrintWriter out) {
-    out.println("  br label %" + b);
-  }
+    /** Print out this code sequence to the specified PrintWriter. 
+     */
+    public void print(PrintWriter out) { out.println("  br label %" + b); }
 }

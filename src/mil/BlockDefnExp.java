@@ -17,52 +17,55 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a block definition expression. */
+/** Represents a block definition expression. 
+ */
 class BlockDefnExp extends DefnExp {
 
-  private String id;
+    private String id;
 
-  private String[] ids;
+    private String[] ids;
 
-  private CodeExp cexp;
+    private CodeExp cexp;
 
-  /** Default constructor. */
-  BlockDefnExp(Position pos, String id, String[] ids, CodeExp cexp) {
-    super(pos);
-    this.id = id;
-    this.ids = ids;
-    this.cexp = cexp;
-  }
-
-  private Block b;
-
-  /**
-   * Worker function for addTo(handler, milenv) that throws an exception if an error is detected.
-   */
-  void addTo(MILEnv milenv) throws Failure {
-    b = new Block(pos, id, null, null);
-    if (milenv.addBlock(id, b) != null) {
-      MILEnv.multipleDefns(pos, "block", id);
+    /** Default constructor.
+     */
+    BlockDefnExp(Position pos, String id, String[] ids, CodeExp cexp) {
+        super(pos);
+        this.id = id;
+        this.ids = ids;
+        this.cexp = cexp;
     }
-  }
 
-  /**
-   * Perform scope analysis on this definition to ensure that all referenced identifiers are
-   * appropriately bound.
-   */
-  void inScopeOf(Handler handler, MILEnv milenv) throws Failure { // id(ids) = cexp
-    b.inScopeOf(handler, milenv, ids, cexp);
-  }
+    private Block b;
 
-  /**
-   * Add the MIL definition associated with this DefnExp, if any, as an entrypoint to the specified
-   * program.
-   */
-  void addAsEntryTo(MILProgram mil) {
-    mil.addEntry(b);
-  }
+    /** Worker function for addTo(handler, milenv) that throws an exception
+     *  if an error is detected. 
+     */
+    void addTo(MILEnv milenv)
+      throws Failure {
+        b = new Block(pos, id, null, null);
+        if (milenv.addBlock(id, b)!=null) {
+          MILEnv.multipleDefns(pos, "block", id);
+        }
+      }
+
+    /** Perform scope analysis on this definition to ensure that all referenced
+     *  identifiers are appropriately bound. 
+     */
+    void inScopeOf(Handler handler, MILEnv milenv)
+      throws Failure { // id(ids) = cexp
+        b.inScopeOf(handler, milenv, ids, cexp);
+      }
+
+    /** Add the MIL definition associated with this DefnExp, if any, as an
+     *  entrypoint to the specified program. 
+     */
+    void addAsEntryTo(MILProgram mil) { mil.addEntry(b); }
 }

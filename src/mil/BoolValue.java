@@ -17,28 +17,29 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BoolValue extends Value {
 
-  private boolean bool;
+    private boolean bool;
 
-  /** Default constructor. */
-  BoolValue(boolean bool) {
-    this.bool = bool;
-  }
+    /** Default constructor.
+     */
+    BoolValue(boolean bool) {
+        this.bool = bool;
+    }
 
-  public static BoolValue make(boolean b) {
-    return b ? True : False;
-  }
+    public static BoolValue make(boolean b) {
+        return b ? True : False;
+      }
 
-  public String toString() {
-    return bool ? "true" : "false";
-  }
+    public String toString() { return bool ? "true" : "false"; }
 
-  boolean getBool() throws Failure {
-    return bool;
-  }
+    boolean getBool()
+      throws Failure { return bool; }
 }

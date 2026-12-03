@@ -17,46 +17,49 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
 import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public class NatTypeExp extends PosTypeExp {
 
-  private BigInteger num;
+    private BigInteger num;
 
-  /** Default constructor. */
-  public NatTypeExp(Position pos, BigInteger num) {
-    super(pos);
-    this.num = num;
-  }
+    /** Default constructor.
+     */
+    public NatTypeExp(Position pos, BigInteger num) {
+        super(pos);
+        this.num = num;
+    }
 
-  /**
-   * Remove occurrences of InfixTypeExp nodes from this type expression using fixity information.
-   * For all other node types, we update individual fields in place (in case they included
-   * InfixTypeExp nodes) and return the original node (this).
-   */
-  public TypeExp tidyInfix(TyconEnv env) throws Failure {
-    return this; // No infix operators in this type expression!
-  }
-
-  /**
-   * Worker function that performs the main scope analysis on type expressions. An additional arity
-   * parameter is used here so that we can track and validate the number of arguments that are
-   * passed to type constructors.
-   */
-  public TypeExp scopeType(TyvarEnv params, TyconDeps tdeps, TyconEnv env, int arity)
+    /** Remove occurrences of InfixTypeExp nodes from this type expression using
+     *  fixity information.  For all other node types, we update individual
+     *  fields in place (in case they included InfixTypeExp nodes) and return
+     *  the original node (this). 
+     */
+    public TypeExp tidyInfix(TyconEnv env)
       throws Failure {
-    // Nothing to do here.
-    return this;
-  }
+        return this; // No infix operators in this type expression!
+      }
 
-  public Kind inferKind() throws Failure {
-    return KAtom.NAT;
-  }
+    /** Worker function that performs the main scope analysis on type expressions.
+     *  An additional arity parameter is used here so that we can track and
+     *  validate the number of arguments that are passed to type constructors. 
+     */
+    public TypeExp scopeType(TyvarEnv params, TyconDeps tdeps, TyconEnv env, int arity)
+      throws Failure {
+        // Nothing to do here.
+        return this;
+      }
 
-  public Type toType(Prefix prefix) throws Failure {
-    return new TNat(num);
-  }
+    public Kind inferKind()
+      throws Failure {
+        return KAtom.NAT;
+      }
+
+    public Type toType(Prefix prefix)
+      throws Failure {
+        return new TNat(num);
+      }
 }

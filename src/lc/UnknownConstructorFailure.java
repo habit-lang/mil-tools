@@ -17,14 +17,13 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class UnknownConstructorFailure extends Failure {
 
-  UnknownConstructorFailure(Position pos, String id) {
-    super(pos, "Unknown constructor function " + id);
-  }
+    UnknownConstructorFailure(Position pos, String id) {
+        super(pos, "Unknown constructor function " + id);
+      }
 }

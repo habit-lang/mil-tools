@@ -17,33 +17,37 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
-
 import java.io.PrintWriter;
 
-/**
- * A conditional branch to one of two basic blocks, the choice being determined by a specified
- * value.
+/** A conditional branch to one of two basic blocks, the choice being
+ *  determined by a specified value. 
  */
 public class Cond extends Code {
 
-  /** The value to use in making the branch decision. */
-  private Value v;
+    /** The value to use in making the branch decision. 
+     */
+    private Value v;
 
-  /** The label of the block to branch to if v is true. */
-  private String ifTrue;
+    /** The label of the block to branch to if v is true. 
+     */
+    private String ifTrue;
 
-  /** The label of the block to branch to if v is false. */
-  private String ifFalse;
+    /** The label of the block to branch to if v is false. 
+     */
+    private String ifFalse;
 
-  /** Default constructor. */
-  public Cond(Value v, String ifTrue, String ifFalse) {
-    this.v = v;
-    this.ifTrue = ifTrue;
-    this.ifFalse = ifFalse;
-  }
+    /** Default constructor.
+     */
+    public Cond(Value v, String ifTrue, String ifFalse) {
+        this.v = v;
+        this.ifTrue = ifTrue;
+        this.ifFalse = ifFalse;
+    }
 
-  /** Print out this code sequence to the specified PrintWriter. */
-  public void print(PrintWriter out) {
-    out.println("  br i1 " + v.getName() + ", label %" + ifTrue + ", label %" + ifFalse);
-  }
+    /** Print out this code sequence to the specified PrintWriter. 
+     */
+    public void print(PrintWriter out) {
+        out.println("  br i1 " + v.getName() + ", label %" + ifTrue
+                                             + ", label %" + ifFalse);
+      }
 }

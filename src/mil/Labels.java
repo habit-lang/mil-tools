@@ -17,32 +17,36 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of Label objects that can be accessed using (public) head and next
- * fields.
+/** A null-terminated linked list of Label objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class Labels {
 
-  public Label head;
+    public Label head;
 
-  public Labels next;
+    public Labels next;
 
-  /** Default constructor. */
-  public Labels(Label head, Labels next) {
-    this.head = head;
-    this.next = next;
-  }
-
-  /** Return the length of a linked list of elements. */
-  public static int length(Labels list) {
-    int len = 0;
-    for (; list != null; list = list.next) {
-      len++;
+    /** Default constructor.
+     */
+    public Labels(Label head, Labels next) {
+        this.head = head;
+        this.next = next;
     }
-    return len;
-  }
+
+    /** Return the length of a linked list of elements. 
+     */
+    public static int length(Labels list) {
+        int len = 0;
+        for (; list!=null; list=list.next) {
+          len++;
+        }
+        return len;
+      }
 }

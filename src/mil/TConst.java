@@ -17,39 +17,35 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** TConst is used to represent a constant type such as a type constructor or a literal. */
+/** TConst is used to represent a constant type such as a type
+ *  constructor or a literal. 
+ */
 public abstract class TConst extends Type {
 
-  /**
-   * Find the list of unbound type variables in this type, with a given environment, thisenv, for
-   * interpreting TGen values, and accumulating the results in tvs.
-   */
-  TVars tvars(Type[] thisenv, TVars tvs) {
-    return tvs;
-  }
+    /** Find the list of unbound type variables in this type, with a given
+     *  environment, thisenv, for interpreting TGen values, and accumulating
+     *  the results in tvs. 
+     */
+    TVars tvars(Type[] thisenv, TVars tvs) { return tvs; }
 
-  /**
-   * Calculate a type skeleton for this type, replacing occurrences of any of the TVar objects in
-   * generics with a TGen value corresponding to its index. Any other unbound TVars are kept as is.
-   * All TInd and bound TVar nodes are eliminated in the process.
-   */
-  Type skeleton(Type[] thisenv, TVar[] generics) {
-    return this;
-  }
+    /** Calculate a type skeleton for this type, replacing occurrences of
+     *  any of the TVar objects in generics with a TGen value corresponding
+     *  to its index.  Any other unbound TVars are kept as is.  All TInd and
+     *  bound TVar nodes are eliminated in the process. 
+     */
+    Type skeleton(Type[] thisenv, TVar[] generics) { return this; }
 
-  boolean contains(Type[] thisenv, TVar v) {
-    return false;
-  }
+    boolean contains(Type[] thisenv, TVar v) { return false; }
 
-  /**
-   * Apply the given substitution to this type skeleton, using the specified type environment to
-   * interpret TGens.
-   */
-  Type apply(Type[] thisenv, TVarSubst s) {
-    return this;
-  }
+    /** Apply the given substitution to this type skeleton, using the
+     *  specified type environment to interpret TGens. 
+     */
+    Type apply(Type[] thisenv, TVarSubst s) { return this; }
 }

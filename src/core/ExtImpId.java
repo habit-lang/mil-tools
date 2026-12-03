@@ -17,24 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class ExtImpId extends Name {
 
-  /** Default constructor. */
-  ExtImpId(Position pos, String id) {
-    super(pos, id);
-  }
+    /** Default constructor.
+     */
+    ExtImpId(Position pos, String id) {
+        super(pos, id);
+    }
 
-  /** Check that all of the type arguments used in this external id, if any, are well-scoped. */
-  void scopeExtImpId(TyvarEnv params, TyconEnv env) throws Failure {
-    /* nothing to do */
-  }
+    /** Check that all of the type arguments used in this external id, if any,
+     *  are well-scoped. 
+     */
+    void scopeExtImpId(TyvarEnv params, TyconEnv env)
+      throws Failure { /* nothing to do */ }
 
-  /** Calculate a MIL External object corresponding to this ExtImpId. */
-  External toExternal(Prefix prefix, CoreProgram prog, Scheme declared) throws Failure {
-    return new External(pos, id, declared);
-  }
+    /** Calculate a MIL External object corresponding to this ExtImpId. 
+     */
+    External toExternal(Prefix prefix, CoreProgram prog, Scheme declared)
+      throws Failure { return new External(pos, id, declared); }
 }

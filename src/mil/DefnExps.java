@@ -17,23 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of DefnExp objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of DefnExp objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class DefnExps {
 
-  public DefnExp head;
+    public DefnExp head;
 
-  public DefnExps next;
+    public DefnExps next;
 
-  /** Default constructor. */
-  public DefnExps(DefnExp head, DefnExps next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public DefnExps(DefnExp head, DefnExps next) {
+        this.head = head;
+        this.next = next;
+    }
 }

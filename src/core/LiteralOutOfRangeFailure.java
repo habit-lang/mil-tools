@@ -17,13 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class LiteralOutOfRangeFailure extends Failure {
 
-  public LiteralOutOfRangeFailure(Position pos, java.math.BigInteger nat, Type t) {
-    super(pos, "Literal " + nat + " cannot be represented as a value of type " + t.skeleton());
-  }
+    public LiteralOutOfRangeFailure(Position pos, java.math.BigInteger nat, Type t) {
+        super(pos, "Literal " + nat +
+                   " cannot be represented as a value of type " + t.skeleton());
+      }
 }

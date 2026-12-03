@@ -17,40 +17,43 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for primitive unary Word operators. */
+/** A base class for primitive unary Word operators. 
+ */
 public abstract class PrimUnOp extends PrimSing {
 
-  /** Default constructor. */
-  public PrimUnOp(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimUnOp(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /** Primitive semantics: unary operators on Word values. */
-  public abstract long op(long n);
+    /** Primitive semantics: unary operators on Word values. 
+     */
+    public abstract long op(long n);
 
-  void exec(PrintWriter out, int fp, Value[] stack) throws Failure {
-    stack[fp] = new WordValue(op(stack[fp].getInt()));
-  }
+    void exec(PrintWriter out, int fp, Value[] stack)
+      throws Failure { stack[fp] = new WordValue(op(stack[fp].getInt())); }
 
-  /** Perform constant folding for a long-valued unary primitive. */
-  Code fold(long n) {
-    MILProgram.report("constant folding for " + getId());
-    return PrimCall.done(op(n));
-  }
+    /** Perform constant folding for a long-valued unary primitive. 
+     */
+    Code fold(long n) {
+        MILProgram.report("constant folding for " + getId());
+        return PrimCall.done(op(n));
+      }
 
-  /**
-   * Generate code for a MIL PrimCall with the specified arguments in a context where the primitive
-   * is not expected to produce any results, but execution is expected to continue with the given
-   * code.
-   */
-  llvm.Code toLLVMPrimVoid(
-      LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Code c) {
-    debug.Internal.error(id + " is not a void primitive");
-    return c;
-  }
+    /** Generate code for a MIL PrimCall with the specified arguments in a
+     *  context where the primitive is not expected to produce any results,
+     *  but execution is expected to continue with the given code. 
+     */
+    llvm.Code toLLVMPrimVoid(LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Code c) {
+        debug.Internal.error(id + " is not a void primitive");
+        return c;
+      }
 }

@@ -17,24 +17,29 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class ReturnExp extends TailExp {
 
-  private AtomExp[] as;
+    private AtomExp[] as;
 
-  /** Default constructor. */
-  ReturnExp(AtomExp[] as) {
-    this.as = as;
-  }
+    /** Default constructor.
+     */
+    ReturnExp(AtomExp[] as) {
+        this.as = as;
+    }
 
-  /**
-   * Perform scope analysis on this TailExp, checking that all of the referenced identifiers are in
-   * scope and returning a corresponding MIL Tail.
-   */
-  Tail inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv) throws Failure {
-    return new Return(AtomExp.inScopeOf(handler, milenv, tenv, as));
-  }
+    /** Perform scope analysis on this TailExp, checking that all of the
+     *  referenced identifiers are in scope and returning a corresponding
+     *  MIL Tail. 
+     */
+    Tail inScopeOf(Handler handler, MILEnv milenv, TempEnv tenv)
+      throws Failure {
+        return new Return(AtomExp.inScopeOf(handler, milenv, tenv, as));
+      }
 }

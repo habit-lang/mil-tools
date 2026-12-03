@@ -17,53 +17,45 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package debug;
-
 import java.io.PrintStream;
 
-/** This class provides a simple debugging log. */
+/** This class provides a simple debugging log.
+ */
 public class Log {
 
-  private static PrintStream out = null;
+    private static PrintStream out = null;
 
-  private static int indent = 0;
+    private static int indent = 0;
 
-  public static void on(PrintStream out) {
-    Log.out = out;
-  }
+    public static void on(PrintStream out) {
+        Log.out = out;
+      }
 
-  public static void on() {
-    on(System.out);
-  }
+    public static void on() { on(System.out); }
 
-  public static void off() {
-    on(null);
-  }
+    public static void off() { on(null); }
 
-  public void indent() {
-    indent++;
-  }
+    public void indent() { indent++; }
 
-  public void undent() {
-    indent--;
-  }
+    public void undent() { indent--; }
 
-  private static void spaces() {
-    for (int i = 0; i < indent; i++) {
-      System.out.print("  ");
-    }
-  }
+    private static void spaces() {
+        for (int i=0; i<indent; i++) {
+          System.out.print("  ");
+        }
+      }
 
-  public static void print(String msg) {
-    if (out != null) {
-      spaces();
-      out.print(msg);
-    }
-  }
+    public static void print(String msg) {
+        if (out!=null) {
+          spaces();
+          out.print(msg);
+        }
+      }
 
-  public static void println(String msg) {
-    if (out != null) {
-      spaces();
-      out.println(msg);
-    }
-  }
+    public static void println(String msg) {
+        if (out!=null) {
+          spaces();
+          out.println(msg);
+        }
+      }
 }

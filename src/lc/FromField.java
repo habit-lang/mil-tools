@@ -17,23 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class FromField extends EField {
 
-  /** Default constructor. */
-  FromField(Position pos, String id, Expr e) {
-    super(pos, id, e);
-  }
+    /** Default constructor.
+     */
+    FromField(Position pos, String id, Expr e) {
+        super(pos, id, e);
+    }
 
-  int checkTypeConstruct(TVarsInScope tis, Cfun cf, BitdataField[] lfields) throws Failure {
-    throw new Failure(pos, "Error in bitdata syntax for field \"" + id + "\"");
-  }
+    int checkTypeConstruct(TVarsInScope tis, Cfun cf, BitdataField[] lfields)
+      throws Failure {
+        throw new Failure(pos,
+          "Error in bitdata syntax for field \"" + id + "\"");
+      }
 
-  BitdataField checkTypeUpdate(TVarsInScope tis, Type et, BitdataField[] lfields) throws Failure {
-    throw new Failure(pos, "Error in bitdata syntax for field \"" + id + "\"");
-  }
+    BitdataField checkTypeUpdate(TVarsInScope tis, Type et, BitdataField[] lfields)
+      throws Failure {
+        throw new Failure(pos,
+          "Error in bitdata syntax for field \"" + id + "\"");
+      }
 }

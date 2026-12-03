@@ -17,14 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class ConstructorArgsFailure extends Failure {
 
-  ConstructorArgsFailure(Position pos, Cfun cf) {
-    super(pos, "Constructor " + cf.getId() + " requires " + cf.getArity() + " arguments");
-  }
+    ConstructorArgsFailure(Position pos, Cfun cf) {
+        super(pos, "Constructor " + cf.getId() +
+                   " requires "+cf.getArity()+" arguments");
+      }
 }

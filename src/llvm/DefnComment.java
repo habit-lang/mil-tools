@@ -17,43 +17,43 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
-
 import java.io.PrintWriter;
 
-/** Represents an LLVM definition with a comment. */
+/** Represents an LLVM definition with a comment. 
+ */
 public class DefnComment extends Defn {
 
-  /** The text of the comment. */
-  private String comment;
+    /** The text of the comment. 
+     */
+    private String comment;
 
-  /** The definition the comment applies to. */
-  private Defn defn;
+    /** The definition the comment applies to. 
+     */
+    private Defn defn;
 
-  /** Default constructor. */
-  public DefnComment(String comment, Defn defn) {
-    this.comment = comment;
-    this.defn = defn;
-  }
+    /** Default constructor.
+     */
+    public DefnComment(String comment, Defn defn) {
+        this.comment = comment;
+        this.defn = defn;
+    }
 
-  /** Print full text for this definition on the specified PrintWriter. */
-  void print(PrintWriter out) {
-    Program.printComment(out, "", comment);
-    defn.print(out);
-  }
+    /** Print full text for this definition on the specified PrintWriter. 
+     */
+    void print(PrintWriter out) {
+        Program.printComment(out, "", comment);
+        defn.print(out);
+      }
 
-  /**
-   * Return a boolean to indicate whether there should be any output from this definition in an LLVM
-   * interface description.
-   */
-  boolean includeInInterface() {
-    return defn.includeInInterface();
-  }
+    /** Return a boolean to indicate whether there should be any output from
+     *  this definition in an LLVM interface description. 
+     */
+    boolean includeInInterface() { return defn.includeInInterface(); }
 
-  /**
-   * Print interface text for this definition on the specified PrintWriter, assuming that
-   * this.includeInInterface() == true.
-   */
-  void printInterface(PrintWriter out) {
-    print(out);
-  }
+    /** Print interface text for this definition on the specified PrintWriter,
+     *  assuming that this.includeInInterface() == true. 
+     */
+    void printInterface(PrintWriter out) {
+        print(out);
+      }
 }

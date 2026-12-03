@@ -17,30 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a request to specialize a MemArea. */
+/** Represents a request to specialize a MemArea. 
+ */
 class SpecMemArea extends SpecReq {
 
-  /** The original MemArea. */
-  private MemArea aorig;
+    /** The original MemArea. 
+     */
+    private MemArea aorig;
 
-  /** A specialized version of the MemArea. */
-  private MemArea aspec;
+    /** A specialized version of the MemArea. 
+     */
+    private MemArea aspec;
 
-  /** Default constructor. */
-  SpecMemArea(MemArea aorig, MemArea aspec) {
-    this.aorig = aorig;
-    this.aspec = aspec;
-  }
+    /** Default constructor.
+     */
+    SpecMemArea(MemArea aorig, MemArea aspec) {
+        this.aorig = aorig;
+        this.aspec = aspec;
+    }
 
-  /**
-   * Complete the construction of a specialized version of a definition in the original program as
-   * specified by a specialization request.
-   */
-  void specialize(MILSpec spec) {
-    aspec.specialize(spec, aorig);
-  }
+    /** Complete the construction of a specialized version of a definition in the
+     *  original program as specified by a specialization request. 
+     */
+    void specialize(MILSpec spec) { aspec.specialize(spec, aorig); }
 }

@@ -17,14 +17,13 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class BitdataRequiredFailure extends Failure {
 
-  BitdataRequiredFailure(Position pos, Cfun cf) {
-    super(pos, cf.getId() + " is not a bitdata constructor");
-  }
+    BitdataRequiredFailure(Position pos, Cfun cf) {
+        super(pos, cf.getId()+" is not a bitdata constructor");
+      }
 }

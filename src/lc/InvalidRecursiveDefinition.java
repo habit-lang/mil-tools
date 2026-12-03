@@ -17,14 +17,13 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class InvalidRecursiveDefinition extends Failure {
 
-  InvalidRecursiveDefinition(Position pos, String id) {
-    super(pos, "Recursive definition of " + id + " is not valid");
-  }
+    InvalidRecursiveDefinition(Position pos, String id) {
+        super(pos, "Recursive definition of " + id + " is not valid");
+      }
 }

@@ -17,14 +17,18 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class MultipleTyvarDefnsFailure extends Failure {
 
-  public MultipleTyvarDefnsFailure(Tyvars ns) {
-    // TODO: do a better job with all of the names in the given list ...
-    super(ns.head.getPos(), "Type parameter \"" + ns.head.getId() + "\" is used multiple times");
-  }
+    public MultipleTyvarDefnsFailure(Tyvars ns) {
+        // TODO: do a better job with all of the names in the given list ...
+        super(ns.head.getPos(), "Type parameter \"" + ns.head.getId() +
+                                "\" is used multiple times");
+    }
 }

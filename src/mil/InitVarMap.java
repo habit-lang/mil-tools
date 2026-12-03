@@ -17,62 +17,64 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * InitVarMap is a variant of VarMap that is intended to be used when generating code for the
- * initialization function that is run when the program is first executed.
+/** InitVarMap is a variant of VarMap that is intended to be used when
+ *  generating code for the initialization function that is run when the
+ *  program is first executed. 
  */
 class InitVarMap extends VarMap {
 
-  /**
-   * Records the mapping from top level definitions to local variables holding those values in the
-   * initialization function.
-   */
-  private static class GlobalInitList {
+    /** Records the mapping from top level definitions to local variables
+     *  holding those values in the initialization function. 
+     */
+    private static class GlobalInitList {
 
-    Top top;
+        Top top;
 
-    llvm.Value v;
+        llvm.Value v;
 
-    GlobalInitList next;
+        GlobalInitList next;
 
-    /** Default constructor. */
-    private GlobalInitList(Top top, llvm.Value v, GlobalInitList next) {
-      this.top = top;
-      this.v = v;
-      this.next = next;
+        /** Default constructor.
+         */
+        private GlobalInitList(Top top, llvm.Value v, GlobalInitList next) {
+            this.top = top;
+            this.v = v;
+            this.next = next;
+        }
     }
-  }
 
-  private GlobalInitList globalInits = null;
+    private GlobalInitList globalInits = null;
 
-  /**
-   * Find an LLVM value corresponding to the given Top. Use static values if possible, and draw
-   * remaining mappings from a globalInits list that is built up by calls to mapGlobal as initial
-   * values are calculated.
-   */
-  llvm.Value lookupGlobal(LLVMMap lm, Top top) {
-    llvm.Value sv = top.staticValue();
-    if (sv != null) {
-      return sv;
-    }
-    for (GlobalInitList gs = globalInits; gs != null; gs = gs.next) {
-      if (top.sameAtom(gs.top)) {
-        return gs.v;
+    /** Find an LLVM value corresponding to the given Top.  Use static
+     *  values if possible, and draw remaining mappings from a globalInits
+     *  list that is built up by calls to mapGlobal as initial values are
+     *  calculated. 
+     */
+    llvm.Value lookupGlobal(LLVMMap lm, Top top) {
+        llvm.Value sv = top.staticValue();
+        if (sv!=null) {
+          return sv;
+        }
+        for (GlobalInitList gs=globalInits; gs!=null; gs=gs.next) {
+          if (top.sameAtom(gs.top)) {
+            return gs.v;
+          }
+        }
+        debug.Internal.error("Failed to find initial value for \"" + top + "\"");
+        return null;
       }
-    }
-    debug.Internal.error("Failed to find initial value for \"" + top + "\"");
-    return null;
-  }
 
-  /**
-   * Add an item to the GlobalInitList, indicating that the specified Top has been initialized to
-   * the specified value.
-   */
-  void mapGlobal(Top top, llvm.Value v) {
-    globalInits = new GlobalInitList(top, v, globalInits);
-  }
+    /** Add an item to the GlobalInitList, indicating that the specified Top
+     *  has been initialized to the specified value. 
+     */
+    void mapGlobal(Top top, llvm.Value v) {
+        globalInits = new GlobalInitList(top, v, globalInits);
+      }
 }

@@ -17,21 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class NewtypeTypeSet extends TypeSet {
 
-  /**
-   * Override the TypeSet method for calculating canonical versions of a type with a Tycon at its
-   * head. By overriding this method, we are able to check for situations where the head is a
-   * newtype constructor and, in those cases, replace the type with its expansion instead.
-   */
-  protected Type canon(Tycon h, int args) {
-    // Look for a translation of this type
-    Type t = h.translate(this, args);
-    // Or fall back to the canonical representation
-    return (t == null) ? super.canon(h, args) : t;
-  }
+    /** Override the TypeSet method for calculating canonical versions of a
+     *  type with a Tycon at its head. By overriding this method, we are able
+     *  to check for situations where the head is a newtype constructor and,
+     *  in those cases, replace the type with its expansion instead. 
+     */
+    protected Type canon(Tycon h, int args) {
+        // Look for a translation of this type
+        Type t = h.translate(this, args);
+        // Or fall back to the canonical representation
+        return (t==null) ? super.canon(h, args) : t;
+      }
 }

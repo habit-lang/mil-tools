@@ -17,21 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class Export extends VisDecl {
 
-  /** Default constructor. */
-  Export(Position pos, String[] ids) {
-    super(pos, ids);
-  }
-
-  void addExports(MILProgram mil, MILEnv milenv) {
-    for (int i = 0; i < tops.length; i++) {
-      milenv.addTop(tops[i]);
+    /** Default constructor.
+     */
+    Export(Position pos, String[] ids) {
+        super(pos, ids);
     }
-  }
+
+    void addExports(MILProgram mil, MILEnv milenv) {
+        for (int i=0; i<tops.length; i++) {
+          milenv.addTop(tops[i]);
+        }
+      }
 }

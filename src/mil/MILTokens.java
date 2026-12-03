@@ -17,21 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 interface MILTokens extends CoreTokens {
 
-  int PRIMITIVE = 1;
+    int PRIMITIVE = 1;
 
-  int APPLY = 2;
+    int APPLY = 2;
 
-  int RETURN = 3;
+    int RETURN = 3;
 
-  int ASSERT = 4;
+    int ASSERT = 4;
 
-  int TBIND = 5;
+    int TBIND = 5;
 
-  int MILTO = 6;
+    int MILTO = 6;
 }

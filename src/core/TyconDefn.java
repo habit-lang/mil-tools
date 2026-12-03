@@ -17,21 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public abstract class TyconDefn extends CoreDefn {
 
-  protected String id;
+    protected String id;
 
-  /** Default constructor. */
-  public TyconDefn(Position pos, String id) {
-    super(pos);
-    this.id = id;
-  }
+    /** Default constructor.
+     */
+    public TyconDefn(Position pos, String id) {
+        super(pos);
+        this.id = id;
+    }
 
-  public boolean answersTo(String id) {
-    return id.equals(this.id);
-  }
+    public boolean answersTo(String id) { return id.equals(this.id); }
 }

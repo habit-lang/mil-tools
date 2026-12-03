@@ -17,45 +17,50 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class ClosureTypeAnn extends TypeAnn {
 
-  private TypeExp[] stored;
+    private TypeExp[] stored;
 
-  private TypeExp type;
+    private TypeExp type;
 
-  /** Default constructor. */
-  ClosureTypeAnn(Position pos, String[] ids, TypeExp[] stored, TypeExp type) {
-    super(pos, ids);
-    this.stored = stored;
-    this.type = type;
-  }
-
-  private AllocType allocType;
-
-  /**
-   * Worker function for addTo(handler, milenv) that throws an exception if an error is detected.
-   */
-  void addTo(MILEnv milenv) throws Failure { // ids :: {stored} type
-    allocType = AllocType.validate(milenv.getTyconEnv(), stored, type);
-  }
-
-  /**
-   * Perform scope analysis on this definition to ensure that all referenced identifiers are
-   * appropriately bound.
-   */
-  void inScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    for (int i = 0; i < ids.length; i++) {
-      ClosureDefn k = milenv.mustFindClosureDefn(pos, ids[i]);
-      if (k.getDeclared() != null) {
-        handler.report(
-            new Failure(pos, "Multiple type annotations for closure \"" + k.getId() + "\""));
-      } else {
-        k.setDeclared(allocType);
-      }
+    /** Default constructor.
+     */
+    ClosureTypeAnn(Position pos, String[] ids, TypeExp[] stored, TypeExp type) {
+        super(pos, ids);
+        this.stored = stored;
+        this.type = type;
     }
-  }
+
+    private AllocType allocType;
+
+    /** Worker function for addTo(handler, milenv) that throws an exception
+     *  if an error is detected. 
+     */
+    void addTo(MILEnv milenv)
+      throws Failure { // ids :: {stored} type
+        allocType = AllocType.validate(milenv.getTyconEnv(), stored, type);
+      }
+
+    /** Perform scope analysis on this definition to ensure that all referenced
+     *  identifiers are appropriately bound. 
+     */
+    void inScopeOf(Handler handler, MILEnv milenv)
+      throws Failure {
+        for (int i=0; i<ids.length;i++) {
+          ClosureDefn k = milenv.mustFindClosureDefn(pos, ids[i]);
+          if (k.getDeclared()!=null) {
+            handler.report(new Failure(pos,
+              "Multiple type annotations for closure \"" + k.getId() + "\""));
+          } else {
+            k.setDeclared(allocType);
+          }
+        }
+      }
 }

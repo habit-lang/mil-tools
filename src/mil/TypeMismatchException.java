@@ -17,33 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class TypeMismatchException extends UnifyException {
 
-  Type t1;
+    Type t1;
 
-  Type[] tenv1;
+    Type[] tenv1;
 
-  Type t2;
+    Type t2;
 
-  Type[] tenv2;
+    Type[] tenv2;
 
-  /** Default constructor. */
-  public TypeMismatchException(Type t1, Type[] tenv1, Type t2, Type[] tenv2) {
-    this.t1 = t1;
-    this.tenv1 = tenv1;
-    this.t2 = t2;
-    this.tenv2 = tenv2;
-  }
+    /** Default constructor.
+     */
+    public TypeMismatchException(Type t1, Type[] tenv1, Type t2, Type[] tenv2) {
+        this.t1 = t1;
+        this.tenv1 = tenv1;
+        this.t2 = t2;
+        this.tenv2 = tenv2;
+    }
 
-  public String describe() {
-    return "Type mismatch: cannot unify \""
-        + t1.skeleton(tenv1)
-        + "\" with \""
-        + t2.skeleton(tenv2)
-        + "\"";
-  }
+    public String describe() {
+        return "Type mismatch: cannot unify \"" + t1.skeleton(tenv1) +
+                 "\" with \"" + t2.skeleton(tenv2) + "\"";
+      }
 }

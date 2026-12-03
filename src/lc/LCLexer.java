@@ -17,36 +17,26 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/** A lexical analyzer for the LC language. */
+/** A lexical analyzer for the LC language. 
+ */
 class LCLexer extends LayoutLexer implements LCTokens {
 
-  LCLexer(Handler handler, boolean optional, Source source) {
-    super(handler, optional, source);
-    reserved.put("do", Integer.valueOf(DO));
-    reserved.put("\\", Integer.valueOf(LAMBDA));
-    reserved.put("&&", Integer.valueOf(AMPAMP));
-    reserved.put("||", Integer.valueOf(BARBAR));
-    nextToken(); // Start the token stream
-  }
+    LCLexer(Handler handler, boolean optional, Source source) {
+        super(handler, optional, source);
+         reserved.put("do", Integer.valueOf(DO));  reserved.put("\\", Integer.valueOf(LAMBDA));  reserved.put("&&", Integer.valueOf(AMPAMP));  reserved.put("||", Integer.valueOf(BARBAR)); 
+        nextToken(); // Start the token stream
+      }
 
-  /** Return a printable representation of a token. */
-  public String describeToken(int token, String lexeme) {
-    switch (token) {
-      case DO:
-        return "\"do\" keyword";
-      case LAMBDA:
-        return "\\ (lambda)";
-      case AMPAMP:
-        return "&& (logical and)";
-      case BARBAR:
-        return "|| (logical or)";
-      default:
-        return super.describeToken(token, lexeme);
+    /** Return a printable representation of a token. 
+     */
+    public String describeToken(int token, String lexeme) {
+        switch (token) {
+           case DO : return "\"do\" keyword";  case LAMBDA : return "\\ (lambda)";  case AMPAMP : return "&& (logical and)";  case BARBAR : return "|| (logical or)"; 
+        default     : return super.describeToken(token, lexeme);
+      }
     }
-  }
 }

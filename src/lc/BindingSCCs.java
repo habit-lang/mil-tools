@@ -17,51 +17,49 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
-import debug.Log;
 import mil.*;
+import debug.Log;
 
-/**
- * A null-terminated linked list of BindingSCC objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of BindingSCC objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class BindingSCCs {
 
-  public BindingSCC head;
+    public BindingSCC head;
 
-  public BindingSCCs next;
+    public BindingSCCs next;
 
-  /** Default constructor. */
-  public BindingSCCs(BindingSCC head, BindingSCCs next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public BindingSCCs(BindingSCC head, BindingSCCs next) {
+        this.head = head;
+        this.next = next;
+    }
 
-  public static void display(String label, BindingSCCs sccs) {
-    Log.println(label + ": [");
-    for (; sccs != null; sccs = sccs.next) {
-      BindingSCC scc = sccs.head;
-      Log.print("  ");
-      Log.print(scc.isRecursive() ? "rec" : "nonrec");
-      Log.print(" {");
-      String punc = "";
-      for (Bindings bs = scc.getBindings(); bs != null; bs = bs.next) {
-        Log.print(punc);
-        punc = ", ";
-        Log.print(bs.head.getId());
+    public static void display(String label, BindingSCCs sccs) {
+        Log.println(label + ": [");
+        for (; sccs!=null; sccs=sccs.next) {
+          BindingSCC scc = sccs.head;
+          Log.print("  ");
+          Log.print(scc.isRecursive() ? "rec" : "nonrec");
+          Log.print(" {");
+          String punc = "";
+          for (Bindings bs=scc.getBindings(); bs!=null; bs=bs.next) {
+            Log.print(punc); punc=", ";
+            Log.print(bs.head.getId());
+          }
+          Log.println("}");
+        }
+        Log.println("]");
       }
-      Log.println("}");
-    }
-    Log.println("]");
-  }
 
-  static TVarsInScope inferTypes(Handler handler, TVarsInScope tis, BindingSCCs sccs)
+    static TVarsInScope inferTypes(Handler handler, TVarsInScope tis, BindingSCCs sccs)
       throws Failure {
-    for (; sccs != null; sccs = sccs.next) {
-      tis = sccs.head.inferTypes(handler, tis);
-    }
-    return tis;
-  }
+        for (; sccs!=null; sccs=sccs.next) {
+          tis = sccs.head.inferTypes(handler, tis);
+        }
+        return tis;
+      }
 }

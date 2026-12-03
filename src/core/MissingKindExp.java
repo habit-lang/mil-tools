@@ -17,19 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
-/** Represents a missing kind expression. */
+/** Represents a missing kind expression. 
+ */
 public class MissingKindExp extends PosKindExp {
 
-  /** Default constructor. */
-  public MissingKindExp(Position pos) {
-    super(pos);
-  }
+    /** Default constructor.
+     */
+    public MissingKindExp(Position pos) {
+        super(pos);
+    }
 
-  public Kind toKind() throws Failure {
-    return KAtom.STAR; // TODO: is this an appropriate choice?
-  }
+    public Kind toKind()
+      throws Failure {
+        return KAtom.STAR; // TODO: is this an appropriate choice?
+      }
 }

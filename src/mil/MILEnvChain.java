@@ -17,65 +17,69 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class MILEnvChain extends MILEnvHash {
 
-  private MILEnv prior;
+    private MILEnv prior;
 
-  /** Default constructor. */
-  public MILEnvChain(TyconEnv tyconEnv, MILEnv prior) {
-    super(tyconEnv);
-    this.prior = prior;
-  }
-
-  void print() {
-    System.out.println("Chain: ----------");
-    printThis();
-    if (prior != null) {
-      prior.print();
+    /** Default constructor.
+     */
+    public MILEnvChain(TyconEnv tyconEnv, MILEnv prior) {
+        super(tyconEnv);
+        this.prior = prior;
     }
-  }
 
-  /**
-   * Look for an element corresponding to the given identifier at any layer within this environment.
-   */
-  public Cfun findCfun(String id) {
-    Cfun x = findCfunInThis(id);
-    return (x != null || prior == null) ? x : prior.findCfun(id);
-  }
+    void print() {
+        System.out.println("Chain: ----------");
+        printThis();
+        if (prior!=null) {
+          prior.print();
+        }
+      }
 
-  /**
-   * Look for an element corresponding to the given identifier at any layer within this environment.
-   */
-  public Prim findPrim(String id) {
-    Prim x = findPrimInThis(id);
-    return (x != null || prior == null) ? x : prior.findPrim(id);
-  }
+    /** Look for an element corresponding to the given identifier at any
+     *  layer within this environment. 
+     */
+    public Cfun findCfun(String id) {
+        Cfun x = findCfunInThis(id);
+        return (x!=null || prior==null) ? x : prior.findCfun(id);
+      }
 
-  /**
-   * Look for an element corresponding to the given identifier at any layer within this environment.
-   */
-  public Block findBlock(String id) {
-    Block x = findBlockInThis(id);
-    return (x != null || prior == null) ? x : prior.findBlock(id);
-  }
+    /** Look for an element corresponding to the given identifier at any
+     *  layer within this environment. 
+     */
+    public Prim findPrim(String id) {
+        Prim x = findPrimInThis(id);
+        return (x!=null || prior==null) ? x : prior.findPrim(id);
+      }
 
-  /**
-   * Look for an element corresponding to the given identifier at any layer within this environment.
-   */
-  public ClosureDefn findClosureDefn(String id) {
-    ClosureDefn x = findClosureDefnInThis(id);
-    return (x != null || prior == null) ? x : prior.findClosureDefn(id);
-  }
+    /** Look for an element corresponding to the given identifier at any
+     *  layer within this environment. 
+     */
+    public Block findBlock(String id) {
+        Block x = findBlockInThis(id);
+        return (x!=null || prior==null) ? x : prior.findBlock(id);
+      }
 
-  /**
-   * Look for an element corresponding to the given identifier at any layer within this environment.
-   */
-  public Top findTop(String id) {
-    Top x = findTopInThis(id);
-    return (x != null || prior == null) ? x : prior.findTop(id);
-  }
+    /** Look for an element corresponding to the given identifier at any
+     *  layer within this environment. 
+     */
+    public ClosureDefn findClosureDefn(String id) {
+        ClosureDefn x = findClosureDefnInThis(id);
+        return (x!=null || prior==null) ? x : prior.findClosureDefn(id);
+      }
+
+    /** Look for an element corresponding to the given identifier at any
+     *  layer within this environment. 
+     */
+    public Top findTop(String id) {
+        Top x = findTopInThis(id);
+        return (x!=null || prior==null) ? x : prior.findTop(id);
+      }
 }

@@ -17,32 +17,33 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public class KindMismatchException extends UnifyException {
 
-  Kind k;
+    Kind k;
 
-  Type t;
+    Type t;
 
-  Type[] tenv;
+    Type[] tenv;
 
-  /** Default constructor. */
-  public KindMismatchException(Kind k, Type t, Type[] tenv) {
-    this.k = k;
-    this.t = t;
-    this.tenv = tenv;
-  }
+    /** Default constructor.
+     */
+    public KindMismatchException(Kind k, Type t, Type[] tenv) {
+        this.k = k;
+        this.t = t;
+        this.tenv = tenv;
+    }
 
-  public String describe() {
-    return "Type \""
-        + t.skeleton(tenv)
-        + "\" has kind \""
-        + t.calcKind(tenv)
-        + "\" where a type of kind \""
-        + k
-        + "\" is required";
-  }
+    public String describe() {
+        return "Type \""                    + t.skeleton(tenv)
+             + "\" has kind \""             + t.calcKind(tenv)
+             + "\" where a type of kind \"" + k
+             + "\" is required";
+      }
 }

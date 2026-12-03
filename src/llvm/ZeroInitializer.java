@@ -17,26 +17,29 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents a zero initializer for an array. */
+/** Represents a zero initializer for an array. 
+ */
 public class ZeroInitializer extends Value {
 
-  /** The associated array type. */
-  private ArrayType arrayType;
+    /** The associated array type. 
+     */
+    private ArrayType arrayType;
 
-  /** Default constructor. */
-  public ZeroInitializer(ArrayType arrayType) {
-    this.arrayType = arrayType;
-  }
+    /** Default constructor.
+     */
+    public ZeroInitializer(ArrayType arrayType) {
+        this.arrayType = arrayType;
+    }
 
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    return arrayType;
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() { return arrayType; }
 
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    buf.append("zeroinitializer");
-  }
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        buf.append("zeroinitializer");
+      }
 }

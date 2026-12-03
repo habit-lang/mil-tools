@@ -17,19 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class MultipleKindsSpecifiedFailure extends Failure {
 
-  public MultipleKindsSpecifiedFailure(TypeExp t, Kind kind1, Kind kind2) {
-    super(
-        t.position(),
-        "Multiple kinds ("
-            + kind1
-            + " and "
-            + kind2
-            + ") have been specified for this type parameter");
-  }
+    public MultipleKindsSpecifiedFailure(TypeExp t, Kind kind1, Kind kind2) {
+        super(t.position(), "Multiple kinds (" + kind1 + " and " + kind2
+                          + ") have been specified for this type parameter");
+      }
 }

@@ -17,32 +17,37 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents an array type. */
+/** Represents an array type. 
+ */
 public class ArrayType extends Type {
 
-  /** The number of elements in the array. */
-  private long size;
+    /** The number of elements in the array. 
+     */
+    private long size;
 
-  /** The type of elements in the array. */
-  private Type elemType;
+    /** The type of elements in the array. 
+     */
+    private Type elemType;
 
-  /** Default constructor. */
-  public ArrayType(long size, Type elemType) {
-    this.size = size;
-    this.elemType = elemType;
-  }
+    /** Default constructor.
+     */
+    public ArrayType(long size, Type elemType) {
+        this.size = size;
+        this.elemType = elemType;
+    }
 
-  /** Append the name of this type to the specified buffer. */
-  public void append(StringBuilder buf) {
-    buf.append("[" + size + " x ");
-    elemType.append(buf);
-    buf.append("]");
-  }
+    /** Append the name of this type to the specified buffer. 
+     */
+    public void append(StringBuilder buf) {
+        buf.append("[" + size + " x ");
+        elemType.append(buf);
+        buf.append("]");
+      }
 
-  /** Calculate a default value of this type, suitable for use as an initial value. */
-  public Value defaultValue() {
-    return new ZeroInitializer(this);
-  }
+    /** Calculate a default value of this type, suitable for use as an
+     *  initial value. 
+     */
+    public Value defaultValue() { return new ZeroInitializer(this); }
 }

@@ -17,34 +17,35 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents top-level definitions. */
+/** Represents top-level definitions. 
+ */
 public abstract class TopDefn extends Defn {
 
-  /** Default constructor. */
-  public TopDefn(Position pos) {
-    super(pos);
-  }
+    /** Default constructor.
+     */
+    public TopDefn(Position pos) {
+        super(pos);
+    }
 
-  /** Second pass code generation: produce code for block and closure definitions. */
-  void generateFunctions(MachineBuilder builder) {
-    /* Ignore these on the second pass */
-  }
+    /** Second pass code generation: produce code for block and closure
+     *  definitions. 
+     */
+    void generateFunctions(MachineBuilder builder) { /* Ignore these on the second pass */ }
 
-  /**
-   * Traverse the abstract syntax tree to calculate initial values for the the sources of the
-   * parameters of each Block and Closure definition.
-   */
-  void calcSources() {
-    /* nothing to do */
-  }
+    /** Traverse the abstract syntax tree to calculate initial values for the
+     *  the sources of the parameters of each Block and Closure definition. 
+     */
+    void calcSources() { /* nothing to do */ }
 
-  /**
-   * Return references to all components of this top level definition in an array of
-   * atoms/arguments.
-   */
-  abstract Atom[] tops();
+    /** Return references to all components of this top level definition
+     *  in an array of atoms/arguments. 
+     */
+    abstract Atom[] tops();
 }

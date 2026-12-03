@@ -17,18 +17,19 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Integer to pointer casts. */
+/** Integer to pointer casts. 
+ */
 public class IntToPtr extends Cast {
 
-  /** Default constructor. */
-  public IntToPtr(Value v, Type ty) {
-    super(v, ty);
-  }
+    /** Default constructor.
+     */
+    public IntToPtr(Value v, Type ty) {
+        super(v, ty);
+    }
 
-  /** Return the LLVM opcode for this cast operation. */
-  String castString() {
-    return "inttoptr";
-  }
+    /** Return the LLVM opcode for this cast operation. 
+     */
+    String castString() { return "inttoptr"; }
 }

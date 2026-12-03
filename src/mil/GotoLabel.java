@@ -17,38 +17,41 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class GotoLabel extends Label {
 
-  private Label lab;
+    private Label lab;
 
-  /** Default constructor. */
-  GotoLabel(Label lab) {
-    this.lab = lab;
-  }
+    /** Default constructor.
+     */
+    GotoLabel(Label lab) {
+        this.lab = lab;
+    }
 
-  /**
-   * Return a string that can be used as a label for the generated code corresponding to this node.
-   */
-  String label() {
-    return "g" + num;
-  }
+    /** Return a string that can be used as a label for the generated code
+     *  corresponding to this node. 
+     */
+    String label() { return "g" + num; }
 
-  /** Return a string with the options (e.g., fillcolor) for displaying this CFG node. */
-  String dotAttrs() {
-    return "style=filled, fillcolor=thistle1";
-  }
+    /** Return a string with the options (e.g., fillcolor) for displaying
+     *  this CFG node. 
+     */
+    String dotAttrs() { return "style=filled, fillcolor=thistle1"; }
 
-  /** Find the CFG successors for this Label. */
-  void findSuccs(CFG cfg) {
-    succs = new Label[] {lab};
-  }
+    /** Find the CFG successors for this Label. 
+     */
+    void findSuccs(CFG cfg) { succs = new Label[] { lab }; }
 
-  /** Generate code for this Label within an enclosing LLVM function definition. */
-  llvm.Code toLLVMLabel(LLVMMap lm, VarMap vm, TempSubst s) {
-    return new llvm.Goto(lab.label());
-  }
+    /** Generate code for this Label within an enclosing LLVM function
+     *  definition. 
+     */
+    llvm.Code toLLVMLabel(LLVMMap lm, VarMap vm, TempSubst s) {
+        return new llvm.Goto(lab.label());
+      }
 }

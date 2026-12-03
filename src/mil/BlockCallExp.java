@@ -17,34 +17,40 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BlockCallExp extends CallExp {
 
-  /** Default constructor. */
-  BlockCallExp(Position pos, String id, AtomExp[] as) {
-    super(pos, id, as);
-  }
+    /** Default constructor.
+     */
+    BlockCallExp(Position pos, String id, AtomExp[] as) {
+        super(pos, id, as);
+    }
 
-  /**
-   * Perform scope analysis on the callee in this CallExp, checking to ensure that it has been
-   * defined elsewhere in the program. The resulting Call object can then be extended with the
-   * appropriate list of arguments in the implementation of inScopeOf() for CallExp objects.
-   */
-  Call calleeInScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    return new BlockCall(milenv.mustFindBlock(pos, id));
-  }
+    /** Perform scope analysis on the callee in this CallExp, checking to ensure
+     *  that it has been defined elsewhere in the program.  The resulting Call
+     *  object can then be extended with the appropriate list of arguments in
+     *  the implementation of inScopeOf() for CallExp objects. 
+     */
+    Call calleeInScopeOf(Handler handler, MILEnv milenv)
+      throws Failure {
+        return new BlockCall(milenv.mustFindBlock(pos, id));
+      }
 
-  /**
-   * Perform scope analysis on a block call expression. This method is needed to handle the block
-   * calls that appear in case and if constructs: it performs the same analysis as the more general
-   * inScopeOf() method for Tails, but it works only on BlockCallExp inputs, and it is guaranteed to
-   * return a BlockCall result.
-   */
-  BlockCall blockCallInScopeOf(Handler handler, MILEnv milenv, TempEnv tenv) throws Failure {
-    return new BlockCall(
-        milenv.mustFindBlock(pos, id), AtomExp.inScopeOf(handler, milenv, tenv, as));
-  }
+    /** Perform scope analysis on a block call expression.  This method is
+     *  needed to handle the block calls that appear in case and if constructs:
+     *  it performs the same analysis as the more general inScopeOf() method
+     *  for Tails, but it works only on BlockCallExp inputs, and it is
+     *  guaranteed to return a BlockCall result. 
+     */
+    BlockCall blockCallInScopeOf(Handler handler, MILEnv milenv, TempEnv tenv)
+      throws Failure {
+        return new BlockCall(milenv.mustFindBlock(pos, id),
+                             AtomExp.inScopeOf(handler, milenv, tenv, as));
+      }
 }

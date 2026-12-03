@@ -17,21 +17,22 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public abstract class PosTypeExp extends TypeExp {
 
-  protected Position pos;
+    protected Position pos;
 
-  /** Default constructor. */
-  public PosTypeExp(Position pos) {
-    this.pos = pos;
-  }
+    /** Default constructor.
+     */
+    public PosTypeExp(Position pos) {
+        this.pos = pos;
+    }
 
-  /** Find a position for this type expression. */
-  public Position position() {
-    return pos;
-  }
+    /** Find a position for this type expression. 
+     */
+    public Position position() { return pos; }
 }

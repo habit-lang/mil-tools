@@ -17,44 +17,49 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of Block objects that can be accessed using (public) head and next
- * fields.
+/** A null-terminated linked list of Block objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class Blocks {
 
-  public Block head;
+    public Block head;
 
-  public Blocks next;
+    public Blocks next;
 
-  /** Default constructor. */
-  public Blocks(Block head, Blocks next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public Blocks(Block head, Blocks next) {
+        this.head = head;
+        this.next = next;
+    }
 
-  /** Test for membership in a list. */
-  public static boolean isIn(Block val, Blocks list) {
-    for (; list != null; list = list.next) {
-      if (list.head == val) {
-        return true;
+    /** Test for membership in a list. 
+     */
+    public static boolean isIn(Block val, Blocks list) {
+        for (; list!=null; list=list.next) {
+          if (list.head==val) {
+            return true;
+          }
+        }
+        return false;
       }
-    }
-    return false;
-  }
 
-  /** Generate a printable representation for a given list of blocks. */
-  static String toString(Blocks bs) {
-    StringBuilder buf = new StringBuilder("{");
-    for (; bs != null; bs = bs.next) {
-      buf.append(" ");
-      buf.append(bs.head.getId());
-    }
-    buf.append(" }");
-    return buf.toString();
-  }
+    /** Generate a printable representation for a given list of blocks. 
+     */
+    static String toString(Blocks bs) {
+        StringBuilder buf = new StringBuilder("{");
+        for (; bs!=null; bs=bs.next) {
+          buf.append(" ");
+          buf.append(bs.head.getId());
+        }
+        buf.append(" }");
+        return buf.toString();
+      }
 }

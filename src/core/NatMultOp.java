@@ -17,18 +17,15 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
 import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class NatMultOp extends NatArithOp {
 
-  public String toString() {
-    return "*";
-  }
+    public String toString() { return "*"; }
 
-  public BigInteger op(BigInteger m, BigInteger n) throws ArithmeticException {
-    return m.multiply(n);
-  }
+    public BigInteger op(BigInteger m, BigInteger n)
+      throws ArithmeticException { return m.multiply(n); }
 }

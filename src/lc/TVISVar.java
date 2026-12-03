@@ -17,30 +17,29 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A TVarsInScope for code that appears within the scope of a single variable (i.e., an EFrom
- * binding).
+/** A TVarsInScope for code that appears within the scope of a single
+ *  variable (i.e., an EFrom binding). 
  */
 class TVISVar extends TVarsInScope {
 
-  private DefVar v;
+    private DefVar v;
 
-  /** Default constructor. */
-  TVISVar(TVarsInScope enclosing, DefVar v) {
-    super(enclosing);
-    this.v = v;
-  }
+    /** Default constructor.
+     */
+    TVISVar(TVarsInScope enclosing, DefVar v) {
+        super(enclosing);
+        this.v = v;
+    }
 
-  /**
-   * Extend the given list of unbound type variables, tvs, from the enclosing scope with any
-   * additional unbound type variables that appear in this specific object.
-   */
-  TVars tvarsInScope(TVars tvs) {
-    return v.getScheme().tvars(tvs);
-  }
+    /** Extend the given list of unbound type variables, tvs, from
+     *  the enclosing scope with any additional unbound type variables
+     *  that appear in this specific object. 
+     */
+    TVars tvarsInScope(TVars tvs) {
+        return v.getScheme().tvars(tvs);
+      }
 }

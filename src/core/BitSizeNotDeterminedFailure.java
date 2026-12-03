@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class BitSizeNotDeterminedFailure extends Failure {
 
-  public BitSizeNotDeterminedFailure(Position pos, BitdataType bt) {
-    super(pos, "Unable to determine a unique BitSize value for " + bt);
-  }
+    public BitSizeNotDeterminedFailure(Position pos, BitdataType bt) {
+        super(pos, "Unable to determine a unique BitSize value for " + bt);
+      }
 }

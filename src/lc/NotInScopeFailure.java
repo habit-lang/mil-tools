@@ -17,14 +17,13 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
 class NotInScopeFailure extends Failure {
 
-  NotInScopeFailure(Position pos, String id) {
-    super(pos, "\"" + id + "\" is not in scope");
-  }
+    NotInScopeFailure(Position pos, String id) {
+        super(pos, "\"" + id + "\" is not in scope");
+      }
 }

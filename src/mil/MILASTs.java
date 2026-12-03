@@ -17,60 +17,62 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of MILAST objects that can be accessed using (public) head and next
- * fields.
+/** A null-terminated linked list of MILAST objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class MILASTs {
 
-  public MILAST head;
+    public MILAST head;
 
-  public MILASTs next;
+    public MILASTs next;
 
-  /** Default constructor. */
-  public MILASTs(MILAST head, MILASTs next) {
-    this.head = head;
-    this.next = next;
-  }
-
-  /**
-   * Depth-first search the forward dependency graph. Returns a list with the same Xs in reverse
-   * order of finishing times. (In other words, the last node that we finish visiting will be the
-   * first node in the result list.)
-   */
-  static MILASTs searchForward(MILASTs xs, MILASTs result) {
-    for (; xs != null; xs = xs.next) {
-      result = xs.head.forwardVisit(result);
+    /** Default constructor.
+     */
+    public MILASTs(MILAST head, MILASTs next) {
+        this.head = head;
+        this.next = next;
     }
-    return result;
-  }
 
-  /**
-   * Depth-first search the reverse dependency graph, using the list of bindings that was obtained
-   * in the forward search, with the latest finishers first.
-   */
-  static MILASTSCCs searchReverse(MILASTs xs) {
-    MILASTSCCs sccs = null;
-    for (; xs != null; xs = xs.next) {
-      if (xs.head.getScc() == null) {
-        MILASTSCC scc = new MILASTSCC();
-        sccs = new MILASTSCCs(scc, sccs);
-        xs.head.reverseVisit(scc);
+    /** Depth-first search the forward dependency graph. Returns a list
+     *  with the same Xs in reverse order of finishing times.  (In other
+     *  words, the last node that we finish visiting will be the first
+     *  node in the result list.) 
+     */
+    static MILASTs searchForward(MILASTs xs, MILASTs result) {
+        for (; xs!=null; xs=xs.next) {
+          result = xs.head.forwardVisit(result);
+        }
+        return result;
       }
-    }
-    return sccs;
-  }
 
-  /**
-   * Calculate the strongly connected components of a list of MILASTs that have been augmented with
-   * dependency information.
-   */
-  public static MILASTSCCs scc(MILASTs xs) {
-    // Run the two depth-first searches of the main algorithm.
-    return searchReverse(searchForward(xs, null));
-  }
+    /** Depth-first search the reverse dependency graph, using the list
+     *  of bindings that was obtained in the forward search, with the
+     *  latest finishers first. 
+     */
+    static MILASTSCCs searchReverse(MILASTs xs) {
+        MILASTSCCs sccs = null;
+        for (; xs!=null; xs=xs.next) {
+          if (xs.head.getScc()==null) {
+            MILASTSCC scc = new MILASTSCC();
+            sccs      = new MILASTSCCs(scc, sccs);
+            xs.head.reverseVisit(scc);
+          }
+        }
+        return sccs;
+      }
+
+    /** Calculate the strongly connected components of a list of MILASTs
+     *  that have been augmented with dependency information. 
+     */
+    public static MILASTSCCs scc(MILASTs xs) {
+        // Run the two depth-first searches of the main algorithm.
+        return searchReverse(searchForward(xs, null));
+      }
 }

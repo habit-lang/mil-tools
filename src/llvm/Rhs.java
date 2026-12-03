@@ -17,18 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** A base class for representing right hand sides of LLVM operations, lhs = rhs. */
+/** A base class for representing right hand sides of LLVM operations,
+ *  lhs = rhs. 
+ */
 public abstract class Rhs {
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public String toString() {
-    StringBuilder buf = new StringBuilder();
-    append(buf);
-    return buf.toString();
-  }
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public String toString() {
+        StringBuilder buf = new StringBuilder();
+        append(buf);
+        return buf.toString();
+      }
 
-  /** Append a printable string for this instruction to the specified buffer. */
-  public abstract void append(StringBuilder buf);
+    /** Append a printable string for this instruction to the specified
+     *  buffer. 
+     */
+    public abstract void append(StringBuilder buf);
 }

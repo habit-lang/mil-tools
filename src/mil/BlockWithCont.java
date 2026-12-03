@@ -17,18 +17,21 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Represents a block that was derived by adding a trailing invocation of a new continuation
- * argument to its code sequence.
+/** Represents a block that was derived by adding a trailing invocation
+ *  of a new continuation argument to its code sequence. 
  */
 class BlockWithCont extends DerivedBlock {
 
-  /** Default constructor. */
-  BlockWithCont(Position pos, Temp[] params, Code code) {
-    super(pos, params, code);
-  }
+    /** Default constructor.
+     */
+    BlockWithCont(Position pos, Temp[] params, Code code) {
+        super(pos, params, code);
+    }
 }

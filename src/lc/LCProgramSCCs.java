@@ -17,24 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A null-terminated linked list of LCProgramSCC objects that can be accessed using (public) head
- * and next fields.
+/** A null-terminated linked list of LCProgramSCC objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class LCProgramSCCs {
 
-  public LCProgramSCC head;
+    public LCProgramSCC head;
 
-  public LCProgramSCCs next;
+    public LCProgramSCCs next;
 
-  /** Default constructor. */
-  public LCProgramSCCs(LCProgramSCC head, LCProgramSCCs next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public LCProgramSCCs(LCProgramSCC head, LCProgramSCCs next) {
+        this.head = head;
+        this.next = next;
+    }
 }

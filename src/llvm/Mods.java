@@ -17,42 +17,43 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Package functionality for dealing with modifiers (linkage, etc.). */
+/** Package functionality for dealing with modifiers (linkage, etc.). 
+ */
 public class Mods {
 
-  public static final int NONE = 0;
+    public static final int NONE = 0;
 
-  public static final int PRIVATE = 1;
+    public static final int PRIVATE = 1;
 
-  public static final int INTERNAL = 2;
+    public static final int INTERNAL = 2;
 
-  public static final int UNNAMED_ADDR = 4;
+    public static final int UNNAMED_ADDR = 4;
 
-  public static int entry(boolean isEntrypoint) {
-    return isEntrypoint ? NONE : INTERNAL;
-  }
-
-  public static boolean isLocal(int mods) {
-    return (mods & (PRIVATE | INTERNAL)) != 0;
-  }
-
-  public static String toString(int mods) {
-    if (mods == NONE) {
-      return "";
-    } else {
-      StringBuilder buf = new StringBuilder();
-      if ((mods & PRIVATE) != 0) {
-        buf.append("private ");
+    public static int entry(boolean isEntrypoint) {
+        return isEntrypoint ? NONE : INTERNAL;
       }
-      if ((mods & INTERNAL) != 0) {
-        buf.append("internal ");
+
+    public static boolean isLocal(int mods) {
+        return (mods & (PRIVATE|INTERNAL))!=0;
       }
-      if ((mods & UNNAMED_ADDR) != 0) {
-        buf.append("unnamed_addr ");
+
+    public static String toString(int mods) {
+        if (mods==NONE) {
+          return "";
+        } else {
+          StringBuilder buf = new StringBuilder();
+          if ((mods&PRIVATE)!=0) {
+            buf.append("private ");
+          }
+          if ((mods&INTERNAL)!=0) {
+            buf.append("internal ");
+          }
+          if ((mods&UNNAMED_ADDR)!=0) {
+            buf.append("unnamed_addr ");
+          }
+          return buf.toString();
+        }
       }
-      return buf.toString();
-    }
-  }
 }

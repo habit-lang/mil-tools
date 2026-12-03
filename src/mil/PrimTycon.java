@@ -17,68 +17,74 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a type constructor that is introduced as a primitive with no other definition. */
+/** Represents a type constructor that is introduced as a primitive
+ *  with no other definition. 
+ */
 public class PrimTycon extends Tycon {
 
-  private Kind kind;
+    private Kind kind;
 
-  private int arity;
+    private int arity;
 
-  /** Default constructor. */
-  public PrimTycon(Position pos, String id, Kind kind, int arity) {
-    super(pos, id);
-    this.kind = kind;
-    this.arity = arity;
-  }
-
-  /** Return the kind of this type constructor. */
-  public Kind getKind() {
-    return kind;
-  }
-
-  /** Return the arity of this type constructor. */
-  public int getArity() {
-    return arity;
-  }
-
-  /** Apply defaults to the kind of this type constructor to eliminate any remaining KVars. */
-  public void defaultKinds() {
-    kind = kind.defaultKind();
-    debug.Log.println(id + " :: " + kind);
-  }
-
-  /** A constructor for defining types that have a BuiltinPosition. */
-  public PrimTycon(String id, Kind kind, int arity) {
-    this(BuiltinPosition.pos, id, kind, arity);
-    TyconEnv.builtin.add(this);
-  }
-
-  /** A constructor for defining types that have a BuiltinPosition and fixity. */
-  public PrimTycon(String id, Kind kind, int arity, Fixity fixity) {
-    this(id, kind, arity);
-    this.fixity = fixity;
-  }
-
-  /** Print a definition for this type constructor using source level syntax. */
-  void dumpTypeDefinition(PrintWriter out) {
-    this.dumpFixity(out);
-    out.print("type ");
-    out.print(id);
-    if (this.arity < Integer.MAX_VALUE && arity >= 0) {
-      out.print(" ");
-      out.print(this.arity);
+    /** Default constructor.
+     */
+    public PrimTycon(Position pos, String id, Kind kind, int arity) {
+        super(pos, id);
+        this.kind = kind;
+        this.arity = arity;
     }
-    out.print(" :: ");
-    out.println(kind.toString());
-  }
 
-  /** Return the canonical version of a Tycon wrt to the given set. */
-  Tycon canonTycon(TypeSet set) {
-    return this;
-  }
+    /** Return the kind of this type constructor. 
+     */
+    public Kind getKind() { return kind; }
+
+    /** Return the arity of this type constructor. 
+     */
+    public int getArity() { return arity; }
+
+    /** Apply defaults to the kind of this type constructor to eliminate
+     *  any remaining KVars. 
+     */
+    public void defaultKinds() { kind = kind.defaultKind();  debug.Log.println(id + " :: " + kind); }
+
+    /** A constructor for defining types that have a
+     *  BuiltinPosition. 
+     */
+    public PrimTycon(String id, Kind kind, int arity) {
+        this(BuiltinPosition.pos, id, kind, arity);
+        TyconEnv.builtin.add(this);
+      }
+
+    /** A constructor for defining types that have a BuiltinPosition
+     *  and fixity. 
+     */
+    public PrimTycon(String id, Kind kind, int arity, Fixity fixity) {
+        this(id, kind, arity);
+        this.fixity = fixity;
+      }
+
+    /** Print a definition for this type constructor using source level syntax. 
+     */
+    void dumpTypeDefinition(PrintWriter out) {
+        this.dumpFixity(out);
+        out.print("type ");
+        out.print(id);
+        if (this.arity<Integer.MAX_VALUE && arity>=0) {
+          out.print(" ");
+          out.print(this.arity);
+        }
+        out.print(" :: ");
+        out.println(kind.toString());
+      }
+
+    /** Return the canonical version of a Tycon wrt to the given set. 
+     */
+    Tycon canonTycon(TypeSet set) { return this; }
 }

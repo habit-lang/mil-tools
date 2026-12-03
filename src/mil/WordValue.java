@@ -17,24 +17,25 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class WordValue extends Value {
 
-  private long num;
+    private long num;
 
-  /** Default constructor. */
-  WordValue(long num) {
-    this.num = num;
-  }
+    /** Default constructor.
+     */
+    WordValue(long num) {
+        this.num = num;
+    }
 
-  public String toString() {
-    return Long.toString(num);
-  }
+    public String toString() { return Long.toString(num); }
 
-  long getInt() throws Failure {
-    return num;
-  }
+    long getInt()
+      throws Failure { return num; }
 }

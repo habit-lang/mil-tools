@@ -17,25 +17,27 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for primitives that are no-ops (typically annotations/markers). */
+/** A base class for primitives that are no-ops (typically
+ *  annotations/markers). 
+ */
 public abstract class PrimNop extends Prim {
 
-  /** Default constructor. */
-  public PrimNop(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimNop(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /**
-   * Generate code for a MIL PrimCall with the specified arguments in a context where the primitive
-   * is not expected to produce any results, but execution is expected to continue with the given
-   * code.
-   */
-  llvm.Code toLLVMPrimVoid(
-      LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Code c) {
-    return c;
-  }
+    /** Generate code for a MIL PrimCall with the specified arguments in a
+     *  context where the primitive is not expected to produce any results,
+     *  but execution is expected to continue with the given code. 
+     */
+    llvm.Code toLLVMPrimVoid(LLVMMap lm, VarMap vm, TempSubst s, Atom[] args, boolean isTail, llvm.Code c) { return c; }
 }

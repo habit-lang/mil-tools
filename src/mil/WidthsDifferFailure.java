@@ -17,17 +17,18 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class WidthsDifferFailure extends Failure {
 
-  public WidthsDifferFailure(Position pos, java.math.BigInteger diff, String label) {
-    super(
-        pos,
-        ((diff.signum() < 0)
-            ? (label + " is " + diff.negate() + " more than expected")
-            : (label + " is " + diff + " less than expected")));
-  }
+    public WidthsDifferFailure(Position pos, java.math.BigInteger diff, String label) {
+        super(pos, ((diff.signum()<0)
+                     ? (label + " is " + diff.negate() + " more than expected")
+                     : (label + " is " + diff + " less than expected")));
+      }
 }

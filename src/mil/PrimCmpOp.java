@@ -17,18 +17,24 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** A base class for comparison operators on Words. */
+/** A base class for comparison operators on Words. 
+ */
 public abstract class PrimCmpOp extends PrimRelOp {
 
-  /** Default constructor. */
-  public PrimCmpOp(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimCmpOp(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /** Return the upper (or lower) bound for this comparison type. */
-  public abstract long bound(boolean upper);
+    /** Return the upper (or lower) bound for this comparison type. 
+     */
+    public abstract long bound(boolean upper);
 }

@@ -17,27 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Represents mappings (implemented as linked lists) that associate individual monomorphic
- * instances, inst, of a known parameterized DataType with a corresponding specialized
- * (non-parameterized) DataType.
+/** Represents mappings (implemented as linked lists) that associate
+ *  individual monomorphic instances, inst, of a known parameterized
+ *  DataType with a corresponding specialized (non-parameterized)
+ *  DataType. 
  */
 class TypeSpecs {
 
-  Type inst;
+    Type inst;
 
-  DataType dt;
+    DataType dt;
 
-  TypeSpecs next;
+    TypeSpecs next;
 
-  /** Default constructor. */
-  TypeSpecs(Type inst, DataType dt, TypeSpecs next) {
-    this.inst = inst;
-    this.dt = dt;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    TypeSpecs(Type inst, DataType dt, TypeSpecs next) {
+        this.inst = inst;
+        this.dt = dt;
+        this.next = next;
+    }
 }

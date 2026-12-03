@@ -18,23 +18,24 @@
 */
 package compiler;
 
-/**
- * A simple implementation of the Handler interface that prints the position and description of each
- * diagnostic on System.err, and then returns to the caller.
+/** A simple implementation of the Handler interface that prints the
+ *  position and description of each diagnostic on System.err, and then
+ *  returns to the caller. 
  */
 public class SimpleHandler extends Handler {
 
-  /** Respond to a diagnostic by displaying it on the error output stream. */
-  protected void respondTo(Diagnostic d) {
-    System.err.print((d instanceof Warning) ? "WARNING: " : "ERROR: ");
-    Position pos = d.getPos();
-    if (pos != null) {
-      System.err.println(pos.describe());
-    }
-    String txt = d.getText();
-    if (txt != null) {
-      System.err.println(txt);
-    }
-    System.err.println();
-  }
+    /** Respond to a diagnostic by displaying it on the error output stream. 
+     */
+    protected void respondTo(Diagnostic d) {
+        System.err.print((d instanceof Warning) ? "WARNING: " : "ERROR: ");
+        Position pos = d.getPos();
+        if (pos!=null) {
+          System.err.println(pos.describe());
+        }
+        String txt = d.getText();
+        if (txt!=null) {
+          System.err.println(txt);
+        }
+        System.err.println();
+      }
 }

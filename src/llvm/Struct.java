@@ -17,37 +17,45 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/** Represents an LLVM structure value. */
+/** Represents an LLVM structure value. 
+ */
 public class Struct extends Value {
 
-  /** The type of this structure (will be computed if left null). */
-  private Type ty;
+    /** The type of this structure (will be computed
+     *  if left null). 
+     */
+    private Type ty;
 
-  /** An array of component values (must all be constants). */
-  private Value[] vals;
+    /** An array of component values (must all be
+     *  constants). 
+     */
+    private Value[] vals;
 
-  /** Default constructor. */
-  public Struct(Type ty, Value[] vals) {
-    this.ty = ty;
-    this.vals = vals;
-  }
-
-  /** Return the LLVM type of this value. */
-  public Type getType() {
-    if (ty == null) {
-      Type[] tys = new Type[vals.length];
-      for (int i = 0; i < vals.length; i++) {
-        tys[i] = vals[i].getType();
-      }
-      ty = new StructType(tys);
+    /** Default constructor.
+     */
+    public Struct(Type ty, Value[] vals) {
+        this.ty = ty;
+        this.vals = vals;
     }
-    return ty;
-  }
 
-  /** Append the name for this value to the specified buffer. */
-  public void appendName(StringBuilder buf) {
-    append(buf, "{", vals, "}");
-  }
+    /** Return the LLVM type of this value. 
+     */
+    public Type getType() {
+        if (ty==null) {
+          Type[] tys = new Type[vals.length];
+          for (int i=0; i<vals.length; i++) {
+            tys[i] = vals[i].getType();
+          }
+          ty = new StructType(tys);
+        }
+        return ty;
+      }
+
+    /** Append the name for this value to the specified buffer. 
+     */
+    public void appendName(StringBuilder buf) {
+        append(buf, "{", vals, "}");
+      }
 }

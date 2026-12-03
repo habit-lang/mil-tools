@@ -18,41 +18,41 @@
 */
 package compiler;
 
-/**
- * A base class for objects that represent compiler diagnostics. Errors should be implemented as
- * subclasses of Failure, while warnings are normally implemented as as subclasses of Warning.
+/** A base class for objects that represent compiler diagnostics.
+ *  Errors should be implemented as subclasses of Failure, while
+ *  warnings are normally implemented as as subclasses of Warning. 
  */
 public abstract class Diagnostic extends Exception {
 
-  /**
-   * A pointer to the place where the error was detected. A null value can be used for diagnostics
-   * that are not associated with any particular point in the source.
-   */
-  private Position pos;
+    /** A pointer to the place where the error was detected.  A null
+     *  value can be used for diagnostics that are not associated
+     *  with any particular point in the source. 
+     */
+    private Position pos;
 
-  /**
-   * Used to hold a simple description of the problem that occurred. This field is used by the
-   * default implementation of getDescription(); more complex diagnostics may override this method,
-   * and not use this field.
-   */
-  private String text;
+    /** Used to hold a simple description of the problem that occurred.
+     *  This field is used by the default implementation of
+     *  getDescription(); more complex diagnostics may override this
+     *  method, and not use this field. 
+     */
+    private String text;
 
-  /** Default constructor. */
-  public Diagnostic(Position pos, String text) {
-    this.pos = pos;
-    this.text = text;
-  }
+    /** Default constructor.
+     */
+    public Diagnostic(Position pos, String text) {
+        this.pos = pos;
+        this.text = text;
+    }
 
-  public Position getPos() {
-    return pos;
-  }
+    public Position getPos() {
+        return pos;
+    }
 
-  public String getText() {
-    return text;
-  }
+    public String getText() {
+        return text;
+    }
 
-  /** Construct a simple diagnostic with no associated position. */
-  public Diagnostic(String text) {
-    this(null, text);
-  }
+    /** Construct a simple diagnostic with no associated position. 
+     */
+    public Diagnostic(String text) { this(null, text); }
 }

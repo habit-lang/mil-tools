@@ -17,40 +17,45 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 import java.util.HashMap;
 
 abstract class VarMap {
 
-  private int count = 0;
+    private int count = 0;
 
-  /** Generate a new LLVM local that has not been used previously with this VarMap. */
-  llvm.Local reg(llvm.Type ty) {
-    return new llvm.Local(ty, count++);
-  }
+    /** Generate a new LLVM local that has not been used previously with
+     *  this VarMap. 
+     */
+    llvm.Local reg(llvm.Type ty) { return new llvm.Local(ty, count++); }
 
-  /**
-   * Stores the mapping from MIL temporaries to llvm locals in a CFG. We assume that the MIL
-   * temporaries used here have already been translated, if necessary, by the parameter elimination
-   * substitution that identifies distinct Block parameters that use the same temporary.
-   */
-  private HashMap<Temp, llvm.Local> tempMap = (new HashMap<Temp, llvm.Local>());
+    /** Stores the mapping from MIL temporaries to llvm locals in a CFG.
+     *  We assume that the MIL temporaries used here have already been
+     *  translated, if necessary, by the parameter elimination substitution
+     *  that identifies distinct Block parameters that use the same
+     *  temporary. 
+     */
+    private HashMap< Temp, llvm.Local > tempMap = (new HashMap<Temp, llvm.Local>());
 
-  /**
-   * Find the LLVM Local corresponding to the given Temp in this CFG, creating a new entry in the
-   * tempMap for the first occurrence of a given Temp value.
-   */
-  llvm.Local lookup(LLVMMap lm, Temp t) {
-    llvm.Local lhs = tempMap.get(t);
-    if (lhs == null) {
-      lhs = reg(t.lookupType(lm));
-      tempMap.put(t, lhs);
-    }
-    return lhs;
-  }
+    /** Find the LLVM Local corresponding to the given Temp in this CFG,
+     *  creating a new entry in the tempMap for the first occurrence of a
+     *  given Temp value. 
+     */
+    llvm.Local lookup(LLVMMap lm, Temp t) {
+        llvm.Local lhs = tempMap.get(t);
+        if (lhs==null) {
+          lhs = reg(t.lookupType(lm));
+          tempMap.put(t, lhs);
+        }
+        return lhs;
+      }
 
-  /** Return an LLVM value corresponding to the specified global. */
-  abstract llvm.Value lookupGlobal(LLVMMap lm, Top t);
+    /** Return an LLVM value corresponding to the specified global. 
+     */
+    abstract llvm.Value lookupGlobal(LLVMMap lm, Top t);
 }

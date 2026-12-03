@@ -17,24 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package llvm;
+import java.io.PrintWriter;
 
-
-/**
- * Integer binary operations return an integer result by combining two arguments of the same
- * (integer) type.
+/** Integer binary operations return an integer result by combining
+ *  two arguments of the same (integer) type. 
  */
 public class IOp extends BinOp {
 
-  private String opcode;
+    private String opcode;
 
-  /** Default constructor. */
-  public IOp(Type ty, Value l, Value r, String opcode) {
-    super(ty, l, r);
-    this.opcode = opcode;
-  }
+    /** Default constructor.
+     */
+    public IOp(Type ty, Value l, Value r, String opcode) {
+        super(ty, l, r);
+        this.opcode = opcode;
+    }
 
-  /** Return the LLVM opcode for this binary operation. */
-  public String binOpString() {
-    return opcode;
-  }
+    /** Return the LLVM opcode for this binary operation. 
+     */
+    public String binOpString() { return opcode; }
 }

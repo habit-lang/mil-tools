@@ -17,76 +17,81 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 public class TupleTypeExp extends PosTypeExp {
 
-  private Kind tupleKind;
+    private Kind tupleKind;
 
-  private TypeExp[] texps;
+    private TypeExp[] texps;
 
-  /** Default constructor. */
-  public TupleTypeExp(Position pos, Kind tupleKind, TypeExp[] texps) {
-    super(pos);
-    this.tupleKind = tupleKind;
-    this.texps = texps;
-  }
-
-  /** Return the width (i.e., number of components) in this tuple type expression. */
-  public int width() {
-    return texps.length;
-  }
-
-  /**
-   * Remove occurrences of InfixTypeExp nodes from this type expression using fixity information.
-   * For all other node types, we update individual fields in place (in case they included
-   * InfixTypeExp nodes) and return the original node (this).
-   */
-  public TypeExp tidyInfix(TyconEnv env) throws Failure {
-    for (int i = 0; i < texps.length; i++) {
-      texps[i] = texps[i].tidyInfix(env);
+    /** Default constructor.
+     */
+    public TupleTypeExp(Position pos, Kind tupleKind, TypeExp[] texps) {
+        super(pos);
+        this.tupleKind = tupleKind;
+        this.texps = texps;
     }
-    return this;
-  }
 
-  /** The Tycon that will be used to build a tuple type. */
-  private Tycon tycon;
+    /** Return the width (i.e., number of components) in this tuple type
+     *  expression. 
+     */
+    public int width() { return texps.length; }
 
-  /**
-   * Worker function that performs the main scope analysis on type expressions. An additional arity
-   * parameter is used here so that we can track and validate the number of arguments that are
-   * passed to type constructors.
-   */
-  public TypeExp scopeType(TyvarEnv params, TyconDeps tdeps, TyconEnv env, int arity)
+    /** Remove occurrences of InfixTypeExp nodes from this type expression using
+     *  fixity information.  For all other node types, we update individual
+     *  fields in place (in case they included InfixTypeExp nodes) and return
+     *  the original node (this). 
+     */
+    public TypeExp tidyInfix(TyconEnv env)
       throws Failure {
-    if (tupleKind == KAtom.STAR) {
-      String id = "Tuple" + texps.length;
-      if ((tycon = TyconEnv.findTycon(id, env)) == null) {
-        throw new NotInScopeTyconFailure(pos, id);
+        for (int i=0; i<texps.length; i++) {
+          texps[i] = texps[i].tidyInfix(env);
+        }
+        return this;
       }
-    } else /* tupleKind==KAtom.TUPLE */ {
-      tycon = TupleCon.tuple(texps.length);
-    }
-    for (int i = 0; i < texps.length; i++) {
-      texps[i] = texps[i].scopeType(params, tdeps, env, 0);
-    }
-    return this;
-  }
 
-  public Kind inferKind() throws Failure {
-    for (int i = 0; i < texps.length; i++) {
-      texps[i].checkKind(KAtom.STAR);
-    }
-    return tupleKind;
-  }
+    /** The Tycon that will be used to build a tuple type. 
+     */
+    private Tycon tycon;
 
-  public Type toType(Prefix prefix) throws Failure {
-    Type t = tycon.asType();
-    for (int i = 0; i < texps.length; i++) {
-      t = new TAp(t, texps[i].toType(prefix));
-    }
-    return t;
-  }
+    /** Worker function that performs the main scope analysis on type expressions.
+     *  An additional arity parameter is used here so that we can track and
+     *  validate the number of arguments that are passed to type constructors. 
+     */
+    public TypeExp scopeType(TyvarEnv params, TyconDeps tdeps, TyconEnv env, int arity)
+      throws Failure {
+        if (tupleKind==KAtom.STAR) {
+          String id = "Tuple" + texps.length;
+          if ((tycon = TyconEnv.findTycon(id, env))==null) {
+            throw new NotInScopeTyconFailure(pos, id);
+          }
+        } else /* tupleKind==KAtom.TUPLE */ {
+          tycon = TupleCon.tuple(texps.length);
+        }
+        for (int i=0; i<texps.length; i++) {
+          texps[i] = texps[i].scopeType(params, tdeps, env, 0);
+        }
+        return this;
+      }
+
+    public Kind inferKind()
+      throws Failure {
+        for (int i=0; i<texps.length; i++) {
+          texps[i].checkKind(KAtom.STAR);
+        }
+        return tupleKind;
+      }
+
+    public Type toType(Prefix prefix)
+      throws Failure {
+        Type t = tycon.asType();
+        for (int i=0; i<texps.length; i++) {
+          t = new TAp(t, texps[i].toType(prefix));
+        }
+        return t;
+      }
 }

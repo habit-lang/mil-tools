@@ -17,17 +17,20 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * Used to report when the linear equation solver detects an equation that does not have a unique
- * solution.
+/** Used to report when the linear equation solver detects an
+ *  equation that does not have a unique solution. 
  */
 class MultipleSolutionsFailure extends Failure {
 
-  public MultipleSolutionsFailure(LinearEqn eqn) {
-    super(eqn.getPos(), "Constraint " + eqn + " does not have a unique solution");
-  }
+    public MultipleSolutionsFailure(LinearEqn eqn) {
+        super(eqn.getPos(), "Constraint " + eqn +
+                              " does not have a unique solution");
+      }
 }

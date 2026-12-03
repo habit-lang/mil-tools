@@ -17,33 +17,36 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class BlockWithDuplicateArgs extends DerivedBlock {
 
-  private int[] dups;
+    private int[] dups;
 
-  /** Default constructor. */
-  BlockWithDuplicateArgs(Position pos, Temp[] params, Code code, int[] dups) {
-    super(pos, params, code);
-    this.dups = dups;
-  }
-
-  /**
-   * Check to see if this is a derived version of a block with duplicate arguments that matches the
-   * given pattern.
-   */
-  boolean hasDuplicateArgs(int[] dups) {
-    if (dups.length == this.dups.length) {
-      for (int i = 0; i < dups.length; i++) {
-        if (dups[i] != this.dups[i]) {
-          return false;
-        }
-      }
-      return true;
+    /** Default constructor.
+     */
+    BlockWithDuplicateArgs(Position pos, Temp[] params, Code code, int[] dups) {
+        super(pos, params, code);
+        this.dups = dups;
     }
-    return false;
-  }
+
+    /** Check to see if this is a derived version of a block with duplicate
+     *  arguments that matches the given pattern. 
+     */
+    boolean hasDuplicateArgs(int[] dups) {
+        if (dups.length==this.dups.length) {
+          for (int i=0; i<dups.length; i++) {
+            if (dups[i]!=this.dups[i]) {
+              return false;
+            }
+          }
+          return true;
+        }
+        return false;
+      }
 }

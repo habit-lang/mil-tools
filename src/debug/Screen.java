@@ -18,50 +18,51 @@
 */
 package debug;
 
-/** This class provides a simple mechanism for formatted output. */
+/** This class provides a simple mechanism for formatted output.
+ */
 public class Screen {
 
-  private int col = 0;
+    private int col = 0;
 
-  public int getIndent() {
-    return col;
-  }
-
-  public void indent(int n) {
-    if (n < col) {
-      System.out.println();
-      col = 0;
-    }
-    for (; col < n; col++) {
-      System.out.print(" ");
-    }
-  }
-
-  public void println() {
-    System.out.println();
-    col = 0;
-  }
-
-  public void print(String s) {
-    System.out.print(s);
-    col += s.length();
-  }
-
-  public void print(int i) {
-    print(Integer.toString(i));
-  }
-
-  public void print(Object[] objs) {
-    if (objs.length > 0) {
-      print(objs[0].toString());
-      for (int i = 1; i < objs.length; i++) {
-        print(" ");
-        print(objs[i].toString());
+    public int getIndent() {
+        return col;
       }
-    }
-  }
 
-  public void space() {
-    print(" ");
-  }
+    public void indent(int n) {
+        if (n<col) {
+          System.out.println();
+          col = 0;
+        }
+        for (; col<n; col++) {
+          System.out.print(" ");
+        }
+      }
+
+    public void println() {
+        System.out.println();
+        col = 0;
+      }
+
+    public void print(String s) {
+        System.out.print(s);
+        col += s.length();
+      }
+
+    public void print(int i) {
+        print(Integer.toString(i));
+      }
+
+    public void print(Object[] objs) {
+        if (objs.length>0) {
+          print(objs[0].toString());
+          for (int i=1; i<objs.length; i++) {
+            print(" ");
+            print(objs[i].toString());
+          }
+        }
+      }
+
+    public void space() {
+        print(" ");
+      }
 }

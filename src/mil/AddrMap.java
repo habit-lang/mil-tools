@@ -17,26 +17,22 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
 import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * An AddrMap provides a way to generate printable text for the global and code labels in a bytecode
- * program. This base class provides a simple default implementation.
+/** An AddrMap provides a way to generate printable text for the global
+ *  and code labels in a bytecode program. This base class provides a
+ *  simple default implementation. 
  */
 public class AddrMap {
 
-  String globalLabel(int addr) {
-    return "g" + addr;
-  }
+    String globalLabel(int addr) { return "g" + addr; }
 
-  String codeLabel(int addr) {
-    return Integer.toString(addr);
-  }
+    String codeLabel(int addr) { return Integer.toString(addr); }
 
-  void dump(PrintWriter out) {
-    /* do nothing */
-  }
+    void dump(PrintWriter out) { /* do nothing */ }
 }

@@ -17,33 +17,37 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/**
- * A null-terminated linked list of DataType objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of DataType objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class DataTypes {
 
-  public DataType head;
+    public DataType head;
 
-  public DataTypes next;
+    public DataTypes next;
 
-  /** Default constructor. */
-  public DataTypes(DataType head, DataTypes next) {
-    this.head = head;
-    this.next = next;
-  }
-
-  /** Test for membership in a list. */
-  public static boolean isIn(DataType val, DataTypes list) {
-    for (; list != null; list = list.next) {
-      if (list.head == val) {
-        return true;
-      }
+    /** Default constructor.
+     */
+    public DataTypes(DataType head, DataTypes next) {
+        this.head = head;
+        this.next = next;
     }
-    return false;
-  }
+
+    /** Test for membership in a list. 
+     */
+    public static boolean isIn(DataType val, DataTypes list) {
+        for (; list!=null; list=list.next) {
+          if (list.head==val) {
+            return true;
+          }
+        }
+        return false;
+      }
 }

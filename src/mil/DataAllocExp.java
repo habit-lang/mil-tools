@@ -17,26 +17,31 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 class DataAllocExp extends CallExp {
 
-  private String subid;
+    private String subid;
 
-  /** Default constructor. */
-  DataAllocExp(Position pos, String id, AtomExp[] as, String subid) {
-    super(pos, id, as);
-    this.subid = subid;
-  }
+    /** Default constructor.
+     */
+    DataAllocExp(Position pos, String id, AtomExp[] as, String subid) {
+        super(pos, id, as);
+        this.subid = subid;
+    }
 
-  /**
-   * Perform scope analysis on the callee in this CallExp, checking to ensure that it has been
-   * defined elsewhere in the program. The resulting Call object can then be extended with the
-   * appropriate list of arguments in the implementation of inScopeOf() for CallExp objects.
-   */
-  Call calleeInScopeOf(Handler handler, MILEnv milenv) throws Failure {
-    return new DataAlloc(milenv.mustFindCfun(pos, id, subid));
-  }
+    /** Perform scope analysis on the callee in this CallExp, checking to ensure
+     *  that it has been defined elsewhere in the program.  The resulting Call
+     *  object can then be extended with the appropriate list of arguments in
+     *  the implementation of inScopeOf() for CallExp objects. 
+     */
+    Call calleeInScopeOf(Handler handler, MILEnv milenv)
+      throws Failure {
+        return new DataAlloc(milenv.mustFindCfun(pos, id, subid));
+      }
 }

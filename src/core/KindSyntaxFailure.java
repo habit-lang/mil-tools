@@ -17,13 +17,14 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package core;
-
 import compiler.*;
+import java.math.BigInteger;
+import lc.TopBindings;
 import mil.*;
 
 class KindSyntaxFailure extends Failure {
 
-  public KindSyntaxFailure(Position pos, String id) {
-    super(pos, "Unknown kind \"" + id + "\"");
-  }
+    public KindSyntaxFailure(Position pos, String id) {
+        super(pos, "Unknown kind \"" + id + "\"");
+      }
 }

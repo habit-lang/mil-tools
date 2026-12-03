@@ -17,30 +17,34 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a request to specialize an External. */
+/** Represents a request to specialize an External. 
+ */
 class SpecExternal extends SpecReq {
 
-  /** The original External. */
-  private External eorig;
+    /** The original External. 
+     */
+    private External eorig;
 
-  /** A specialized version of the External. */
-  private External espec;
+    /** A specialized version of the External. 
+     */
+    private External espec;
 
-  /** Default constructor. */
-  SpecExternal(External eorig, External espec) {
-    this.eorig = eorig;
-    this.espec = espec;
-  }
+    /** Default constructor.
+     */
+    SpecExternal(External eorig, External espec) {
+        this.eorig = eorig;
+        this.espec = espec;
+    }
 
-  /**
-   * Complete the construction of a specialized version of a definition in the original program as
-   * specified by a specialization request.
-   */
-  void specialize(MILSpec spec) {
-    espec.specialize(spec, eorig);
-  }
+    /** Complete the construction of a specialized version of a definition in the
+     *  original program as specified by a specialization request. 
+     */
+    void specialize(MILSpec spec) { espec.specialize(spec, eorig); }
 }

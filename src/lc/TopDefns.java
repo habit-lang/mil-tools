@@ -17,24 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * A null-terminated linked list of TopDefn objects that can be accessed using (public) head and
- * next fields.
+/** A null-terminated linked list of TopDefn objects that can be
+ *  accessed using (public) head and next fields. 
  */
 public class TopDefns {
 
-  public TopDefn head;
+    public TopDefn head;
 
-  public TopDefns next;
+    public TopDefns next;
 
-  /** Default constructor. */
-  public TopDefns(TopDefn head, TopDefns next) {
-    this.head = head;
-    this.next = next;
-  }
+    /** Default constructor.
+     */
+    public TopDefns(TopDefn head, TopDefns next) {
+        this.head = head;
+        this.next = next;
+    }
 }

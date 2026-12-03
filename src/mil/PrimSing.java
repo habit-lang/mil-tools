@@ -17,22 +17,23 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 public abstract class PrimSing extends Prim {
 
-  /** Default constructor. */
-  public PrimSing(String id, BlockType blockType, int purity) {
-    super(id, blockType, purity);
-  }
+    /** Default constructor.
+     */
+    public PrimSing(String id, BlockType blockType, int purity) {
+        super(id, blockType, purity);
+    }
 
-  /**
-   * Test whether this primitive is the same as another primitive. For PrimSing this requires class
-   * equality; for other primitives, we use pointer equality.
-   */
-  public boolean samePrim(Prim p) {
-    return this.getClass() == p.getClass();
-  }
+    /** Test whether this primitive is the same as another primitive.  For PrimSing
+     *  this requires class equality; for other primitives, we use pointer equality.
+     */
+    public boolean samePrim(Prim p) { return this.getClass()==p.getClass(); }
 }

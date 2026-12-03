@@ -17,39 +17,39 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package lc;
-
 import compiler.*;
 import core.*;
 import mil.*;
 
-/**
- * Represents an environment mapping variables in LC programs to corresponding temporaries in
- * generated MIL code.
+/** Represents an environment mapping variables in LC programs to
+ *  corresponding temporaries in generated MIL code. 
  */
 abstract class CGEnv {
 
-  private CGEnv enclosing;
+    private CGEnv enclosing;
 
-  /** Default constructor. */
-  CGEnv(CGEnv enclosing) {
-    this.enclosing = enclosing;
-  }
-
-  /** Find the temporary corresponding to a given DefVar in the specified environment. */
-  static Temp lookup(DefVar v, CGEnv env) {
-    for (; env != null; env = env.enclosing) {
-      Temp t = env.findInThis(v);
-      if (t != null) {
-        return t;
-      }
+    /** Default constructor.
+     */
+    CGEnv(CGEnv enclosing) {
+        this.enclosing = enclosing;
     }
-    debug.Internal.error("no definition for " + v.getId() + " in CGEnv");
-    return null; // not reached
-  }
 
-  /**
-   * Search for an entry for the given DefVar in this CGEnv node (ignoring the enclosing
-   * environment, if any).
-   */
-  abstract Temp findInThis(DefVar v);
+    /** Find the temporary corresponding to a given DefVar in the
+     *  specified environment. 
+     */
+    static Temp lookup(DefVar v, CGEnv env) {
+        for (; env!=null; env=env.enclosing) {
+          Temp t = env.findInThis(v);
+          if (t!=null) {
+            return t;
+          }
+        }
+        debug.Internal.error("no definition for " + v.getId() + " in CGEnv");
+        return null; // not reached
+      }
+
+    /** Search for an entry for the given DefVar in this CGEnv node
+     *  (ignoring the enclosing environment, if any). 
+     */
+    abstract Temp findInThis(DefVar v);
 }

@@ -17,53 +17,58 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
-/** Represents a named entity with a source code position and an identifying name. */
+/** Represents a named entity with a source code position and an identifying
+ *  name. 
+ */
 public abstract class Name {
 
-  protected Position pos;
+    protected Position pos;
 
-  protected String id;
+    protected String id;
 
-  /** Default constructor. */
-  public Name(Position pos, String id) {
-    this.pos = pos;
-    this.id = id;
-  }
-
-  /** Return the position for this Name. */
-  public Position getPos() {
-    return pos;
-  }
-
-  /** Return the String identifier for this Name. */
-  public String getId() {
-    return id;
-  }
-
-  /** Display the identifier for this name as its string representation. */
-  public String toString() {
-    return id;
-  }
-
-  /** Ask this name if it can be referred to by the specified string. */
-  public boolean answersTo(String id) {
-    return id.equals(this.id);
-  }
-
-  /**
-   * Find the index for the name with the given label in the specified array, or return (-1) if
-   * there is no matching element.
-   */
-  public static int index(String lab, Name[] names) {
-    for (int i = 0; i < names.length; i++) {
-      if (names[i].answersTo(lab)) {
-        return i;
-      }
+    /** Default constructor.
+     */
+    public Name(Position pos, String id) {
+        this.pos = pos;
+        this.id = id;
     }
-    return (-1);
-  }
+
+    /** Return the position for this Name. 
+     */
+    public Position getPos() {
+        return pos;
+    }
+
+    /** Return the String identifier for this Name. 
+     */
+    public String getId() {
+        return id;
+    }
+
+    /** Display the identifier for this name as its string representation. 
+     */
+    public String toString() { return id; }
+
+    /** Ask this name if it can be referred to by the specified string. 
+     */
+    public boolean answersTo(String id) { return id.equals(this.id); }
+
+    /** Find the index for the name with the given label in the specified
+     *  array, or return (-1) if there is no matching element. 
+     */
+    public static int index(String lab, Name[] names) {
+        for (int i=0; i<names.length; i++) {
+          if (names[i].answersTo(lab)) {
+            return i;
+          }
+        }
+        return (-1);
+      }
 }

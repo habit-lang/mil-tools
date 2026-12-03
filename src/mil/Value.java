@@ -17,31 +17,30 @@
     along with mil-tools.  If not, see <https://www.gnu.org/licenses/>.
 */
 package mil;
-
 import compiler.*;
 import core.*;
+import java.io.PrintWriter;
+import java.math.BigInteger;
+import obdd.MaskTestPat;
+import obdd.Pat;
 
 abstract class Value {
 
-  static final BoolValue True = new BoolValue(true);
+    static final BoolValue True = new BoolValue(true);
 
-  static final BoolValue False = new BoolValue(false);
+    static final BoolValue False = new BoolValue(false);
 
-  public abstract String toString();
+    public abstract String toString();
 
-  long getInt() throws Failure {
-    throw new Failure("value is not an integer");
-  }
+    long getInt()
+      throws Failure { throw new Failure("value is not an integer"); }
 
-  boolean getBool() throws Failure {
-    throw new Failure("value is not Boolean");
-  }
+    boolean getBool()
+      throws Failure { throw new Failure("value is not Boolean"); }
 
-  int getTag() throws Failure {
-    throw new Failure("value is not tagged");
-  }
+    int getTag()
+      throws Failure { throw new Failure("value is not tagged"); }
 
-  Value getComponent(int i) throws Failure {
-    throw new Failure("value does not have components");
-  }
+    Value getComponent(int i)
+      throws Failure { throw new Failure("value does not have components"); }
 }
